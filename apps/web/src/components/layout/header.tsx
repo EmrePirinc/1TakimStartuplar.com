@@ -22,12 +22,15 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-check auth on navigation
   useEffect(() => {
-    fetch("/api/admin/me")
+    fetch("/api/admin/me", { credentials: "same-origin" })
       .then((r) => r.json())
-      .then((d) => setIsAdmin(d.authenticated === true))
+      .then((d) => {
+        setIsAdmin(d.authenticated === true);
+      })
       .catch(() => setIsAdmin(false));
-  }, []);
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-xl backdrop-saturate-150">

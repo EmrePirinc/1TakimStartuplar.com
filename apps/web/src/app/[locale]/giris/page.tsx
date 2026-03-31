@@ -1,10 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [mode, setMode] = useState<"main" | "admin">("main");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -24,8 +22,7 @@ export default function LoginPage() {
         body: JSON.stringify({ email, password }),
       });
       if (res.ok) {
-        router.push("/admin");
-        router.refresh();
+        window.location.href = "/admin";
       } else {
         const data = await res.json();
         setError(data.error ?? "Giriş başarısız");
