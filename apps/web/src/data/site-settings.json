@@ -1,0 +1,30 @@
+{
+  "branding": {
+    "primaryColor": "#1e3a8a",
+    "accentColor": "#3b82f6",
+    "siteName": "1TakımStartuplar",
+    "siteDescription": "Sakarya Üniversitesi öğrenci startup vitrin platformu",
+    "logoUrl": null,
+    "faviconUrl": null
+  },
+  "homepage": {
+    "sections": [
+      { "id": "hero", "visible": true, "order": 1 },
+      {
+        "id": "stats",
+        "visible": true,
+        "order": 2,
+        "config": { "startups": 20, "members": 100, "events": 15, "mentors": 10 }
+      },
+      { "id": "featured", "visible": true, "order": 3, "config": { "count": 4 } },
+      { "id": "newsletter", "visible": true, "order": 4 }
+    ]
+  },
+  "social": { "twitter": "", "linkedin": "", "instagram": "", "github": "" },
+  "seo": {
+    "metaTitle": "1TakımStartuplar",
+    "metaDescription": "Sakarya Üniversitesi öğrenci startup vitrin platformu",
+    "ogImage": null
+  },
+  "contact": { "email": "info@1takimstartuplar.com", "phone": "" }
+}

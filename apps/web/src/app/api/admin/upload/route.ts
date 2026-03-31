@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
 const SESSION_TOKEN = "1takim-admin-session-2026";
-const UPLOAD_DIR = join(process.cwd(), "public/uploads/team");
+const ALLOWED_TYPES = ["team", "startups", "events", "mentors", "blog", "sponsors", "site"];
 
 async function isAuthenticated(): Promise<boolean> {
   const cookieStore = await cookies();
@@ -18,14 +18,19 @@ export async function POST(request: Request) {
 
   const formData = await request.formData();
   const file = formData.get("file") as File | null;
-  const memberId = formData.get("memberId") as string | null;
+  const itemId = formData.get("itemId") as string | null;
+  const type = (formData.get("type") as string) ?? "team";
 
-  if (!file || !memberId) {
-    return NextResponse.json({ error: "Dosya ve üye ID gerekli" }, { status: 400 });
+  if (!file || !itemId) {
+    return NextResponse.json({ error: "Dosya ve ID gerekli" }, { status: 400 });
   }
 
-  const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
-  if (!allowedTypes.includes(file.type)) {
+  if (!ALLOWED_TYPES.includes(type)) {
+    return NextResponse.json({ error: "Geçersiz tür" }, { status: 400 });
+  }
+
+  const allowedMimes = ["image/jpeg", "image/png", "image/webp"];
+  if (!allowedMimes.includes(file.type)) {
     return NextResponse.json({ error: "Sadece JPG, PNG, WebP yüklenebilir" }, { status: 400 });
   }
 
@@ -34,13 +39,14 @@ export async function POST(request: Request) {
   }
 
   const ext = file.name.split(".").pop() ?? "jpg";
-  const fileName = `${memberId}.${ext}`;
+  const fileName = `${itemId}.${ext}`;
+  const uploadDir = join(process.cwd(), "public/uploads", type);
 
-  await mkdir(UPLOAD_DIR, { recursive: true });
+  await mkdir(uploadDir, { recursive: true });
 
   const buffer = Buffer.from(await file.arrayBuffer());
-  await writeFile(join(UPLOAD_DIR, fileName), buffer);
+  await writeFile(join(uploadDir, fileName), buffer);
 
-  const imageUrl = `/uploads/team/${fileName}`;
+  const imageUrl = `/uploads/${type}/${fileName}`;
   return NextResponse.json({ imageUrl });
 }

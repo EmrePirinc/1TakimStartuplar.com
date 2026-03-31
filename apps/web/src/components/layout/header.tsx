@@ -37,7 +37,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-0 md:flex" aria-label="Main navigation">
           {navItems.map((item) => {
             const isActive =
               pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
@@ -45,7 +45,7 @@ export function Header() {
               <Link
                 key={item.key}
                 href={item.href}
-                className={`nav-link relative rounded-lg px-3.5 py-2 text-[13px] font-medium transition-all duration-300 ${
+                className={`nav-link relative rounded-lg px-2.5 py-2 text-[12px] font-medium transition-all duration-300 lg:px-3.5 lg:text-[13px] ${
                   isActive ? "text-accent font-semibold" : "text-muted-foreground"
                 }`}
               >
@@ -75,7 +75,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:hidden"
             aria-label="Toggle menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -112,7 +112,7 @@ export function Header() {
       {/* Mobile Nav */}
       {mobileMenuOpen && (
         <nav
-          className="animate-[slideUp_0.2s_ease-out] border-t border-border/40 bg-background px-4 pb-5 pt-3 lg:hidden"
+          className="animate-[slideUp_0.2s_ease-out] border-t border-border/40 bg-background px-4 pb-5 pt-3 md:hidden"
           aria-label="Mobile navigation"
         >
           <div className="flex flex-col gap-0.5">

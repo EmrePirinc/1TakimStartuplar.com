@@ -56,7 +56,8 @@ export default function AdminTeamPage() {
     setUploading(memberId);
     const formData = new FormData();
     formData.append("file", file);
-    formData.append("memberId", memberId);
+    formData.append("itemId", memberId);
+    formData.append("type", "team");
 
     try {
       const res = await fetch("/api/admin/upload", { method: "POST", body: formData });
