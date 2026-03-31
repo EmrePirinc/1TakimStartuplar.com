@@ -1,0 +1,142 @@
+"use client";
+
+import { Link, usePathname } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { ThemeToggle } from "../theme-toggle";
+import { LocaleSwitcher } from "./locale-switcher";
+
+const navItems = [
+  { key: "home", href: "/" },
+  { key: "startups", href: "/startuplar" },
+  { key: "events", href: "/etkinlikler" },
+  { key: "mentors", href: "/mentorler" },
+  { key: "blog", href: "/blog" },
+  { key: "about", href: "/hakkimizda" },
+  { key: "contact", href: "/iletisim" },
+] as const;
+
+export function Header() {
+  const t = useTranslations("Navigation");
+  const pathname = usePathname();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-xl backdrop-saturate-150">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        {/* Logo */}
+        <Link href="/" className="group flex items-center gap-2">
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-brand font-black text-[13px] tracking-tighter text-brand-foreground shadow-md shadow-brand/20 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-brand/30 group-hover:scale-105">
+            1T
+            <span className="absolute -bottom-px -right-px h-2.5 w-2.5 rounded-full border-2 border-background bg-accent" />
+          </span>
+          <span className="flex items-baseline text-lg font-extrabold tracking-tight">
+            <span className="text-brand">1Takim</span>
+            <span className="text-muted-foreground font-semibold">Startuplar</span>
+          </span>
+        </Link>
+
+        {/* Desktop Nav */}
+        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main navigation">
+          {navItems.map((item) => {
+            const isActive =
+              pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+            return (
+              <Link
+                key={item.key}
+                href={item.href}
+                className={`nav-link relative rounded-lg px-3.5 py-2 text-[13px] font-medium transition-all duration-300 ${
+                  isActive ? "text-accent font-semibold" : "text-muted-foreground"
+                }`}
+              >
+                <span className="relative z-10">{t(item.key)}</span>
+                {/* Hover background glow */}
+                <span className="absolute inset-0 -z-0 scale-90 rounded-lg bg-accent/0 transition-all duration-300 group-hover:scale-100" />
+                {/* Active indicator */}
+                {isActive && (
+                  <span className="absolute bottom-0.5 left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full bg-accent" />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Actions */}
+        <div className="flex items-center gap-1">
+          <Link
+            href="/giris"
+            className="hidden items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-[13px] font-semibold text-brand-foreground shadow-md shadow-brand/10 transition-all hover:shadow-lg hover:-translate-y-px sm:inline-flex"
+          >
+            {t("login")}
+          </Link>
+          <LocaleSwitcher />
+          <ThemeToggle />
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground lg:hidden"
+            aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="transition-transform duration-200"
+            >
+              {mobileMenuOpen ? (
+                <>
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </>
+              ) : (
+                <>
+                  <line x1="4" x2="20" y1="12" y2="12" />
+                  <line x1="4" x2="20" y1="6" y2="6" />
+                  <line x1="4" x2="20" y1="18" y2="18" />
+                </>
+              )}
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Nav */}
+      {mobileMenuOpen && (
+        <nav
+          className="animate-[slideUp_0.2s_ease-out] border-t border-border/40 bg-background px-4 pb-5 pt-3 lg:hidden"
+          aria-label="Mobile navigation"
+        >
+          <div className="flex flex-col gap-0.5">
+            {navItems.map((item) => {
+              const isActive =
+                pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+              return (
+                <Link
+                  key={item.key}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 ${
+                    isActive
+                      ? "bg-accent/10 text-accent font-semibold"
+                      : "text-muted-foreground active:bg-secondary"
+                  }`}
+                >
+                  {t(item.key)}
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+}

@@ -1,0 +1,234 @@
+{
+  "Metadata": {
+    "title": "1TakımStartuplar",
+    "description": "Sakarya Üniversitesi öğrenci startup vitrin platformu"
+  },
+  "Navigation": {
+    "home": "Anasayfa",
+    "about": "Hakkımızda",
+    "team": "Ekip",
+    "startups": "Startuplar",
+    "events": "Etkinlikler",
+    "mentors": "Mentörler",
+    "resources": "Kaynaklar",
+    "blog": "Blog",
+    "contact": "İletişim",
+    "login": "Giriş Yap",
+    "signup": "Kayıt Ol"
+  },
+  "Home": {
+    "hero_title": "Bir Takım Startuplar",
+    "hero_subtitle": "Küçümsenen projeleri büyük şirketlere dönüştürecek genç ekipler yaratıyoruz.",
+    "hero_cta_startups": "Startupları Keşfet",
+    "hero_cta_apply": "Başvur",
+    "featured_startups": "Öne Çıkan Startuplar",
+    "featured_subtitle": "Platformdaki en aktif startup projeleri",
+    "stats_startups": "Startup",
+    "stats_members": "Üye",
+    "stats_events": "Etkinlik",
+    "stats_mentors": "Mentör",
+    "partners": "Destekçilerimiz",
+    "newsletter_title": "Gelişmelerden Haberdar Ol",
+    "newsletter_subtitle": "Yeni startuplar, etkinlikler ve fırsatlardan ilk siz haberdar olun.",
+    "newsletter_placeholder": "E-posta adresiniz",
+    "newsletter_button": "Abone Ol",
+    "newsletter_success": "Başarıyla abone oldunuz!",
+    "upcoming_events": "Yaklaşan Etkinlikler",
+    "upcoming_events_subtitle": "Kaçırmamanız gereken etkinlikler"
+  },
+  "Common": {
+    "loading": "Yükleniyor...",
+    "error": "Bir hata oluştu",
+    "retry": "Tekrar Dene",
+    "back": "Geri",
+    "next": "İleri",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "search": "Ara",
+    "filter": "Filtrele",
+    "sort": "Sırala",
+    "no_results": "Sonuç bulunamadı",
+    "view_all": "Tümünü Gör",
+    "read_more": "Devamını Oku",
+    "skip_to_content": "Ana içeriğe atla",
+    "coming_soon": "Çok Yakında",
+    "coming_soon_text": "Bu bölüm üzerinde çalışmaya devam ediyoruz. Çok yakında burada olacak!",
+    "send": "Gönder",
+    "required": "Zorunlu alan"
+  },
+  "NotFound": {
+    "title": "Sayfa Bulunamadı",
+    "description": "Aradığınız sayfa mevcut değil veya taşındı.",
+    "back_home": "Anasayfaya Dön"
+  },
+  "Footer": {
+    "description": "Sakarya Üniversitesi öğrenci startup ekosistemi",
+    "quick_links": "Hızlı Linkler",
+    "social_media": "Sosyal Medya",
+    "legal": "Yasal",
+    "privacy": "Gizlilik Politikası",
+    "terms": "Kullanım Şartları",
+    "kvkk": "KVKK Aydınlatma Metni",
+    "copyright": "Tüm hakları saklıdır."
+  },
+  "CookieConsent": {
+    "message": "Bu site, deneyiminizi iyileştirmek için çerezler kullanır. Devam ederek çerez kullanımını kabul etmiş olursunuz.",
+    "accept": "Kabul Et",
+    "reject": "Reddet"
+  },
+  "Privacy": {
+    "title": "Gizlilik Politikası",
+    "intro": "1TakımStartuplar olarak kişisel verilerinizin korunmasına önem veriyoruz. Bu politika, verilerinizin nasıl toplandığı, kullanıldığı ve korunduğunu açıklar.",
+    "data_collection_title": "Toplanan Veriler",
+    "data_collection_text": "Platform üzerinden ad, e-posta, üniversite bilgileri ve profil verileriniz toplanmaktadır.",
+    "data_usage_title": "Verilerin Kullanımı",
+    "data_usage_text": "Verileriniz platform hizmetlerinin sunulması, iyileştirilmesi ve iletişim amacıyla kullanılır.",
+    "cookies_title": "Çerezler",
+    "cookies_text": "Oturum yönetimi ve tercih hatırlama için çerezler kullanılmaktadır.",
+    "rights_title": "Haklarınız (KVKK)",
+    "rights_text": "6698 sayılı KVKK kapsamında verilerinize erişim, düzeltme, silme ve veri taşıma haklarına sahipsiniz.",
+    "contact_title": "İletişim",
+    "contact_text": "Gizlilikle ilgili sorularınız için info@1takimstartuplar.com adresine ulaşabilirsiniz."
+  },
+  "Terms": {
+    "title": "Kullanım Şartları",
+    "intro": "1TakımStartuplar platformunu kullanarak aşağıdaki şartları kabul etmiş sayılırsınız.",
+    "usage_title": "Platform Kullanımı",
+    "usage_text": "Platform, Sakarya Üniversitesi öğrencilerinin startup projelerini sergilemesi için tasarlanmıştır.",
+    "responsibilities_title": "Kullanıcı Sorumlulukları",
+    "responsibilities_text": "Kullanıcılar, paylaştıkları içeriklerin doğruluğundan ve yasal uygunluğundan sorumludur.",
+    "intellectual_property_title": "Fikri Mülkiyet",
+    "intellectual_property_text": "Platformdaki içerikler ilgili sahiplerine aittir. İzinsiz kullanım yasaktır.",
+    "limitation_title": "Sorumluluk Sınırlaması",
+    "limitation_text": "Platform, kullanıcıların startup projeleri hakkında garanti vermez."
+  },
+  "Startup": {
+    "stage_idea": "Fikir Aşaması",
+    "stage_validation": "Doğrulama",
+    "stage_mvp": "MVP",
+    "stage_growth": "Büyüme",
+    "stage_scale": "Ölçekleme",
+    "hiring_badge": "Ekip Arıyor",
+    "team_size": "{count} kişi",
+    "health_score": "Sağlık Skoru",
+    "view_details": "Detayları Gör",
+    "all_startups": "Tüm Startuplar",
+    "filter_stage": "Aşama",
+    "filter_category": "Kategori",
+    "sort_newest": "En Yeni",
+    "sort_score": "Skor",
+    "no_startups": "Henüz startup eklenmemiş.",
+    "problem": "Problem",
+    "solution": "Çözüm",
+    "team": "Ekip",
+    "milestones": "Kilometre Taşları",
+    "technologies": "Teknolojiler",
+    "website": "Web Sitesi",
+    "pitch_deck": "Pitch Deck",
+    "video_pitch": "Video Pitch"
+  },
+  "About": {
+    "title": "Hakkımızda",
+    "vision_title": "Vizyonumuz",
+    "vision_text": "\"Bir takım startuplar\" diye küçümsenen projeleri büyük şirketlere dönüştürecek genç ekipler yaratmak.",
+    "mission_title": "Misyonumuz",
+    "mission_text": "Sakarya Üniversitesi öğrencilerine startup ekosistemi içinde destek, mentör ve kaynak sağlayarak girişimcilik kültürünü güçlendirmek.",
+    "story_title": "Hikayemiz",
+    "story_text": "1TakımStartuplar, Sakarya Üniversitesi öğrencilerinin startup projelerini sergilediği, sponsor ve destek bulduğu, startuplarının olgunlaşması için kurulan gönüllü bir vitrin platformudur. SAÜ Yönetim Bilişim Sistemleri (YBS) topluluğu ile partnerdir.",
+    "partnership_title": "SAÜ YBS Partnerliği",
+    "partnership_text": "YBS Topluluğu ile birlikte etkinlikler, workshoplar ve mentorluk programları düzenliyoruz.",
+    "values_title": "Değerlerimiz",
+    "value_community": "Topluluk",
+    "value_community_text": "Birlikte büyümeye inanıyoruz.",
+    "value_innovation": "İnovasyon",
+    "value_innovation_text": "Yeni fikirlere açık, denemekten korkmayan bir kültür.",
+    "value_transparency": "Şeffaflık",
+    "value_transparency_text": "Tüm süreçlerimiz açık ve izlenebilir.",
+    "value_support": "Destek",
+    "value_support_text": "Her aşamada yanınızda olan bir ekosistem."
+  },
+  "Team": {
+    "title": "Ekibimiz",
+    "subtitle": "1TakımStartuplar'ı kuran ve yöneten ekip",
+    "founders": "Kurucu Ekip",
+    "advisors": "Danışmanlar"
+  },
+  "Contact": {
+    "title": "İletişim",
+    "subtitle": "Bizimle iletişime geçin",
+    "form_name": "Adınız",
+    "form_email": "E-posta",
+    "form_subject": "Konu",
+    "form_message": "Mesajınız",
+    "form_type": "İletişim Türü",
+    "type_general": "Genel",
+    "type_partner": "Partner Olmak İstiyorum",
+    "type_mentor": "Mentör Olmak İstiyorum",
+    "type_sponsor": "Sponsor Olmak İstiyorum",
+    "success": "Mesajınız başarıyla gönderildi!",
+    "cta_partner": "Partner Ol",
+    "cta_partner_text": "Kurum olarak startup ekosistemine katkın.",
+    "cta_mentor": "Mentör Ol",
+    "cta_mentor_text": "Deneyimini genç girişimcilerle paylaş.",
+    "cta_sponsor": "Sponsor Ol",
+    "cta_sponsor_text": "Geleceği şekillendiren projeleri destekle."
+  },
+  "Blog": {
+    "title": "Blog",
+    "subtitle": "Girişimcilik dünyasından haberler ve yazılar",
+    "no_posts": "Henüz yazı yayınlanmamış."
+  },
+  "Events": {
+    "title": "Etkinlikler",
+    "subtitle": "Yaklaşan ve geçmiş etkinliklerimiz",
+    "upcoming": "Yaklaşan",
+    "past": "Geçmiş",
+    "no_events": "Henüz etkinlik planlanmamış.",
+    "register": "Kayıt Ol",
+    "details": "Detaylar"
+  },
+  "Apply": {
+    "title": "Startup Başvurusu",
+    "subtitle": "Startup projenizi platforma eklemek için başvuru yapın.",
+    "step_info": "Temel Bilgiler",
+    "step_details": "Proje Detayları",
+    "step_team": "Ekip Bilgileri",
+    "step_review": "Önizleme",
+    "coming_soon": "Başvuru sistemi çok yakında aktif olacak."
+  },
+  "Profile": {
+    "title": "Profilim",
+    "edit": "Profili Düzenle",
+    "my_startups": "Startuplarım",
+    "my_events": "Etkinliklerim",
+    "my_applications": "Başvurularım",
+    "coming_soon": "Profil sayfası çok yakında aktif olacak."
+  },
+  "TeamFind": {
+    "title": "Takım Bul",
+    "subtitle": "Açık pozisyonları keşfet, ekiplere katıl",
+    "coming_soon": "Takım eşleştirme sistemi çok yakında aktif olacak."
+  },
+  "Opportunities": {
+    "title": "Fırsatlar",
+    "subtitle": "Hibe, yarışma ve fonlama fırsatları",
+    "coming_soon": "Fırsat listesi çok yakında burada olacak."
+  },
+  "Resources": {
+    "title": "Kaynaklar",
+    "subtitle": "Girişimciler için bilgi bankası ve şablonlar",
+    "coming_soon": "Kaynak kütüphanesi çok yakında hazır olacak."
+  },
+  "SuccessStories": {
+    "title": "Başarı Hikayeleri",
+    "subtitle": "Platformdan yetişen başarılı girişimler",
+    "coming_soon": "Başarı hikayeleri çok yakında burada olacak."
+  },
+  "Sponsors": {
+    "title": "Sponsorlar",
+    "subtitle": "Ekosistemimizi destekleyen kurum ve kuruluşlar",
+    "coming_soon": "Sponsor vitrinimiz çok yakında aktif olacak."
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "Metadata": {
+    "title": "1TakimStartuplar",
+    "description": "Sakarya University student startup showcase platform"
+  },
+  "Navigation": {
+    "home": "Home",
+    "about": "About",
+    "team": "Team",
+    "startups": "Startups",
+    "events": "Events",
+    "mentors": "Mentors",
+    "resources": "Resources",
+    "blog": "Blog",
+    "contact": "Contact",
+    "login": "Sign In",
+    "signup": "Sign Up"
+  },
+  "Home": {
+    "hero_title": "One Team Startups",
+    "hero_subtitle": "Creating young teams that will transform underestimated projects into big companies.",
+    "hero_cta_startups": "Explore Startups",
+    "hero_cta_apply": "Apply",
+    "featured_startups": "Featured Startups",
+    "featured_subtitle": "The most active startup projects on the platform",
+    "stats_startups": "Startups",
+    "stats_members": "Members",
+    "stats_events": "Events",
+    "stats_mentors": "Mentors",
+    "partners": "Our Supporters",
+    "newsletter_title": "Stay Updated",
+    "newsletter_subtitle": "Be the first to know about new startups, events, and opportunities.",
+    "newsletter_placeholder": "Your email address",
+    "newsletter_button": "Subscribe",
+    "newsletter_success": "Successfully subscribed!",
+    "upcoming_events": "Upcoming Events",
+    "upcoming_events_subtitle": "Events you shouldn't miss"
+  },
+  "Common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "retry": "Retry",
+    "back": "Back",
+    "next": "Next",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "no_results": "No results found",
+    "view_all": "View All",
+    "read_more": "Read More",
+    "skip_to_content": "Skip to content",
+    "coming_soon": "Coming Soon",
+    "coming_soon_text": "We are still working on this section. It will be here very soon!",
+    "send": "Send",
+    "required": "Required field"
+  },
+  "NotFound": {
+    "title": "Page Not Found",
+    "description": "The page you're looking for doesn't exist or has been moved.",
+    "back_home": "Back to Home"
+  },
+  "Footer": {
+    "description": "Sakarya University student startup ecosystem",
+    "quick_links": "Quick Links",
+    "social_media": "Social Media",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "kvkk": "KVKK Disclosure",
+    "copyright": "All rights reserved."
+  },
+  "CookieConsent": {
+    "message": "This site uses cookies to improve your experience. By continuing, you accept the use of cookies.",
+    "accept": "Accept",
+    "reject": "Reject"
+  },
+  "Privacy": {
+    "title": "Privacy Policy",
+    "intro": "At 1TakimStartuplar, we value the protection of your personal data. This policy explains how your data is collected, used, and protected.",
+    "data_collection_title": "Data Collected",
+    "data_collection_text": "Your name, email, university information, and profile data are collected through the platform.",
+    "data_usage_title": "Data Usage",
+    "data_usage_text": "Your data is used to provide and improve platform services and for communication purposes.",
+    "cookies_title": "Cookies",
+    "cookies_text": "Cookies are used for session management and preference retention.",
+    "rights_title": "Your Rights (KVKK)",
+    "rights_text": "Under KVKK Law No. 6698, you have the right to access, correct, delete, and transfer your data.",
+    "contact_title": "Contact",
+    "contact_text": "For privacy-related questions, reach us at info@1takimstartuplar.com"
+  },
+  "Terms": {
+    "title": "Terms of Service",
+    "intro": "By using the 1TakimStartuplar platform, you agree to the following terms.",
+    "usage_title": "Platform Usage",
+    "usage_text": "The platform is designed for Sakarya University students to showcase their startup projects.",
+    "responsibilities_title": "User Responsibilities",
+    "responsibilities_text": "Users are responsible for the accuracy and legality of the content they share.",
+    "intellectual_property_title": "Intellectual Property",
+    "intellectual_property_text": "Content on the platform belongs to their respective owners. Unauthorized use is prohibited.",
+    "limitation_title": "Limitation of Liability",
+    "limitation_text": "The platform does not guarantee users' startup projects."
+  },
+  "Startup": {
+    "stage_idea": "Idea Stage",
+    "stage_validation": "Validation",
+    "stage_mvp": "MVP",
+    "stage_growth": "Growth",
+    "stage_scale": "Scale",
+    "hiring_badge": "Hiring",
+    "team_size": "{count} members",
+    "health_score": "Health Score",
+    "view_details": "View Details",
+    "all_startups": "All Startups",
+    "filter_stage": "Stage",
+    "filter_category": "Category",
+    "sort_newest": "Newest",
+    "sort_score": "Score",
+    "no_startups": "No startups added yet.",
+    "problem": "Problem",
+    "solution": "Solution",
+    "team": "Team",
+    "milestones": "Milestones",
+    "technologies": "Technologies",
+    "website": "Website",
+    "pitch_deck": "Pitch Deck",
+    "video_pitch": "Video Pitch"
+  },
+  "About": {
+    "title": "About Us",
+    "vision_title": "Our Vision",
+    "vision_text": "Creating young teams that will transform underestimated 'one team startups' into big companies.",
+    "mission_title": "Our Mission",
+    "mission_text": "Strengthening entrepreneurship culture by providing support, mentors, and resources to Sakarya University students within the startup ecosystem.",
+    "story_title": "Our Story",
+    "story_text": "1TakimStartuplar is a volunteer showcase platform for Sakarya University students to display their startup projects, find sponsors and support, and mature their startups. Partnered with the SAU Management Information Systems (MIS) community.",
+    "partnership_title": "SAU MIS Partnership",
+    "partnership_text": "Together with the MIS Community, we organize events, workshops, and mentorship programs.",
+    "values_title": "Our Values",
+    "value_community": "Community",
+    "value_community_text": "We believe in growing together.",
+    "value_innovation": "Innovation",
+    "value_innovation_text": "A culture open to new ideas, unafraid to experiment.",
+    "value_transparency": "Transparency",
+    "value_transparency_text": "All our processes are open and traceable.",
+    "value_support": "Support",
+    "value_support_text": "An ecosystem that stands by you at every stage."
+  },
+  "Team": {
+    "title": "Our Team",
+    "subtitle": "The team founding and managing 1TakimStartuplar",
+    "founders": "Founding Team",
+    "advisors": "Advisors"
+  },
+  "Contact": {
+    "title": "Contact",
+    "subtitle": "Get in touch with us",
+    "form_name": "Your Name",
+    "form_email": "Email",
+    "form_subject": "Subject",
+    "form_message": "Your Message",
+    "form_type": "Contact Type",
+    "type_general": "General",
+    "type_partner": "I Want to Be a Partner",
+    "type_mentor": "I Want to Be a Mentor",
+    "type_sponsor": "I Want to Be a Sponsor",
+    "success": "Your message has been sent successfully!",
+    "cta_partner": "Become a Partner",
+    "cta_partner_text": "Contribute to the startup ecosystem as an organization.",
+    "cta_mentor": "Become a Mentor",
+    "cta_mentor_text": "Share your experience with young entrepreneurs.",
+    "cta_sponsor": "Become a Sponsor",
+    "cta_sponsor_text": "Support projects shaping the future."
+  },
+  "Blog": {
+    "title": "Blog",
+    "subtitle": "News and articles from the entrepreneurship world",
+    "no_posts": "No posts published yet."
+  },
+  "Events": {
+    "title": "Events",
+    "subtitle": "Our upcoming and past events",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "no_events": "No events planned yet.",
+    "register": "Register",
+    "details": "Details"
+  },
+  "Apply": {
+    "title": "Startup Application",
+    "subtitle": "Apply to add your startup project to the platform.",
+    "step_info": "Basic Info",
+    "step_details": "Project Details",
+    "step_team": "Team Info",
+    "step_review": "Preview",
+    "coming_soon": "Application system will be active very soon."
+  },
+  "Profile": {
+    "title": "My Profile",
+    "edit": "Edit Profile",
+    "my_startups": "My Startups",
+    "my_events": "My Events",
+    "my_applications": "My Applications",
+    "coming_soon": "Profile page will be active very soon."
+  },
+  "TeamFind": {
+    "title": "Find a Team",
+    "subtitle": "Discover open positions, join teams",
+    "coming_soon": "Team matching system will be active very soon."
+  },
+  "Opportunities": {
+    "title": "Opportunities",
+    "subtitle": "Grants, competitions, and funding opportunities",
+    "coming_soon": "Opportunity listings will be here very soon."
+  },
+  "Resources": {
+    "title": "Resources",
+    "subtitle": "Knowledge base and templates for entrepreneurs",
+    "coming_soon": "Resource library will be ready very soon."
+  },
+  "SuccessStories": {
+    "title": "Success Stories",
+    "subtitle": "Successful ventures from the platform",
+    "coming_soon": "Success stories will be here very soon."
+  },
+  "Sponsors": {
+    "title": "Sponsors",
+    "subtitle": "Organizations supporting our ecosystem",
+    "coming_soon": "Sponsor showcase will be active very soon."
+  }
+}

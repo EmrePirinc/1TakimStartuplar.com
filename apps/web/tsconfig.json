@@ -1,0 +1,27 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "preserve",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowJs": true,
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false,
+    "incremental": true,
+    "plugins": [{ "name": "next" }],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@1takim/shared": ["../../packages/shared/src"],
+      "@1takim/shared/*": ["../../packages/shared/src/*"],
+      "@1takim/db": ["../../packages/db/src"],
+      "@1takim/db/*": ["../../packages/db/src/*"],
+      "@1takim/auth": ["../../packages/auth/src"],
+      "@1takim/auth/*": ["../../packages/auth/src/*"],
+      "@1takim/ui": ["../../packages/ui/src"],
+      "@1takim/ui/*": ["../../packages/ui/src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}

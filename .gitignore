@@ -1,0 +1,51 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# next.js
+.next/
+out/
+
+# build
+dist/
+build/
+
+# turbo
+.turbo/
+
+# env
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# debug
+npm-debug.log*
+pnpm-debug.log*
+
+# test
+coverage/
+
+# prisma
+packages/db/prisma/*.db
+packages/db/prisma/migrations/*.sql.bak
+
+# generated
+*.tsbuildinfo
+
+# python (plan generation scripts)
+__pycache__/
+*.pyc
+
+# docs (plan files)
+*.docx
+~$*
