@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": "event-1774985661787",
+    "title": "sdfsfs",
+    "slug": "sdfsfs",
+    "descriptionTr": "adada",
+    "descriptionEn": "zxfssaf",
+    "type": "WORKSHOP",
+    "startDate": "",
+    "endDate": "",
+    "location": null,
+    "isOnline": true,
+    "capacity": 1,
+    "imageUrl": null,
+    "createdAt": "2026-03-31T19:34:21.787Z",
+    "updatedAt": "2026-03-31T19:35:13.882Z"
+  }
+]
