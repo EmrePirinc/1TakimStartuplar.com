@@ -2,7 +2,7 @@
 
 import { Link, usePathname } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ThemeToggle } from "../theme-toggle";
 import { LocaleSwitcher } from "./locale-switcher";
 
@@ -20,6 +20,14 @@ export function Header() {
   const t = useTranslations("Navigation");
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/admin/me")
+      .then((r) => r.json())
+      .then((d) => setIsAdmin(d.authenticated === true))
+      .catch(() => setIsAdmin(false));
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-xl backdrop-saturate-150">
@@ -63,12 +71,34 @@ export function Header() {
 
         {/* Actions */}
         <div className="flex items-center gap-1">
-          <Link
-            href="/giris"
-            className="hidden items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-[13px] font-semibold text-brand-foreground shadow-md shadow-brand/10 transition-all hover:shadow-lg hover:-translate-y-px sm:inline-flex"
-          >
-            {t("login")}
-          </Link>
+          {isAdmin ? (
+            <>
+              <Link
+                href="/admin"
+                className="hidden items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-[13px] font-semibold text-white shadow-md shadow-accent/10 transition-all hover:shadow-lg hover:-translate-y-px sm:inline-flex"
+              >
+                Admin Panel
+              </Link>
+              <button
+                type="button"
+                onClick={async () => {
+                  await fetch("/api/admin/logout", { method: "POST" });
+                  setIsAdmin(false);
+                  window.location.href = "/";
+                }}
+                className="hidden items-center rounded-xl px-3 py-2 text-[12px] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:inline-flex"
+              >
+                Çıkış
+              </button>
+            </>
+          ) : (
+            <Link
+              href="/giris"
+              className="hidden items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-[13px] font-semibold text-brand-foreground shadow-md shadow-brand/10 transition-all hover:shadow-lg hover:-translate-y-px sm:inline-flex"
+            >
+              {t("login")}
+            </Link>
+          )}
           <LocaleSwitcher />
           <ThemeToggle />
 
