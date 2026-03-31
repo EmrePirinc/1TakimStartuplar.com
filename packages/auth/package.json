@@ -14,18 +14,19 @@
     "lint": "biome check src/"
   },
   "dependencies": {
-    "next-auth": "^5.0.0-beta.28",
-    "@auth/prisma-adapter": "^2.9.0",
     "@1takim/db": "workspace:*",
-    "@1takim/shared": "workspace:*"
+    "@1takim/shared": "workspace:*",
+    "@auth/firebase-adapter": "^2.11.1",
+    "firebase-admin": "^13.7.0",
+    "next-auth": "^5.0.0-beta.28"
   },
   "peerDependencies": {
     "next": ">=15.0.0"
   },
   "devDependencies": {
-    "next": "^15.3.0",
+    "@biomejs/biome": "^1.9.0",
     "@types/react": "^19.1.0",
-    "typescript": "^5.8.0",
-    "@biomejs/biome": "^1.9.0"
+    "next": "^15.3.0",
+    "typescript": "^5.8.0"
   }
 }

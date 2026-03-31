@@ -1,5 +1,6 @@
-import type { Prisma } from "@prisma/client";
-import { prisma } from "../client";
+import { firestore } from "../client";
+
+const collection = firestore.collection("blog_posts");
 
 export async function getBlogPosts(params?: {
   published?: boolean;
@@ -7,43 +8,43 @@ export async function getBlogPosts(params?: {
   page?: number;
   pageSize?: number;
 }) {
-  const { published = true, search, page = 1, pageSize = 12 } = params ?? {};
+  const { published = true, page = 1, pageSize = 12 } = params ?? {};
 
-  const where: Prisma.BlogPostWhereInput = {
-    ...(published && { published: true }),
-    ...(search && {
-      OR: [
-        { title: { contains: search, mode: "insensitive" as const } },
-        { excerpt: { contains: search, mode: "insensitive" as const } },
-      ],
-    }),
-  };
+  let query: FirebaseFirestore.Query = collection.orderBy("publishedAt", "desc");
 
-  const [posts, total] = await Promise.all([
-    prisma.blogPost.findMany({
-      where,
-      include: { author: true },
-      orderBy: { publishedAt: "desc" },
-      skip: (page - 1) * pageSize,
-      take: pageSize,
-    }),
-    prisma.blogPost.count({ where }),
-  ]);
+  if (published) query = query.where("published", "==", true);
+
+  const countSnap = await query.count().get();
+  const total = countSnap.data().count;
+
+  const snap = await query
+    .offset((page - 1) * pageSize)
+    .limit(pageSize)
+    .get();
+
+  const posts = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
 
   return { posts, total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
 }
 
 export async function getBlogPostBySlug(slug: string) {
-  return prisma.blogPost.findUnique({
-    where: { slug },
-    include: { author: true },
+  const snap = await collection.where("slug", "==", slug).limit(1).get();
+  if (snap.empty) return null;
+  const doc = snap.docs[0];
+  return { id: doc.id, ...doc.data() };
+}
+
+export async function createBlogPost(data: Record<string, unknown>) {
+  const ref = await collection.add({
+    ...data,
+    createdAt: new Date(),
+    updatedAt: new Date(),
   });
+  return { id: ref.id, ...data };
 }
 
-export async function createBlogPost(data: Prisma.BlogPostCreateInput) {
-  return prisma.blogPost.create({ data });
-}
-
-export async function updateBlogPost(id: string, data: Prisma.BlogPostUpdateInput) {
-  return prisma.blogPost.update({ where: { id }, data });
+export async function updateBlogPost(id: string, data: Record<string, unknown>) {
+  await collection.doc(id).update({ ...data, updatedAt: new Date() });
+  const doc = await collection.doc(id).get();
+  return { id: doc.id, ...doc.data() };
 }

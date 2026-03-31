@@ -1,5 +1,6 @@
-import type { Prisma } from "@prisma/client";
-import { prisma } from "../client";
+import { firestore } from "../client";
+
+const collection = firestore.collection("startups");
 
 export async function getStartups(params?: {
   status?: string;
@@ -8,57 +9,48 @@ export async function getStartups(params?: {
   page?: number;
   pageSize?: number;
 }) {
-  const { status, stage, search, page = 1, pageSize = 12 } = params ?? {};
+  const { status, stage, page = 1, pageSize = 12 } = params ?? {};
 
-  const where: Prisma.StartupWhereInput = {
-    ...(status && { status: status as Prisma.EnumStartupStatusFilter["equals"] }),
-    ...(stage && { stage: stage as Prisma.EnumStartupStageFilter["equals"] }),
-    ...(search && {
-      OR: [
-        { name: { contains: search, mode: "insensitive" as const } },
-        { tagline: { contains: search, mode: "insensitive" as const } },
-      ],
-    }),
-  };
+  let query: FirebaseFirestore.Query = collection.orderBy("createdAt", "desc");
 
-  const [startups, total] = await Promise.all([
-    prisma.startup.findMany({
-      where,
-      include: {
-        tags: { include: { tag: true } },
-        founder: true,
-        _count: { select: { teamMembers: true } },
-      },
-      orderBy: { createdAt: "desc" },
-      skip: (page - 1) * pageSize,
-      take: pageSize,
-    }),
-    prisma.startup.count({ where }),
-  ]);
+  if (status) query = query.where("status", "==", status);
+  if (stage) query = query.where("stage", "==", stage);
+
+  const countSnap = await query.count().get();
+  const total = countSnap.data().count;
+
+  const snap = await query
+    .offset((page - 1) * pageSize)
+    .limit(pageSize)
+    .get();
+
+  const startups = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
 
   return { startups, total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
 }
 
 export async function getStartupBySlug(slug: string) {
-  return prisma.startup.findUnique({
-    where: { slug },
-    include: {
-      founder: true,
-      teamMembers: { include: { user: true } },
-      tags: { include: { tag: true } },
-      milestones: { orderBy: { order: "asc" } },
-    },
+  const snap = await collection.where("slug", "==", slug).limit(1).get();
+  if (snap.empty) return null;
+  const doc = snap.docs[0];
+  return { id: doc.id, ...doc.data() };
+}
+
+export async function createStartup(data: Record<string, unknown>) {
+  const ref = await collection.add({
+    ...data,
+    createdAt: new Date(),
+    updatedAt: new Date(),
   });
+  return { id: ref.id, ...data };
 }
 
-export async function createStartup(data: Prisma.StartupCreateInput) {
-  return prisma.startup.create({ data });
-}
-
-export async function updateStartup(id: string, data: Prisma.StartupUpdateInput) {
-  return prisma.startup.update({ where: { id }, data });
+export async function updateStartup(id: string, data: Record<string, unknown>) {
+  await collection.doc(id).update({ ...data, updatedAt: new Date() });
+  const doc = await collection.doc(id).get();
+  return { id: doc.id, ...doc.data() };
 }
 
 export async function deleteStartup(id: string) {
-  return prisma.startup.delete({ where: { id } });
+  await collection.doc(id).delete();
 }

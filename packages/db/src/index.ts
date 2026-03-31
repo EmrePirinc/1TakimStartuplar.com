@@ -1,2 +1,2 @@
-export { prisma } from "./client";
+export { firestore } from "./client";
 export * from "./repositories";

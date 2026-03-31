@@ -1,5 +1,6 @@
-import type { Prisma } from "@prisma/client";
-import { prisma } from "../client";
+import { firestore } from "../client";
+
+const collection = firestore.collection("events");
 
 export async function getEvents(params?: {
   upcoming?: boolean;
@@ -9,24 +10,28 @@ export async function getEvents(params?: {
 }) {
   const { upcoming = false, type, page = 1, pageSize = 12 } = params ?? {};
 
-  const where: Prisma.EventWhereInput = {
-    ...(upcoming && { startDate: { gte: new Date() } }),
-    ...(type && { type: type as Prisma.EnumEventTypeFilter["equals"] }),
-  };
+  const direction = upcoming ? "asc" : "desc";
+  let query: FirebaseFirestore.Query = collection.orderBy("startDate", direction);
 
-  const [events, total] = await Promise.all([
-    prisma.event.findMany({
-      where,
-      orderBy: { startDate: upcoming ? "asc" : "desc" },
-      skip: (page - 1) * pageSize,
-      take: pageSize,
-    }),
-    prisma.event.count({ where }),
-  ]);
+  if (upcoming) query = query.where("startDate", ">=", new Date());
+  if (type) query = query.where("type", "==", type);
+
+  const countSnap = await query.count().get();
+  const total = countSnap.data().count;
+
+  const snap = await query
+    .offset((page - 1) * pageSize)
+    .limit(pageSize)
+    .get();
+
+  const events = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
 
   return { events, total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
 }
 
 export async function getEventBySlug(slug: string) {
-  return prisma.event.findUnique({ where: { slug } });
+  const snap = await collection.where("slug", "==", slug).limit(1).get();
+  if (snap.empty) return null;
+  const doc = snap.docs[0];
+  return { id: doc.id, ...doc.data() };
 }

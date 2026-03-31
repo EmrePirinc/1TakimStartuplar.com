@@ -5,9 +5,6 @@ enablePrePostScripts: true
 onlyBuiltDependencies:
   - "@biomejs/biome"
   - "@parcel/watcher"
-  - "@prisma/client"
-  - "@prisma/engines"
   - "@sentry/cli"
   - "@swc/core"
-  - "prisma"
   - "sharp"

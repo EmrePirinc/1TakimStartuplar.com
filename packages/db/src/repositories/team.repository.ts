@@ -1,20 +1,17 @@
-import { prisma } from "../client";
+import { firestore } from "../client";
 
 export async function getTeamMembers(startupId: string) {
-  return prisma.teamMember.findMany({
-    where: { startupId },
-    include: { user: true },
-    orderBy: { joinedAt: "asc" },
-  });
+  const snap = await firestore
+    .collection("team_members")
+    .where("startupId", "==", startupId)
+    .orderBy("joinedAt", "asc")
+    .get();
+
+  return snap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
 }
 
 export async function getFounders() {
-  return prisma.user.findMany({
-    where: {
-      startups: { some: {} },
-    },
-    include: {
-      startups: { include: { startup: true } },
-    },
-  });
+  const snap = await firestore.collection("users").where("isFounder", "==", true).get();
+
+  return snap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
 }

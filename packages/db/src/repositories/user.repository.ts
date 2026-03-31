@@ -1,34 +1,42 @@
-import type { Prisma } from "@prisma/client";
-import { prisma } from "../client";
+import { firestore } from "../client";
+
+const collection = firestore.collection("users");
 
 export async function getUserById(id: string) {
-  return prisma.user.findUnique({ where: { id } });
+  const doc = await collection.doc(id).get();
+  if (!doc.exists) return null;
+  return { id: doc.id, ...doc.data() };
 }
 
 export async function getUserByEmail(email: string) {
-  return prisma.user.findUnique({ where: { email } });
+  const snap = await collection.where("email", "==", email).limit(1).get();
+  if (snap.empty) return null;
+  const doc = snap.docs[0];
+  return { id: doc.id, ...doc.data() };
 }
 
-export async function updateUser(id: string, data: Prisma.UserUpdateInput) {
-  return prisma.user.update({ where: { id }, data });
+export async function updateUser(id: string, data: Record<string, unknown>) {
+  await collection.doc(id).update({ ...data, updatedAt: new Date() });
+  const doc = await collection.doc(id).get();
+  return { id: doc.id, ...doc.data() };
 }
 
 export async function getUsers(params?: { role?: string; page?: number; pageSize?: number }) {
   const { role, page = 1, pageSize = 20 } = params ?? {};
 
-  const where: Prisma.UserWhereInput = {
-    ...(role && { role: role as Prisma.EnumUserRoleFilter["equals"] }),
-  };
+  let query: FirebaseFirestore.Query = collection.orderBy("createdAt", "desc");
 
-  const [users, total] = await Promise.all([
-    prisma.user.findMany({
-      where,
-      orderBy: { createdAt: "desc" },
-      skip: (page - 1) * pageSize,
-      take: pageSize,
-    }),
-    prisma.user.count({ where }),
-  ]);
+  if (role) query = query.where("role", "==", role);
+
+  const countSnap = await query.count().get();
+  const total = countSnap.data().count;
+
+  const snap = await query
+    .offset((page - 1) * pageSize)
+    .limit(pageSize)
+    .get();
+
+  const users = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
 
   return { users, total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
 }
