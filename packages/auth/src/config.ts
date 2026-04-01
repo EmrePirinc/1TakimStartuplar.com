@@ -1,13 +1,11 @@
+import { firestore } from "@1takim/db/client";
+import { FirestoreAdapter } from "@auth/firebase-adapter";
 import type { NextAuthConfig } from "next-auth";
 import Google from "next-auth/providers/google";
 import Resend from "next-auth/providers/resend";
 
-async function getFirestore() {
-  const { firestore } = await import("@1takim/db/client");
-  return firestore;
-}
-
 export const authConfig: NextAuthConfig = {
+  adapter: FirestoreAdapter(firestore),
   providers: [
     Google({
       clientId: process.env.AUTH_GOOGLE_ID,
@@ -30,8 +28,7 @@ export const authConfig: NextAuthConfig = {
     async signIn({ user }) {
       if (user.email) {
         try {
-          const db = await getFirestore();
-          const usersRef = db.collection("users");
+          const usersRef = firestore.collection("users");
           const snap = await usersRef.where("email", "==", user.email).limit(1).get();
 
           if (snap.empty) {
@@ -61,8 +58,7 @@ export const authConfig: NextAuthConfig = {
       if (account && user?.email) {
         token.role = "STUDENT";
         try {
-          const db = await getFirestore();
-          const usersRef = db.collection("users");
+          const usersRef = firestore.collection("users");
           const snap = await usersRef.where("email", "==", user.email).limit(1).get();
           const doc = snap.docs[0];
           if (doc) {
