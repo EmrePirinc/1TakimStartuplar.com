@@ -1,8 +1,27 @@
-import { cookies } from "next/headers";
+import { auth } from "@/lib/auth";
 
-const SESSION_TOKEN = "1takim-admin-session-2026";
+export async function getSession() {
+  return auth();
+}
+
+export async function getUserRole(): Promise<string | null> {
+  const session = await auth();
+  return session?.user?.role ?? null;
+}
 
 export async function isAdmin(): Promise<boolean> {
-  const cookieStore = await cookies();
-  return cookieStore.get("admin-session")?.value === SESSION_TOKEN;
+  const session = await auth();
+  const role = session?.user?.role;
+  return role === "ADMIN" || role === "SUPER_ADMIN";
+}
+
+export async function isMentor(): Promise<boolean> {
+  const session = await auth();
+  return session?.user?.role === "MENTOR";
+}
+
+export async function hasAdminAccess(): Promise<boolean> {
+  const session = await auth();
+  const role = session?.user?.role;
+  return role === "ADMIN" || role === "SUPER_ADMIN" || role === "MENTOR";
 }

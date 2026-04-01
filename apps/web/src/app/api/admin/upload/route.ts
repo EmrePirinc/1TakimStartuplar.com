@@ -1,19 +1,13 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { cookies } from "next/headers";
+import { checkAuth, unauthorizedResponse } from "@/lib/admin-api";
 import { NextResponse } from "next/server";
 
-const SESSION_TOKEN = "1takim-admin-session-2026";
 const ALLOWED_TYPES = ["team", "startups", "events", "mentors", "blog", "sponsors", "site"];
 
-async function isAuthenticated(): Promise<boolean> {
-  const cookieStore = await cookies();
-  return cookieStore.get("admin-session")?.value === SESSION_TOKEN;
-}
-
 export async function POST(request: Request) {
-  if (!(await isAuthenticated())) {
-    return NextResponse.json({ error: "Yetkisiz" }, { status: 401 });
+  if (!(await checkAuth())) {
+    return unauthorizedResponse();
   }
 
   const formData = await request.formData();

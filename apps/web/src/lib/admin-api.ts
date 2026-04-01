@@ -1,13 +1,20 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { cookies } from "next/headers";
+import { auth } from "@/lib/auth";
 import { NextResponse } from "next/server";
 
-const SESSION_TOKEN = "1takim-admin-session-2026";
-
 export async function checkAuth(): Promise<boolean> {
-  const cookieStore = await cookies();
-  return cookieStore.get("admin-session")?.value === SESSION_TOKEN;
+  const session = await auth();
+  if (!session?.user?.role) return false;
+  const role = session.user.role;
+  return role === "ADMIN" || role === "SUPER_ADMIN" || role === "MENTOR";
+}
+
+export async function checkAdminOnly(): Promise<boolean> {
+  const session = await auth();
+  if (!session?.user?.role) return false;
+  const role = session.user.role;
+  return role === "ADMIN" || role === "SUPER_ADMIN";
 }
 
 export function unauthorizedResponse() {

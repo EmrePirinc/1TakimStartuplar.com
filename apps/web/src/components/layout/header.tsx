@@ -16,21 +16,33 @@ const navItems = [
   { key: "contact", href: "/iletisim" },
 ] as const;
 
+interface UserInfo {
+  authenticated: boolean;
+  user?: {
+    name: string | null;
+    image: string | null;
+    role: string;
+  };
+}
+
 export function Header() {
   const t = useTranslations("Navigation");
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [userInfo, setUserInfo] = useState<UserInfo>({ authenticated: false });
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: re-check auth on navigation
   useEffect(() => {
     fetch("/api/admin/me", { credentials: "same-origin" })
       .then((r) => r.json())
-      .then((d) => {
-        setIsAdmin(d.authenticated === true);
-      })
-      .catch(() => setIsAdmin(false));
+      .then((d: UserInfo) => setUserInfo(d))
+      .catch(() => setUserInfo({ authenticated: false }));
   }, [pathname]);
+
+  const hasPanel =
+    userInfo.user?.role === "ADMIN" ||
+    userInfo.user?.role === "SUPER_ADMIN" ||
+    userInfo.user?.role === "MENTOR";
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-xl backdrop-saturate-150">
@@ -61,9 +73,7 @@ export function Header() {
                 }`}
               >
                 <span className="relative z-10">{t(item.key)}</span>
-                {/* Hover background glow */}
                 <span className="absolute inset-0 -z-0 scale-90 rounded-lg bg-accent/0 transition-all duration-300 group-hover:scale-100" />
-                {/* Active indicator */}
                 {isActive && (
                   <span className="absolute bottom-0.5 left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full bg-accent" />
                 )}
@@ -74,25 +84,35 @@ export function Header() {
 
         {/* Actions */}
         <div className="flex items-center gap-1">
-          {isAdmin ? (
+          {userInfo.authenticated ? (
             <>
-              <Link
-                href="/admin"
-                className="hidden items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-[13px] font-semibold text-white shadow-md shadow-accent/10 transition-all hover:shadow-lg hover:-translate-y-px sm:inline-flex"
-              >
-                Admin Panel
-              </Link>
-              <button
-                type="button"
-                onClick={async () => {
-                  await fetch("/api/admin/logout", { method: "POST" });
-                  setIsAdmin(false);
-                  window.location.href = "/";
-                }}
-                className="hidden items-center rounded-xl px-3 py-2 text-[12px] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:inline-flex"
-              >
-                Çıkış
-              </button>
+              {hasPanel && (
+                <Link
+                  href="/admin"
+                  className="hidden items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-[13px] font-semibold text-white shadow-md shadow-accent/10 transition-all hover:shadow-lg hover:-translate-y-px sm:inline-flex"
+                >
+                  {userInfo.user?.role === "MENTOR" ? "Mentör Paneli" : "Admin Panel"}
+                </Link>
+              )}
+              <div className="hidden items-center gap-2 sm:flex">
+                {userInfo.user?.image && (
+                  <img
+                    src={userInfo.user.image}
+                    alt=""
+                    className="h-8 w-8 rounded-full border border-border"
+                  />
+                )}
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const { signOut } = await import("next-auth/react");
+                    await signOut({ callbackUrl: "/" });
+                  }}
+                  className="items-center rounded-xl px-3 py-2 text-[12px] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground inline-flex"
+                >
+                  Çıkış
+                </button>
+              </div>
             </>
           ) : (
             <Link
@@ -167,6 +187,35 @@ export function Header() {
                 </Link>
               );
             })}
+            {userInfo.authenticated && hasPanel && (
+              <Link
+                href="/admin"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-xl px-4 py-3 text-sm font-semibold text-accent"
+              >
+                {userInfo.user?.role === "MENTOR" ? "Mentör Paneli" : "Admin Panel"}
+              </Link>
+            )}
+            {userInfo.authenticated ? (
+              <button
+                type="button"
+                onClick={async () => {
+                  const { signOut } = await import("next-auth/react");
+                  await signOut({ callbackUrl: "/" });
+                }}
+                className="rounded-xl px-4 py-3 text-left text-sm font-medium text-muted-foreground"
+              >
+                Çıkış Yap
+              </button>
+            ) : (
+              <Link
+                href="/giris"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-xl px-4 py-3 text-sm font-semibold text-brand"
+              >
+                {t("login")}
+              </Link>
+            )}
           </div>
         </nav>
       )}

@@ -4,18 +4,26 @@ import { routing } from "./i18n/routing";
 
 const intlMiddleware = createIntlMiddleware(routing);
 
-const SESSION_TOKEN = "1takim-admin-session-2026";
+function hasAuthCookie(request: NextRequest): boolean {
+  // NextAuth v5 JWT session cookies
+  return (
+    request.cookies.has("authjs.session-token") ||
+    request.cookies.has("__Secure-authjs.session-token") ||
+    request.cookies.has("next-auth.session-token") ||
+    request.cookies.has("__Secure-next-auth.session-token")
+  );
+}
 
 export default function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const isLoggedIn = request.cookies.get("admin-session")?.value === SESSION_TOKEN;
+  const isLoggedIn = hasAuthCookie(request);
 
-  // /giris'e gelen kullanıcı zaten giriş yapmışsa /admin'e yönlendir
+  // /giris'e gelen kullanici zaten giris yapmissa ana sayfaya yonlendir
   if ((pathname === "/giris" || pathname === "/en/giris") && isLoggedIn) {
-    return NextResponse.redirect(new URL("/admin", request.url));
+    return NextResponse.redirect(new URL("/", request.url));
   }
 
-  // /admin/* sayfalarına yetkisiz erişim → /giris'e yönlendir
+  // /admin/* sayfarina yetkisiz erisim → /giris'e yonlendir
   if ((pathname.startsWith("/admin") || pathname.startsWith("/en/admin")) && !isLoggedIn) {
     return NextResponse.redirect(new URL("/giris", request.url));
   }

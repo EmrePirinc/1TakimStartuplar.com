@@ -1,10 +1,21 @@
-import { cookies } from "next/headers";
+import { auth } from "@/lib/auth";
 import { NextResponse } from "next/server";
 
-const SESSION_TOKEN = "1takim-admin-session-2026";
-
 export async function GET() {
-  const cookieStore = await cookies();
-  const authenticated = cookieStore.get("admin-session")?.value === SESSION_TOKEN;
-  return NextResponse.json({ authenticated });
+  const session = await auth();
+
+  if (!session?.user) {
+    return NextResponse.json({ authenticated: false });
+  }
+
+  return NextResponse.json({
+    authenticated: true,
+    user: {
+      id: session.user.id,
+      name: session.user.name,
+      email: session.user.email,
+      image: session.user.image,
+      role: session.user.role,
+    },
+  });
 }
