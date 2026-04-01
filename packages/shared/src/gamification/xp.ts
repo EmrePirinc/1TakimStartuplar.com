@@ -34,7 +34,7 @@ export function getLevelForXP(xp: number): {
   nextLevelXP: number | null;
   progress: number;
 } {
-  let currentLevel = XP_LEVELS[0];
+  let currentLevel: (typeof XP_LEVELS)[number] = XP_LEVELS[0];
 
   for (const level of XP_LEVELS) {
     if (xp >= level.xp) {

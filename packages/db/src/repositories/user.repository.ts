@@ -12,6 +12,7 @@ export async function getUserByEmail(email: string) {
   const snap = await collection.where("email", "==", email).limit(1).get();
   if (snap.empty) return null;
   const doc = snap.docs[0];
+  if (!doc) return null;
   return { id: doc.id, ...doc.data() };
 }
 

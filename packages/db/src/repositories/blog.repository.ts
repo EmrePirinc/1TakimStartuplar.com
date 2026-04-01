@@ -31,6 +31,7 @@ export async function getBlogPostBySlug(slug: string) {
   const snap = await collection.where("slug", "==", slug).limit(1).get();
   if (snap.empty) return null;
   const doc = snap.docs[0];
+  if (!doc) return null;
   return { id: doc.id, ...doc.data() };
 }
 
