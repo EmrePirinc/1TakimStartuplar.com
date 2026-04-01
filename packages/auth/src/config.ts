@@ -1,20 +1,11 @@
+import { firestore } from "@1takim/db/client";
+import { FirestoreAdapter } from "@auth/firebase-adapter";
 import type { NextAuthConfig } from "next-auth";
-import type { Adapter } from "next-auth/adapters";
 import Google from "next-auth/providers/google";
 import Resend from "next-auth/providers/resend";
 
-function getAdapter(): Adapter | undefined {
-  try {
-    const { firestore } = require("@1takim/db/client");
-    const { FirestoreAdapter } = require("@auth/firebase-adapter");
-    return FirestoreAdapter(firestore);
-  } catch {
-    return undefined;
-  }
-}
-
 export const authConfig: NextAuthConfig = {
-  adapter: getAdapter(),
+  adapter: FirestoreAdapter(firestore),
   providers: [
     Google({
       clientId: process.env.AUTH_GOOGLE_ID,
@@ -37,7 +28,6 @@ export const authConfig: NextAuthConfig = {
     async signIn({ user }) {
       if (user.email) {
         try {
-          const { firestore } = require("@1takim/db/client");
           const usersRef = firestore.collection("users");
           const snap = await usersRef.where("email", "==", user.email).limit(1).get();
 
@@ -69,13 +59,13 @@ export const authConfig: NextAuthConfig = {
       if (account && user?.email) {
         token.role = "STUDENT";
         try {
-          const { firestore } = require("@1takim/db/client");
           const usersRef = firestore.collection("users");
           const snap = await usersRef.where("email", "==", user.email).limit(1).get();
-          if (!snap.empty) {
-            const userData = snap.docs[0].data();
+          const doc = snap.docs[0];
+          if (doc) {
+            const userData = doc.data();
             token.role = userData.role ?? "STUDENT";
-            token.firestoreId = snap.docs[0].id;
+            token.firestoreId = doc.id;
           }
         } catch {
           // Firestore unavailable — default to STUDENT
