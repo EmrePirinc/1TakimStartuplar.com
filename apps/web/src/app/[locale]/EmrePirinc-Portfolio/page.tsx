@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const skills = [
   {
@@ -12,53 +12,43 @@ const skills = [
       "LLM",
       "Prompt Engineering",
       "Data Science",
+      "Data Analysis",
     ],
   },
   { category: "sap", items: ["SAP Business One", "SAP ERP", "SAP Joule AI", "Crystal Reports"] },
-  { category: "dev", items: ["Python", "SQL", "HTML/CSS", "Figma", "Test Automation"] },
+  {
+    category: "dev",
+    items: ["Python", "SQL", "HTML/CSS", "Figma", "Test Automation", "Blockchain"],
+  },
   {
     category: "business",
-    items: ["Project Management", "Business Analysis", "Scrum", "Kanban", "ISO 9001"],
+    items: [
+      "Project Management",
+      "Business Analysis",
+      "Scrum",
+      "Kanban",
+      "ISO 9001",
+      "Microsoft Excel",
+    ],
   },
 ] as const;
 
 const experiences = [
-  {
-    role: "founder",
-    company: "1 Takım Startuplar",
-    period: "2026.02 –",
-    type: "startup",
-  },
-  {
-    role: "hero_consultant",
-    company: "AIFTeam",
-    period: "2026.01 – 2026.02",
-    type: "work",
-  },
-  {
-    role: "sap_consultant",
-    company: "AIFTeam",
-    period: "2025.07 – 2026.02",
-    type: "work",
-  },
-  {
-    role: "sap_intern",
-    company: "AIFTeam",
-    period: "2025.02 – 2025.06",
-    type: "work",
-  },
-  {
-    role: "ai_content",
-    company: "Seratu Medya",
-    period: "2024.07 – 2024.09",
-    type: "work",
-  },
+  { role: "founder", company: "1 Takım Startuplar", period: "2026.02 –", type: "startup" },
+  { role: "hero_consultant", company: "AIFTeam", period: "2026.01 – 2026.02", type: "work" },
+  { role: "sap_consultant", company: "AIFTeam", period: "2025.07 – 2026.02", type: "work" },
+  { role: "sap_intern", company: "AIFTeam", period: "2025.02 – 2025.06", type: "work" },
+  { role: "ai_content", company: "Seratu Medya", period: "2024.07 – 2024.09", type: "work" },
+  { role: "packaging", company: "TTT-auto", period: "2023.08 – 2023.10", type: "work" },
+  { role: "social_media", company: "TİİBÖT", period: "2022.03 – 2022.06", type: "volunteer" },
 ] as const;
 
 const projects = [
   { key: "tubitak", tags: ["AI", "Research", "TÜBİTAK"] },
   { key: "sap_anadolu", tags: ["SAP B1", "ERP", "Go-Live"] },
   { key: "qdms", tags: ["ISO 9001", "Scrum", "QMS"] },
+  { key: "sma", tags: ["Mobile", "UI/UX", "Social Impact"] },
+  { key: "uber", tags: ["Business Analysis", "UML", "Wireframe"] },
   { key: "epark", tags: ["Blockchain", "AI", "IoT"] },
   { key: "1takim", tags: ["Next.js", "AI", "Startup"] },
 ] as const;
@@ -70,8 +60,42 @@ const certifications = [
   { name: "Insider One AI Weekend Certification", org: "Insider One", year: "2026" },
   { name: "Google Cloud Introduction to Data Engineering", org: "IDSA", year: "2026" },
   { name: "CSCON'26 (IEEE Computer Society Congress)", org: "IEEE", year: "2026" },
-  { name: "Business Analysis and PO with AI Assistance", org: "BA-WORKS", year: "2024" },
+  {
+    name: "Veri Bilimi ve Yapay Zeka Zirvesi Datacamp'2025",
+    org: "Boğaziçi Üniversitesi",
+    year: "2025",
+  },
+  {
+    name: "Python ile Programlamaya Giriş DATACAMP'25",
+    org: "Boğaziçi Üniversitesi",
+    year: "2025",
+  },
+  { name: "Querying MS SQL", org: "Miuul", year: "2025" },
+  { name: "Uygulamalarla SQL Öğreniyorum", org: "BTK Akademi", year: "2025" },
+  { name: "SAP Business One Katılım Sertifikası", org: "UpexTech", year: "2025" },
+  { name: "Data Analysis in Excel", org: "DataCamp", year: "2024" },
   { name: "Time Series Analysis in Python", org: "DataCamp", year: "2024" },
+  { name: "Veri Bilimi Zirvesi Datacamp24", org: "Boğaziçi Üniversitesi", year: "2024" },
+  { name: "Business Analysis and PO with AI Assistance", org: "BA-WORKS", year: "2024" },
+  {
+    name: "Veri Ön İşleme",
+    org: "T.C. Cumhurbaşkanlığı Dijital Dönüşüm Ofisi",
+    year: "2024",
+  },
+  {
+    name: "Haliç Üniversitesi Bilişim ve İnovasyon Zirvesi",
+    org: "Haliç Üniversitesi",
+    year: "2023",
+  },
+  { name: "Yeni Başlayanlar için BlockChain", org: "SAÜ Blockchain Topluluğu", year: "2022" },
+  { name: "Boğaziçi DataCamp'22 Veri Bilimi Zirvesi", org: "Boğaziçi Üniversitesi", year: "2022" },
+  { name: "Blockchain Okuryazarlığı Farkındalık Eğitimi", org: "Habitat Derneği", year: "2022" },
+  {
+    name: "How to Start Girişimcilik Zirvesi",
+    org: "Boğaziçi Üniversitesi İşletme Kulübü",
+    year: "2022",
+  },
+  { name: "Boğaziçi DataCamp'21 Veri Bilimi Zirvesi", org: "Boğaziçi Üniversitesi", year: "2021" },
 ] as const;
 
 const esportsAchievements = [
@@ -79,18 +103,41 @@ const esportsAchievements = [
   { key: "super_league", year: "2020" },
   { key: "mvp_champion_1", year: "2020" },
   { key: "mvp_champion_2", year: "2020" },
+  { key: "paycell_4", year: "2020" },
+  { key: "paycell_tdm_2", year: "2020" },
+  { key: "ininal", year: "2020" },
 ] as const;
 
 export default function PortfolioPage() {
   const t = useTranslations("Portfolio");
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+  const [projectPdfs, setProjectPdfs] = useState<Record<string, string[]>>({});
+  const [activeSlides, setActiveSlides] = useState<Record<string, number>>({});
+  const fileInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
 
   function handlePhotoUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (file) {
-      const url = URL.createObjectURL(file);
-      setPhotoUrl(url);
+      setPhotoUrl(URL.createObjectURL(file));
     }
+  }
+
+  function handlePdfUpload(projectKey: string, e: React.ChangeEvent<HTMLInputElement>) {
+    const files = e.target.files;
+    if (!files) return;
+    const urls = Array.from(files).map((f) => URL.createObjectURL(f));
+    setProjectPdfs((prev) => ({ ...prev, [projectKey]: [...(prev[projectKey] ?? []), ...urls] }));
+    setActiveSlides((prev) => ({ ...prev, [projectKey]: prev[projectKey] ?? 0 }));
+  }
+
+  function navigateSlide(projectKey: string, direction: number) {
+    const slides = projectPdfs[projectKey];
+    if (!slides) return;
+    setActiveSlides((prev) => {
+      const current = prev[projectKey] ?? 0;
+      const next = (current + direction + slides.length) % slides.length;
+      return { ...prev, [projectKey]: next };
+    });
   }
 
   return (
@@ -228,7 +275,7 @@ export default function PortfolioPage() {
                   <div className="absolute left-[11px] top-6 h-full w-px bg-border" />
                 )}
                 <div
-                  className={`relative z-10 mt-1.5 h-[22px] w-[22px] shrink-0 rounded-full border-2 ${exp.type === "startup" ? "border-cta bg-cta/10" : "border-accent bg-background"}`}
+                  className={`relative z-10 mt-1.5 h-[22px] w-[22px] shrink-0 rounded-full border-2 ${exp.type === "startup" ? "border-cta bg-cta/10" : exp.type === "volunteer" ? "border-green-500 bg-green-500/10" : "border-accent bg-background"}`}
                 />
                 <div className="flex-1">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -249,7 +296,7 @@ export default function PortfolioPage() {
           </div>
         </div>
 
-        {/* Projects */}
+        {/* Projects with PDF Slideshow */}
         <div className="mt-16">
           <h2 className="text-2xl font-bold tracking-tight text-foreground">
             {t("projects_title")}
@@ -276,6 +323,79 @@ export default function PortfolioPage() {
                     </span>
                   ))}
                 </div>
+
+                {/* PDF Slideshow */}
+                {(() => {
+                  const slides = projectPdfs[project.key];
+                  if (!slides || slides.length === 0) return null;
+                  const currentSlide = activeSlides[project.key] ?? 0;
+                  return (
+                    <div className="mt-4">
+                      <div className="relative overflow-hidden rounded-xl border border-border/60 bg-secondary">
+                        <iframe
+                          src={slides[currentSlide]}
+                          title={`${project.key} slide`}
+                          className="h-48 w-full"
+                        />
+                        {slides.length > 1 && (
+                          <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-background/80 px-3 py-1.5 backdrop-blur-sm">
+                            <button
+                              type="button"
+                              onClick={() => navigateSlide(project.key, -1)}
+                              className="rounded-lg px-2 py-1 text-[12px] font-medium text-foreground hover:bg-secondary"
+                            >
+                              &larr;
+                            </button>
+                            <span className="text-[11px] text-muted-foreground">
+                              {currentSlide + 1} / {slides.length}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => navigateSlide(project.key, 1)}
+                              className="rounded-lg px-2 py-1 text-[12px] font-medium text-foreground hover:bg-secondary"
+                            >
+                              &rarr;
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
+
+                <button
+                  type="button"
+                  onClick={() => fileInputRefs.current[project.key]?.click()}
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-secondary px-3 py-1.5 text-[12px] font-medium text-muted-foreground transition-all hover:bg-accent/10 hover:text-accent"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                  {t("upload_pdf")}
+                </button>
+                <input
+                  ref={(el) => {
+                    fileInputRefs.current[project.key] = el;
+                  }}
+                  type="file"
+                  accept=".pdf,image/*"
+                  multiple
+                  onChange={(e) => handlePdfUpload(project.key, e)}
+                  className="hidden"
+                />
               </div>
             ))}
           </div>
@@ -372,6 +492,30 @@ export default function PortfolioPage() {
                 <span className="text-[12px] font-medium text-muted-foreground">2025 – 2027</span>
               </div>
               <p className="mt-1 text-[13px] text-accent">{t("edu_istanbul_dept")}</p>
+            </div>
+            <div className="rounded-2xl border border-border/60 bg-card p-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-[15px] font-semibold text-foreground">{t("edu_bakircay")}</h3>
+                <span className="text-[12px] font-medium text-muted-foreground">2019 – 2021</span>
+              </div>
+              <p className="mt-1 text-[13px] text-accent">{t("edu_bakircay_dept")}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Languages */}
+        <div className="mt-16">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground">
+            {t("languages_title")}
+          </h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl border border-border/60 bg-card p-6">
+              <h3 className="text-[15px] font-semibold text-foreground">{t("lang_tr")}</h3>
+              <p className="mt-1 text-[13px] text-muted-foreground">{t("lang_tr_level")}</p>
+            </div>
+            <div className="rounded-2xl border border-border/60 bg-card p-6">
+              <h3 className="text-[15px] font-semibold text-foreground">{t("lang_en")}</h3>
+              <p className="mt-1 text-[13px] text-muted-foreground">{t("lang_en_level")}</p>
             </div>
           </div>
         </div>
