@@ -1,0 +1,403 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+
+const skills = [
+  {
+    category: "ai",
+    items: [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "LLM",
+      "Prompt Engineering",
+      "Data Science",
+    ],
+  },
+  { category: "sap", items: ["SAP Business One", "SAP ERP", "SAP Joule AI", "Crystal Reports"] },
+  { category: "dev", items: ["Python", "SQL", "HTML/CSS", "Figma", "Test Automation"] },
+  {
+    category: "business",
+    items: ["Project Management", "Business Analysis", "Scrum", "Kanban", "ISO 9001"],
+  },
+] as const;
+
+const experiences = [
+  {
+    role: "founder",
+    company: "1 Takım Startuplar",
+    period: "2026.02 –",
+    type: "startup",
+  },
+  {
+    role: "hero_consultant",
+    company: "AIFTeam",
+    period: "2026.01 – 2026.02",
+    type: "work",
+  },
+  {
+    role: "sap_consultant",
+    company: "AIFTeam",
+    period: "2025.07 – 2026.02",
+    type: "work",
+  },
+  {
+    role: "sap_intern",
+    company: "AIFTeam",
+    period: "2025.02 – 2025.06",
+    type: "work",
+  },
+  {
+    role: "ai_content",
+    company: "Seratu Medya",
+    period: "2024.07 – 2024.09",
+    type: "work",
+  },
+] as const;
+
+const projects = [
+  { key: "tubitak", tags: ["AI", "Research", "TÜBİTAK"] },
+  { key: "sap_anadolu", tags: ["SAP B1", "ERP", "Go-Live"] },
+  { key: "qdms", tags: ["ISO 9001", "Scrum", "QMS"] },
+  { key: "epark", tags: ["Blockchain", "AI", "IoT"] },
+  { key: "1takim", tags: ["Next.js", "AI", "Startup"] },
+] as const;
+
+const certifications = [
+  { name: "SAP Certified – SAP Business One", org: "SAP", year: "2026" },
+  { name: "Artificial Intelligence – 2602 Early Release Series", org: "SAP", year: "2026" },
+  { name: "Introduction to Large Language Models", org: "Google Cloud", year: "2026" },
+  { name: "Insider One AI Weekend Certification", org: "Insider One", year: "2026" },
+  { name: "Google Cloud Introduction to Data Engineering", org: "IDSA", year: "2026" },
+  { name: "CSCON'26 (IEEE Computer Society Congress)", org: "IEEE", year: "2026" },
+  { name: "Business Analysis and PO with AI Assistance", org: "BA-WORKS", year: "2024" },
+  { name: "Time Series Analysis in Python", org: "DataCamp", year: "2024" },
+] as const;
+
+const esportsAchievements = [
+  { key: "turkey_2nd", year: "2021" },
+  { key: "super_league", year: "2020" },
+  { key: "mvp_champion_1", year: "2020" },
+  { key: "mvp_champion_2", year: "2020" },
+] as const;
+
+export default function PortfolioPage() {
+  const t = useTranslations("Portfolio");
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+
+  function handlePhotoUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (file) {
+      const url = URL.createObjectURL(file);
+      setPhotoUrl(url);
+    }
+  }
+
+  return (
+    <main className="py-16 sm:py-24">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        {/* Hero */}
+        <div className="flex flex-col items-center text-center">
+          <label htmlFor="photo-upload" className="group relative cursor-pointer">
+            <div className="flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-4 border-accent/30 bg-secondary transition-all group-hover:border-accent/60">
+              {photoUrl ? (
+                <img src={photoUrl} alt="Emre Pirinç" className="h-full w-full object-cover" />
+              ) : (
+                <div className="flex flex-col items-center gap-1 text-muted-foreground">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                  <span className="text-[11px]">{t("upload_photo")}</span>
+                </div>
+              )}
+            </div>
+            <input
+              id="photo-upload"
+              type="file"
+              accept="image/*"
+              onChange={handlePhotoUpload}
+              className="hidden"
+            />
+          </label>
+
+          <h1 className="mt-6 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            Emre Pirinc
+          </h1>
+          <p className="mt-2 text-lg font-medium text-accent">{t("tagline")}</p>
+          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
+            {t("bio")}
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="https://linkedin.com/in/emre-pirinc"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2 text-[13px] font-medium text-foreground transition-all hover:border-accent/30 hover:shadow-md"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+              LinkedIn
+            </a>
+            <a
+              href="mailto:info@1takimstartuplar.com"
+              className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2 text-[13px] font-medium text-foreground transition-all hover:border-accent/30 hover:shadow-md"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              {t("contact_me")}
+            </a>
+          </div>
+        </div>
+
+        {/* AI Vision */}
+        <div className="mt-16 rounded-2xl border border-accent/20 bg-accent/5 p-6 sm:p-8">
+          <h2 className="text-xl font-bold text-foreground">{t("vision_title")}</h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+            {t("vision_text")}
+          </p>
+        </div>
+
+        {/* Skills */}
+        <div className="mt-16">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground">{t("skills_title")}</h2>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {skills.map((group) => (
+              <div key={group.category} className="rounded-2xl border border-border/60 bg-card p-6">
+                <h3 className="text-[13px] font-semibold uppercase tracking-wider text-accent">
+                  {t(`skill_${group.category}`)}
+                </h3>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-lg bg-secondary px-3 py-1.5 text-[13px] font-medium text-foreground"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Experience */}
+        <div className="mt-16">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground">
+            {t("experience_title")}
+          </h2>
+          <div className="mt-8 space-y-0">
+            {experiences.map((exp, i) => (
+              <div key={exp.role} className="relative flex gap-4 pb-8 last:pb-0">
+                {i < experiences.length - 1 && (
+                  <div className="absolute left-[11px] top-6 h-full w-px bg-border" />
+                )}
+                <div
+                  className={`relative z-10 mt-1.5 h-[22px] w-[22px] shrink-0 rounded-full border-2 ${exp.type === "startup" ? "border-cta bg-cta/10" : "border-accent bg-background"}`}
+                />
+                <div className="flex-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="text-[15px] font-semibold text-foreground">
+                      {t(`exp_${exp.role}`)}
+                    </h3>
+                    <span className="text-[12px] font-medium text-muted-foreground">
+                      {exp.period}
+                    </span>
+                  </div>
+                  <p className="text-[13px] font-medium text-accent">{exp.company}</p>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-muted-foreground">
+                    {t(`exp_${exp.role}_desc`)}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Projects */}
+        <div className="mt-16">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground">
+            {t("projects_title")}
+          </h2>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            {projects.map((project) => (
+              <div
+                key={project.key}
+                className="rounded-2xl border border-border/60 bg-card p-6 transition-all duration-200 hover:border-accent/30 hover:shadow-md"
+              >
+                <h3 className="text-[15px] font-semibold text-foreground">
+                  {t(`proj_${project.key}`)}
+                </h3>
+                <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+                  {t(`proj_${project.key}_desc`)}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Certifications */}
+        <div className="mt-16">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground">{t("certs_title")}</h2>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            {certifications.map((cert) => (
+              <div
+                key={cert.name}
+                className="flex items-start gap-3 rounded-xl border border-border/60 bg-card p-4"
+              >
+                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-[12px] font-bold text-accent">
+                  {cert.year.slice(2)}
+                </div>
+                <div>
+                  <p className="text-[13px] font-semibold text-foreground">{cert.name}</p>
+                  <p className="text-[12px] text-muted-foreground">{cert.org}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* E-Sports */}
+        <div className="mt-16">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground">
+            {t("esports_title")}
+          </h2>
+          <p className="mt-2 text-[14px] text-muted-foreground">{t("esports_subtitle")}</p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {esportsAchievements.map((achievement) => (
+              <div
+                key={achievement.key}
+                className="rounded-2xl border border-border/60 bg-card p-5 transition-all duration-200 hover:border-accent/30 hover:shadow-md"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cta/10">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="text-cta"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                      <path d="M4 22h16" />
+                      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="text-[14px] font-semibold text-foreground">
+                      {t(`esports_${achievement.key}`)}
+                    </p>
+                    <p className="text-[12px] text-muted-foreground">{achievement.year}</p>
+                  </div>
+                </div>
+                <p className="mt-2 text-[13px] text-muted-foreground">
+                  {t(`esports_${achievement.key}_desc`)}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Education */}
+        <div className="mt-16">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground">
+            {t("education_title")}
+          </h2>
+          <div className="mt-8 space-y-4">
+            <div className="rounded-2xl border border-border/60 bg-card p-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-[15px] font-semibold text-foreground">{t("edu_sau")}</h3>
+                <span className="text-[12px] font-medium text-muted-foreground">2021 – 2025</span>
+              </div>
+              <p className="mt-1 text-[13px] text-accent">{t("edu_sau_dept")}</p>
+              <p className="mt-1 text-[13px] text-muted-foreground">GPA: 3.27</p>
+            </div>
+            <div className="rounded-2xl border border-border/60 bg-card p-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-[15px] font-semibold text-foreground">{t("edu_istanbul")}</h3>
+                <span className="text-[12px] font-medium text-muted-foreground">2025 – 2027</span>
+              </div>
+              <p className="mt-1 text-[13px] text-accent">{t("edu_istanbul_dept")}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Contact CTA */}
+        <div className="mt-16 rounded-2xl border border-accent/20 bg-accent/5 p-6 text-center sm:p-8">
+          <h2 className="text-xl font-bold text-foreground">{t("cta_title")}</h2>
+          <p className="mt-2 text-[14px] text-muted-foreground">{t("cta_text")}</p>
+          <div className="mt-4 flex flex-wrap justify-center gap-3">
+            <a
+              href="https://linkedin.com/in/emre-pirinc"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-[13px] font-semibold text-white transition-all hover:bg-accent/90 hover:shadow-lg"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="mailto:info@1takimstartuplar.com"
+              className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-5 py-2.5 text-[13px] font-semibold text-foreground transition-all hover:border-accent/30 hover:shadow-md"
+            >
+              {t("contact_me")}
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}

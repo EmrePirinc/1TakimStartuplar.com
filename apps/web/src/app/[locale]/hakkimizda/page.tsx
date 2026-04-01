@@ -1,5 +1,6 @@
 import { TeamCard } from "@/components/features/team-card";
 import { founders } from "@/data/team";
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 
 const values = [
@@ -71,6 +72,18 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
+        </div>
+
+        {/* Portfolio Link */}
+        <div className="mt-12 rounded-2xl border border-cta/20 bg-cta/5 p-6 sm:p-8 text-center">
+          <h3 className="text-lg font-semibold text-foreground">{t("portfolio_title")}</h3>
+          <p className="mt-2 text-[14px] text-muted-foreground">{t("portfolio_text")}</p>
+          <Link
+            href="/EmrePirinc-Portfolio"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-cta px-5 py-2.5 text-[13px] font-semibold text-white transition-all hover:bg-cta/90 hover:shadow-lg"
+          >
+            {t("portfolio_link")}
+          </Link>
         </div>
 
         {/* Close inner container for full-width team section */}
