@@ -1,5 +1,6 @@
 import { type App, cert, getApps, initializeApp } from "firebase-admin/app";
 import { type Firestore, getFirestore } from "firebase-admin/firestore";
+import { getStorage } from "firebase-admin/storage";
 
 let _firestore: Firestore | null = null;
 
@@ -18,6 +19,7 @@ function getFirebaseApp(): App | null {
 
   return initializeApp({
     credential: cert({ projectId, clientEmail, privateKey }),
+    storageBucket: process.env.FIREBASE_STORAGE_BUCKET ?? `${projectId}.firebasestorage.app`,
   });
 }
 
@@ -32,6 +34,21 @@ export function getFirestoreClient(): Firestore {
     _firestore = getFirestore(app);
   }
   return _firestore;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-unknown
+let _bucket: unknown = null;
+
+export function getStorageBucket() {
+  if (!_bucket) {
+    const app = getFirebaseApp();
+    if (!app) {
+      throw new Error("Firebase credentials missing.");
+    }
+    _bucket = getStorage(app).bucket();
+  }
+  // biome-ignore lint/suspicious/noExplicitAny: Firebase Storage Bucket type is not portable
+  return _bucket as any;
 }
 
 export const firestore = new Proxy({} as Firestore, {

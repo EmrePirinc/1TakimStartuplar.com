@@ -1,7 +1,18 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Document, Page, pdfjs } from "react-pdf";
+import "react-pdf/dist/Page/AnnotationLayer.css";
+import "react-pdf/dist/Page/TextLayer.css";
+
+pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+
+interface PortfolioFile {
+  url: string;
+  name: string;
+  type: string;
+}
 
 const skills = [
   {
@@ -108,36 +119,158 @@ const esportsAchievements = [
   { key: "ininal", year: "2020" },
 ] as const;
 
+function FileViewer({ file }: { file: PortfolioFile }) {
+  const [numPages, setNumPages] = useState(0);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const isPdf = file.type === "application/pdf";
+  const isPptx =
+    file.type.includes("presentation") ||
+    file.type.includes("powerpoint") ||
+    file.name.endsWith(".pptx") ||
+    file.name.endsWith(".ppt");
+  const isImage = file.type.startsWith("image/");
+
+  if (isPdf) {
+    return (
+      <div className="rounded-xl border border-border/60 bg-secondary">
+        <Document
+          file={file.url}
+          onLoadSuccess={({ numPages: n }) => setNumPages(n)}
+          className="flex justify-center"
+          loading={
+            <div className="flex h-48 items-center justify-center text-[13px] text-muted-foreground">
+              Loading...
+            </div>
+          }
+        >
+          <Page pageNumber={currentPage} width={400} />
+        </Document>
+        {numPages > 1 && (
+          <div className="flex items-center justify-between border-t border-border/60 px-3 py-2">
+            <button
+              type="button"
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              disabled={currentPage <= 1}
+              className="rounded-lg px-3 py-1 text-[12px] font-medium text-foreground hover:bg-background disabled:opacity-40"
+            >
+              &larr;
+            </button>
+            <span className="text-[12px] text-muted-foreground">
+              {currentPage} / {numPages}
+            </span>
+            <button
+              type="button"
+              onClick={() => setCurrentPage((p) => Math.min(numPages, p + 1))}
+              disabled={currentPage >= numPages}
+              className="rounded-lg px-3 py-1 text-[12px] font-medium text-foreground hover:bg-background disabled:opacity-40"
+            >
+              &rarr;
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (isPptx) {
+    return (
+      <div className="rounded-xl border border-border/60 bg-secondary">
+        <iframe
+          src={`https://docs.google.com/gview?url=${encodeURIComponent(file.url)}&embedded=true`}
+          title={file.name}
+          className="h-64 w-full rounded-t-xl"
+        />
+        <div className="border-t border-border/60 px-3 py-2 text-center">
+          <span className="text-[12px] text-muted-foreground">{file.name}</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (isImage) {
+    return (
+      <div className="rounded-xl border border-border/60 bg-secondary">
+        <img src={file.url} alt={file.name} className="w-full rounded-xl object-contain" />
+      </div>
+    );
+  }
+
+  return null;
+}
+
 export default function PortfolioPage() {
   const t = useTranslations("Portfolio");
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
-  const [projectPdfs, setProjectPdfs] = useState<Record<string, string[]>>({});
-  const [activeSlides, setActiveSlides] = useState<Record<string, number>>({});
+  const [projectFiles, setProjectFiles] = useState<Record<string, PortfolioFile[]>>({});
+  const [uploading, setUploading] = useState<Record<string, boolean>>({});
   const fileInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
+
+  const loadFiles = useCallback(async () => {
+    try {
+      const res = await fetch("/api/portfolio");
+      const data = await res.json();
+      if (data.files) setProjectFiles(data.files);
+    } catch {
+      // silent
+    }
+  }, []);
+
+  useEffect(() => {
+    loadFiles();
+  }, [loadFiles]);
 
   function handlePhotoUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
-    if (file) {
-      setPhotoUrl(URL.createObjectURL(file));
-    }
+    if (file) setPhotoUrl(URL.createObjectURL(file));
   }
 
-  function handlePdfUpload(projectKey: string, e: React.ChangeEvent<HTMLInputElement>) {
+  async function handleFileUpload(projectKey: string, e: React.ChangeEvent<HTMLInputElement>) {
     const files = e.target.files;
     if (!files) return;
-    const urls = Array.from(files).map((f) => URL.createObjectURL(f));
-    setProjectPdfs((prev) => ({ ...prev, [projectKey]: [...(prev[projectKey] ?? []), ...urls] }));
-    setActiveSlides((prev) => ({ ...prev, [projectKey]: prev[projectKey] ?? 0 }));
+
+    setUploading((prev) => ({ ...prev, [projectKey]: true }));
+
+    for (const file of Array.from(files)) {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("projectKey", projectKey);
+
+      try {
+        const res = await fetch("/api/portfolio", { method: "POST", body: formData });
+        const data = await res.json();
+        if (data.url) {
+          setProjectFiles((prev) => ({
+            ...prev,
+            [projectKey]: [
+              ...(prev[projectKey] ?? []),
+              { url: data.url, name: data.name, type: data.type },
+            ],
+          }));
+        }
+      } catch {
+        // silent
+      }
+    }
+
+    setUploading((prev) => ({ ...prev, [projectKey]: false }));
+    e.target.value = "";
   }
 
-  function navigateSlide(projectKey: string, direction: number) {
-    const slides = projectPdfs[projectKey];
-    if (!slides) return;
-    setActiveSlides((prev) => {
-      const current = prev[projectKey] ?? 0;
-      const next = (current + direction + slides.length) % slides.length;
-      return { ...prev, [projectKey]: next };
-    });
+  async function handleDeleteFile(projectKey: string, fileUrl: string) {
+    try {
+      await fetch("/api/portfolio", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ projectKey, fileUrl }),
+      });
+      setProjectFiles((prev) => ({
+        ...prev,
+        [projectKey]: (prev[projectKey] ?? []).filter((f) => f.url !== fileUrl),
+      }));
+    } catch {
+      // silent
+    }
   }
 
   return (
@@ -296,108 +429,93 @@ export default function PortfolioPage() {
           </div>
         </div>
 
-        {/* Projects with PDF Slideshow */}
+        {/* Projects */}
         <div className="mt-16">
           <h2 className="text-2xl font-bold tracking-tight text-foreground">
             {t("projects_title")}
           </h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
-            {projects.map((project) => (
-              <div
-                key={project.key}
-                className="rounded-2xl border border-border/60 bg-card p-6 transition-all duration-200 hover:border-accent/30 hover:shadow-md"
-              >
-                <h3 className="text-[15px] font-semibold text-foreground">
-                  {t(`proj_${project.key}`)}
-                </h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-                  {t(`proj_${project.key}_desc`)}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+            {projects.map((project) => {
+              const files = projectFiles[project.key] ?? [];
+              const isUploading = uploading[project.key] ?? false;
 
-                {/* PDF Slideshow */}
-                {(() => {
-                  const slides = projectPdfs[project.key];
-                  if (!slides || slides.length === 0) return null;
-                  const currentSlide = activeSlides[project.key] ?? 0;
-                  return (
-                    <div className="mt-4">
-                      <div className="relative overflow-hidden rounded-xl border border-border/60 bg-secondary">
-                        <iframe
-                          src={slides[currentSlide]}
-                          title={`${project.key} slide`}
-                          className="h-48 w-full"
-                        />
-                        {slides.length > 1 && (
-                          <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-background/80 px-3 py-1.5 backdrop-blur-sm">
-                            <button
-                              type="button"
-                              onClick={() => navigateSlide(project.key, -1)}
-                              className="rounded-lg px-2 py-1 text-[12px] font-medium text-foreground hover:bg-secondary"
-                            >
-                              &larr;
-                            </button>
-                            <span className="text-[11px] text-muted-foreground">
-                              {currentSlide + 1} / {slides.length}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => navigateSlide(project.key, 1)}
-                              className="rounded-lg px-2 py-1 text-[12px] font-medium text-foreground hover:bg-secondary"
-                            >
-                              &rarr;
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })()}
-
-                <button
-                  type="button"
-                  onClick={() => fileInputRefs.current[project.key]?.click()}
-                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-secondary px-3 py-1.5 text-[12px] font-medium text-muted-foreground transition-all hover:bg-accent/10 hover:text-accent"
+              return (
+                <div
+                  key={project.key}
+                  className="rounded-2xl border border-border/60 bg-card p-6 transition-all duration-200 hover:border-accent/30 hover:shadow-md"
                 >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
+                  <h3 className="text-[15px] font-semibold text-foreground">
+                    {t(`proj_${project.key}`)}
+                  </h3>
+                  <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+                    {t(`proj_${project.key}_desc`)}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Uploaded files viewer */}
+                  {files.length > 0 && (
+                    <div className="mt-4 space-y-3">
+                      {files.map((file) => (
+                        <div key={file.url} className="relative">
+                          <FileViewer file={file} />
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteFile(project.key, file.url)}
+                            className="absolute right-2 top-2 rounded-lg bg-destructive/90 px-2 py-1 text-[11px] font-medium text-white hover:bg-destructive"
+                          >
+                            &times;
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => fileInputRefs.current[project.key]?.click()}
+                    disabled={isUploading}
+                    className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-secondary px-3 py-1.5 text-[12px] font-medium text-muted-foreground transition-all hover:bg-accent/10 hover:text-accent disabled:opacity-50"
                   >
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="17 8 12 3 7 8" />
-                    <line x1="12" y1="3" x2="12" y2="15" />
-                  </svg>
-                  {t("upload_pdf")}
-                </button>
-                <input
-                  ref={(el) => {
-                    fileInputRefs.current[project.key] = el;
-                  }}
-                  type="file"
-                  accept=".pdf,image/*"
-                  multiple
-                  onChange={(e) => handlePdfUpload(project.key, e)}
-                  className="hidden"
-                />
-              </div>
-            ))}
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    {isUploading ? t("uploading") : t("upload_pdf")}
+                  </button>
+                  <input
+                    ref={(el) => {
+                      fileInputRefs.current[project.key] = el;
+                    }}
+                    type="file"
+                    accept=".pdf,.pptx,.ppt,image/*"
+                    multiple
+                    onChange={(e) => handleFileUpload(project.key, e)}
+                    className="hidden"
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
 
