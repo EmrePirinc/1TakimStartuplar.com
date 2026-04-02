@@ -1,3 +1,4 @@
+import { checkAdminOnly } from "@/lib/admin-api";
 import { NextResponse } from "next/server";
 
 const ALLOWED_TYPES = [
@@ -12,6 +13,9 @@ const MAX_SIZE = 20 * 1024 * 1024; // 20MB
 
 export async function POST(request: Request) {
   try {
+    if (!(await checkAdminOnly())) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     const formData = await request.formData();
     const file = formData.get("file") as File | null;
     const projectKey = formData.get("projectKey") as string | null;
@@ -96,6 +100,9 @@ export async function GET(request: Request) {
 
 export async function DELETE(request: Request) {
   try {
+    if (!(await checkAdminOnly())) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     const { projectKey, fileUrl } = await request.json();
     if (!projectKey || !fileUrl) {
       return NextResponse.json({ error: "projectKey and fileUrl required" }, { status: 400 });

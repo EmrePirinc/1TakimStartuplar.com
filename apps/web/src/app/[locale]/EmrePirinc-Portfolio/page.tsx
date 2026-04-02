@@ -204,6 +204,7 @@ export default function PortfolioPage() {
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [projectFiles, setProjectFiles] = useState<Record<string, PortfolioFile[]>>({});
   const [uploading, setUploading] = useState<Record<string, boolean>>({});
+  const [isAdmin, setIsAdmin] = useState(false);
   const fileInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
 
   const loadFiles = useCallback(async () => {
@@ -218,6 +219,12 @@ export default function PortfolioPage() {
 
   useEffect(() => {
     loadFiles();
+    fetch("/api/admin/me")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.role === "ADMIN" || data.role === "SUPER_ADMIN") setIsAdmin(true);
+      })
+      .catch(() => {});
   }, [loadFiles]);
 
   function handlePhotoUpload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -278,40 +285,30 @@ export default function PortfolioPage() {
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         {/* Hero */}
         <div className="flex flex-col items-center text-center">
-          <label htmlFor="photo-upload" className="group relative cursor-pointer">
-            <div className="flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-4 border-accent/30 bg-secondary transition-all group-hover:border-accent/60">
-              {photoUrl ? (
-                <img src={photoUrl} alt="Emre Pirinç" className="h-full w-full object-cover" />
-              ) : (
-                <div className="flex flex-col items-center gap-1 text-muted-foreground">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="32"
-                    height="32"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="17 8 12 3 7 8" />
-                    <line x1="12" y1="3" x2="12" y2="15" />
-                  </svg>
-                  <span className="text-[11px]">{t("upload_photo")}</span>
-                </div>
-              )}
-            </div>
-            <input
-              id="photo-upload"
-              type="file"
-              accept="image/*"
-              onChange={handlePhotoUpload}
-              className="hidden"
-            />
-          </label>
+          <div className="flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-4 border-accent/30 bg-secondary">
+            {photoUrl ? (
+              <img src={photoUrl} alt="Emre Pirinç" className="h-full w-full object-cover" />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center text-3xl font-bold text-accent">
+                EP
+              </div>
+            )}
+          </div>
+          {isAdmin && (
+            <label
+              htmlFor="photo-upload"
+              className="mt-2 cursor-pointer text-[12px] font-medium text-accent hover:underline"
+            >
+              {t("upload_photo")}
+              <input
+                id="photo-upload"
+                type="file"
+                accept="image/*"
+                onChange={handlePhotoUpload}
+                className="hidden"
+              />
+            </label>
+          )}
 
           <h1 className="mt-6 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Emre Pirinc
@@ -467,42 +464,46 @@ export default function PortfolioPage() {
                       {files.map((file) => (
                         <div key={file.url} className="relative">
                           <FileViewer file={file} />
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteFile(project.key, file.url)}
-                            className="absolute right-2 top-2 rounded-lg bg-destructive/90 px-2 py-1 text-[11px] font-medium text-white hover:bg-destructive"
-                          >
-                            &times;
-                          </button>
+                          {isAdmin && (
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteFile(project.key, file.url)}
+                              className="absolute right-2 top-2 rounded-lg bg-destructive/90 px-2 py-1 text-[11px] font-medium text-white hover:bg-destructive"
+                            >
+                              &times;
+                            </button>
+                          )}
                         </div>
                       ))}
                     </div>
                   )}
 
-                  <button
-                    type="button"
-                    onClick={() => fileInputRefs.current[project.key]?.click()}
-                    disabled={isUploading}
-                    className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-secondary px-3 py-1.5 text-[12px] font-medium text-muted-foreground transition-all hover:bg-accent/10 hover:text-accent disabled:opacity-50"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
+                  {isAdmin && (
+                    <button
+                      type="button"
+                      onClick={() => fileInputRefs.current[project.key]?.click()}
+                      disabled={isUploading}
+                      className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-secondary px-3 py-1.5 text-[12px] font-medium text-muted-foreground transition-all hover:bg-accent/10 hover:text-accent disabled:opacity-50"
                     >
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                      <polyline points="17 8 12 3 7 8" />
-                      <line x1="12" y1="3" x2="12" y2="15" />
-                    </svg>
-                    {isUploading ? t("uploading") : t("upload_pdf")}
-                  </button>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                      </svg>
+                      {isUploading ? t("uploading") : t("upload_pdf")}
+                    </button>
+                  )}
                   <input
                     ref={(el) => {
                       fileInputRefs.current[project.key] = el;
