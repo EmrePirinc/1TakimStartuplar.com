@@ -289,57 +289,45 @@ function ImageViewer({ file }: { file: PortfolioFile }) {
 }
 
 function PptxViewer({ file }: { file: PortfolioFile }) {
-  const [fullscreen, setFullscreen] = useState(false);
-  const viewerUrl = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(proxyUrl(file.url))}`;
-
   return (
-    <>
-      <div className="overflow-hidden rounded-xl border border-border/60 bg-secondary">
-        <iframe src={viewerUrl} title={file.name} className="h-64 w-full" allowFullScreen />
-        <div className="flex items-center justify-between border-t border-border/60 px-3 py-2">
-          <p className="truncate text-[12px] text-muted-foreground">{file.name}</p>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => setFullscreen(true)}
-              className="rounded-lg bg-accent/10 px-3 py-1 text-[12px] font-medium text-accent hover:bg-accent/20"
-            >
-              Tam Ekran
-            </button>
-            <a
-              href={proxyUrl(file.url)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg bg-secondary px-3 py-1 text-[12px] font-medium text-muted-foreground hover:text-foreground"
-            >
-              İndir
-            </a>
-          </div>
+    <div className="overflow-hidden rounded-xl border border-border/60 bg-secondary">
+      <div className="flex items-center gap-3 p-4">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-500/10">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="text-orange-500"
+            aria-hidden="true"
+          >
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[14px] font-medium text-foreground">{file.name}</p>
+          <p className="text-[12px] text-muted-foreground">PowerPoint Sunumu</p>
         </div>
       </div>
-
-      {fullscreen && (
-        <div
-          className="fixed inset-0 z-50 flex flex-col bg-black/90 backdrop-blur-sm"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setFullscreen(false);
-          }}
-          onKeyDown={(e) => e.key === "Escape" && setFullscreen(false)}
+      <div className="flex gap-2 border-t border-border/60 px-4 py-3">
+        <a
+          href={proxyUrl(file.url)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 rounded-lg bg-accent px-4 py-2 text-center text-[13px] font-medium text-white transition-all hover:bg-accent/90"
         >
-          <div className="flex items-center justify-between px-4 py-3">
-            <p className="text-[13px] font-medium text-white">{file.name}</p>
-            <button
-              type="button"
-              onClick={() => setFullscreen(false)}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-lg text-white hover:bg-white/30"
-            >
-              &times;
-            </button>
-          </div>
-          <iframe src={viewerUrl} title={file.name} className="flex-1" allowFullScreen />
-        </div>
-      )}
-    </>
+          İndir / Aç
+        </a>
+      </div>
+    </div>
   );
 }
 
