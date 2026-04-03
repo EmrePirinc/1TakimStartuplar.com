@@ -1,6 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
-
 export interface MentorData {
   id: string;
   name: string;
@@ -17,11 +14,6 @@ export interface MentorData {
   updatedAt: string;
 }
 
-export async function getMentorsData(): Promise<MentorData[]> {
-  try {
-    const raw = await readFile(join(process.cwd(), "src/data/mentors-data.json"), "utf-8");
-    return JSON.parse(raw);
-  } catch {
-    return [];
-  }
+export function getMentorsData(): MentorData[] {
+  return [];
 }

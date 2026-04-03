@@ -1,6 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
-
 export interface StartupData {
   id: string;
   name: string;
@@ -27,11 +24,6 @@ export interface StartupData {
   updatedAt: string;
 }
 
-export async function getStartups(): Promise<StartupData[]> {
-  try {
-    const raw = await readFile(join(process.cwd(), "src/data/startups.json"), "utf-8");
-    return JSON.parse(raw);
-  } catch {
-    return [];
-  }
+export function getStartups(): StartupData[] {
+  return [];
 }

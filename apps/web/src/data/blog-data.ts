@@ -1,6 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
-
 export interface BlogPostData {
   id: string;
   title: string;
@@ -16,11 +13,6 @@ export interface BlogPostData {
   updatedAt: string;
 }
 
-export async function getBlogPostsData(): Promise<BlogPostData[]> {
-  try {
-    const raw = await readFile(join(process.cwd(), "src/data/blog-data.json"), "utf-8");
-    return JSON.parse(raw);
-  } catch {
-    return [];
-  }
+export function getBlogPostsData(): BlogPostData[] {
+  return [];
 }

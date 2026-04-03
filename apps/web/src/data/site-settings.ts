@@ -1,6 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
-
 export interface SiteSettings {
   branding: {
     primaryColor: string;
@@ -35,13 +32,8 @@ export interface SiteSettings {
   };
 }
 
-export async function getSiteSettings(): Promise<SiteSettings> {
-  try {
-    const raw = await readFile(join(process.cwd(), "src/data/site-settings.json"), "utf-8");
-    return JSON.parse(raw);
-  } catch {
-    return defaultSettings;
-  }
+export function getSiteSettings(): SiteSettings {
+  return defaultSettings;
 }
 
 const defaultSettings: SiteSettings = {

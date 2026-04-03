@@ -1,6 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
-
 export interface EventData {
   id: string;
   title: string;
@@ -18,11 +15,6 @@ export interface EventData {
   updatedAt: string;
 }
 
-export async function getEventsData(): Promise<EventData[]> {
-  try {
-    const raw = await readFile(join(process.cwd(), "src/data/events-data.json"), "utf-8");
-    return JSON.parse(raw);
-  } catch {
-    return [];
-  }
+export function getEventsData(): EventData[] {
+  return [];
 }

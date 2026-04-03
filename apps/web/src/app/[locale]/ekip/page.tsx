@@ -1,9 +1,24 @@
 import { TeamCard } from "@/components/features/team-card";
-import { founders } from "@/data/team";
+import { type TeamMemberData, founders } from "@/data/team";
 import { useTranslations } from "next-intl";
 
-export default function TeamPage() {
+async function getTeamMembers(): Promise<TeamMemberData[]> {
+  try {
+    const { firestore } = await import("@1takim/db/client");
+    const doc = await firestore.collection("site_data").doc("team").get();
+    if (doc.exists) {
+      const members = doc.data()?.members;
+      if (Array.isArray(members) && members.length > 0) return members;
+    }
+  } catch {
+    // Firestore unavailable
+  }
+  return founders;
+}
+
+export default async function TeamPage() {
   const t = useTranslations("Team");
+  const team = await getTeamMembers();
 
   return (
     <main className="py-16 sm:py-24">
@@ -22,7 +37,7 @@ export default function TeamPage() {
         <div className="mt-14">
           <h2 className="text-center text-xl font-semibold text-foreground">{t("founders")}</h2>
           <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
-            {founders.map((member) => (
+            {team.map((member) => (
               <TeamCard key={member.id} member={member} />
             ))}
           </div>

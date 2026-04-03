@@ -1,6 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
-
 export interface AboutData {
   visionTr: string;
   visionEn: string;
@@ -14,13 +11,8 @@ export interface AboutData {
   timeline: { date: string; textTr: string; textEn: string }[];
 }
 
-export async function getAboutData(): Promise<AboutData> {
-  try {
-    const raw = await readFile(join(process.cwd(), "src/data/about-data.json"), "utf-8");
-    return JSON.parse(raw);
-  } catch {
-    return defaultAbout;
-  }
+export function getAboutData(): AboutData {
+  return defaultAbout;
 }
 
 const defaultAbout: AboutData = {

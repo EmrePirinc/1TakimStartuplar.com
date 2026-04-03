@@ -1,6 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
-
 export interface SponsorData {
   id: string;
   name: string;
@@ -13,11 +10,6 @@ export interface SponsorData {
   updatedAt: string;
 }
 
-export async function getSponsorsData(): Promise<SponsorData[]> {
-  try {
-    const raw = await readFile(join(process.cwd(), "src/data/sponsors-data.json"), "utf-8");
-    return JSON.parse(raw);
-  } catch {
-    return [];
-  }
+export function getSponsorsData(): SponsorData[] {
+  return [];
 }
