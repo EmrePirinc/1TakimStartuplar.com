@@ -64,7 +64,7 @@ function PdfViewer({ file }: { file: PortfolioFile }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
-  const [zoom, setZoom] = useState(1);
+  const [zoom, setZoom] = useState(0.7);
   const containerRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(350);
 
@@ -85,8 +85,16 @@ function PdfViewer({ file }: { file: PortfolioFile }) {
       if (e.key === "Escape") setFullscreen(false);
       if (e.key === "ArrowLeft") setCurrentPage((p) => Math.max(1, p - 1));
       if (e.key === "ArrowRight") setCurrentPage((p) => Math.min(numPages, p + 1));
-      if (e.key === "+" || e.key === "=") setZoom((z) => Math.min(2, z + 0.2));
-      if (e.key === "-") setZoom((z) => Math.max(0.4, z - 0.2));
+      if (e.key === "+" || e.key === "=") setZoom((z) => Math.min(2, z + 0.1));
+      if (e.key === "-") setZoom((z) => Math.max(0.3, z - 0.1));
+      if (e.key === "F11") {
+        e.preventDefault();
+        if (document.fullscreenElement) {
+          document.exitFullscreen();
+        } else {
+          document.documentElement.requestFullscreen();
+        }
+      }
     }
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
@@ -152,9 +160,9 @@ function PdfViewer({ file }: { file: PortfolioFile }) {
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => setZoom((z) => Math.max(0.4, z - 0.2))}
+                onClick={() => setZoom((z) => Math.max(0.3, z - 0.1))}
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-[16px] font-bold text-white hover:bg-white/30"
-                title="Uzaklaş"
+                title="Uzaklaş (-)"
               >
                 −
               </button>
@@ -163,19 +171,25 @@ function PdfViewer({ file }: { file: PortfolioFile }) {
               </span>
               <button
                 type="button"
-                onClick={() => setZoom((z) => Math.min(2, z + 0.2))}
+                onClick={() => setZoom((z) => Math.min(2, z + 0.1))}
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-[16px] font-bold text-white hover:bg-white/30"
-                title="Yakınlaş"
+                title="Yakınlaş (+)"
               >
                 +
               </button>
               <button
                 type="button"
-                onClick={() => setZoom(1)}
+                onClick={() => {
+                  if (document.fullscreenElement) {
+                    document.exitFullscreen();
+                  } else {
+                    document.documentElement.requestFullscreen();
+                  }
+                }}
                 className="ml-1 rounded-full bg-white/20 px-3 py-1.5 text-[12px] font-medium text-white hover:bg-white/30"
-                title="Sığdır"
+                title="Tam Ekran (F11)"
               >
-                Sığdır
+                Tam Ekran
               </button>
             </div>
             <button
