@@ -57,13 +57,18 @@ const experiences = [
 ] as const;
 
 const projects = [
-  { key: "tubitak", tags: ["AI", "Research", "TÜBİTAK"] },
-  { key: "sap_anadolu", tags: ["SAP B1", "ERP", "Go-Live"] },
-  { key: "qdms", tags: ["ISO 9001", "Scrum", "QMS"] },
-  { key: "sma", tags: ["Mobile", "UI/UX", "Social Impact"] },
-  { key: "uber", tags: ["Business Analysis", "UML", "Wireframe"] },
-  { key: "epark", tags: ["Blockchain", "AI", "IoT"] },
-  { key: "1takim", tags: ["Next.js", "AI", "Startup"] },
+  { key: "tubitak", tags: ["AI", "Research", "TÜBİTAK"], slidesUrl: null },
+  {
+    key: "sap_anadolu",
+    tags: ["SAP B1", "ERP", "Go-Live"],
+    slidesUrl:
+      "https://docs.google.com/presentation/d/1ZjgAssC_3HUMZftrV6b6rthHIvt4n2RX/embed?start=false&loop=false&delayms=3000",
+  },
+  { key: "qdms", tags: ["ISO 9001", "Scrum", "QMS"], slidesUrl: null },
+  { key: "sma", tags: ["Mobile", "UI/UX", "Social Impact"], slidesUrl: null },
+  { key: "uber", tags: ["Business Analysis", "UML", "Wireframe"], slidesUrl: null },
+  { key: "epark", tags: ["Blockchain", "AI", "IoT"], slidesUrl: null },
+  { key: "1takim", tags: ["Next.js", "AI", "Startup"], slidesUrl: null },
 ] as const;
 
 const certifications = [
@@ -444,6 +449,18 @@ export default function PortfolioPage() {
                       </span>
                     ))}
                   </div>
+
+                  {/* Google Slides embed */}
+                  {project.slidesUrl && (
+                    <div className="mt-4 overflow-hidden rounded-xl border border-border/60">
+                      <iframe
+                        src={project.slidesUrl}
+                        title={t(`proj_${project.key}`)}
+                        className="h-64 w-full sm:h-80"
+                        allowFullScreen
+                      />
+                    </div>
+                  )}
 
                   {/* Uploaded files viewer */}
                   <FileCarousel
