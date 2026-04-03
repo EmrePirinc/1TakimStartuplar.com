@@ -6,10 +6,7 @@ import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 
-pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-  "pdfjs-dist/build/pdf.worker.min.mjs",
-  import.meta.url,
-).toString();
+pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
 
 interface PortfolioFile {
   url: string;
@@ -128,8 +125,7 @@ function PdfViewer({ file }: { file: PortfolioFile }) {
 
       {/* Fullscreen PDF */}
       {fullscreen && (
-        <dialog
-          open
+        <div
           className="fixed inset-0 z-50 flex h-full w-full flex-col items-center justify-center bg-black/90 backdrop-blur-sm"
           onClick={(e) => {
             if (e.target === e.currentTarget) setFullscreen(false);
@@ -156,7 +152,7 @@ function PdfViewer({ file }: { file: PortfolioFile }) {
               onNext={() => setCurrentPage((p) => Math.min(numPages, p + 1))}
             />
           </div>
-        </dialog>
+        </div>
       )}
     </>
   );
@@ -175,8 +171,7 @@ function ImageViewer({ file }: { file: PortfolioFile }) {
         <img src={file.url} alt={file.name} className="w-full object-contain" />
       </button>
       {lightbox && (
-        <dialog
-          open
+        <div
           className="fixed inset-0 z-50 flex h-full w-full items-center justify-center bg-black/80 backdrop-blur-sm"
           onClick={() => setLightbox(false)}
           onKeyDown={(e) => e.key === "Escape" && setLightbox(false)}
@@ -193,7 +188,7 @@ function ImageViewer({ file }: { file: PortfolioFile }) {
           >
             &times;
           </button>
-        </dialog>
+        </div>
       )}
     </>
   );

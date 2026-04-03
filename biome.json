@@ -69,7 +69,8 @@
       "prisma/migrations",
       "*.config.ts",
       "*.config.mjs",
-      "next-env.d.ts"
+      "next-env.d.ts",
+      "apps/web/public/pdf.worker.min.mjs"
     ]
   }
 }
