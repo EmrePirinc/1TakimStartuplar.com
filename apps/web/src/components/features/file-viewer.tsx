@@ -1,0 +1,292 @@
+"use client";
+
+import useEmblaCarousel from "embla-carousel-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Document, Page, pdfjs } from "react-pdf";
+import "react-pdf/dist/Page/AnnotationLayer.css";
+import "react-pdf/dist/Page/TextLayer.css";
+
+pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.mjs`;
+
+interface PortfolioFile {
+  url: string;
+  name: string;
+  type: string;
+  storagePath?: string;
+}
+
+function PdfViewer({ file }: { file: PortfolioFile }) {
+  const [numPages, setNumPages] = useState(0);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(350);
+
+  useEffect(() => {
+    if (containerRef.current) {
+      setWidth(containerRef.current.offsetWidth - 2);
+    }
+  }, []);
+
+  if (error) {
+    return (
+      <div className="flex h-48 items-center justify-center rounded-xl border border-border/60 bg-secondary text-[13px] text-muted-foreground">
+        PDF yüklenemedi
+      </div>
+    );
+  }
+
+  return (
+    <div
+      ref={containerRef}
+      className="overflow-hidden rounded-xl border border-border/60 bg-secondary"
+    >
+      {loading && (
+        <div className="flex h-48 items-center justify-center text-[13px] text-muted-foreground">
+          Yükleniyor...
+        </div>
+      )}
+      <Document
+        file={file.url}
+        onLoadSuccess={({ numPages: n }) => {
+          setNumPages(n);
+          setLoading(false);
+        }}
+        onLoadError={() => {
+          setError(true);
+          setLoading(false);
+        }}
+        className="flex justify-center"
+        loading={null}
+      >
+        <Page pageNumber={currentPage} width={width} />
+      </Document>
+      {numPages > 0 && (
+        <div className="flex items-center justify-between border-t border-border/60 bg-background/80 px-3 py-2">
+          <button
+            type="button"
+            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+            disabled={currentPage <= 1}
+            className="rounded-lg px-3 py-1 text-[13px] font-medium text-foreground hover:bg-secondary disabled:opacity-30"
+          >
+            &larr;
+          </button>
+          <span className="text-[12px] font-medium text-muted-foreground">
+            {currentPage} / {numPages}
+          </span>
+          <button
+            type="button"
+            onClick={() => setCurrentPage((p) => Math.min(numPages, p + 1))}
+            disabled={currentPage >= numPages}
+            className="rounded-lg px-3 py-1 text-[13px] font-medium text-foreground hover:bg-secondary disabled:opacity-30"
+          >
+            &rarr;
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ImageViewer({ file }: { file: PortfolioFile }) {
+  const [lightbox, setLightbox] = useState(false);
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setLightbox(true)}
+        className="block w-full overflow-hidden rounded-xl border border-border/60 bg-secondary transition-all hover:shadow-md"
+      >
+        <img src={file.url} alt={file.name} className="w-full object-contain" />
+      </button>
+      {lightbox && (
+        <dialog
+          open
+          className="fixed inset-0 z-50 flex h-full w-full items-center justify-center bg-black/80 backdrop-blur-sm"
+          onClick={() => setLightbox(false)}
+          onKeyDown={(e) => e.key === "Escape" && setLightbox(false)}
+        >
+          <img
+            src={file.url}
+            alt={file.name}
+            className="max-h-[90vh] max-w-[90vw] rounded-xl object-contain"
+          />
+          <button
+            type="button"
+            onClick={() => setLightbox(false)}
+            className="absolute right-4 top-4 rounded-full bg-white/20 px-3 py-1 text-lg text-white hover:bg-white/30"
+          >
+            &times;
+          </button>
+        </dialog>
+      )}
+    </>
+  );
+}
+
+function PptxViewer({ file }: { file: PortfolioFile }) {
+  return (
+    <div className="flex items-center gap-3 rounded-xl border border-border/60 bg-secondary p-4">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="text-accent"
+          aria-hidden="true"
+        >
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+        </svg>
+      </div>
+      <div className="flex-1 min-w-0">
+        <p className="truncate text-[13px] font-medium text-foreground">{file.name}</p>
+        <p className="text-[11px] text-muted-foreground">PowerPoint</p>
+      </div>
+      <a
+        href={file.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="shrink-0 rounded-lg bg-accent/10 px-3 py-1.5 text-[12px] font-medium text-accent hover:bg-accent/20"
+      >
+        Aç
+      </a>
+    </div>
+  );
+}
+
+export function FileCarousel({
+  files,
+  isAdmin,
+  onDelete,
+}: {
+  files: PortfolioFile[];
+  isAdmin: boolean;
+  onDelete: (fileUrl: string, storagePath?: string) => void;
+}) {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false });
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
+
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setSelectedIndex(emblaApi.selectedScrollSnap());
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    setScrollSnaps(emblaApi.scrollSnapList());
+    emblaApi.on("select", onSelect);
+    onSelect();
+  }, [emblaApi, onSelect]);
+
+  if (files.length === 0) return null;
+
+  if (files.length === 1) {
+    const file = files[0];
+    if (!file) return null;
+    return (
+      <div className="relative mt-4">
+        <SingleFileViewer file={file} />
+        {isAdmin && (
+          <button
+            type="button"
+            onClick={() => onDelete(file.url, file.storagePath)}
+            className="absolute right-2 top-2 z-10 rounded-lg bg-destructive/90 px-2 py-1 text-[11px] font-medium text-white hover:bg-destructive"
+          >
+            &times;
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="mt-4">
+      <div className="overflow-hidden rounded-xl" ref={emblaRef}>
+        <div className="flex">
+          {files.map((file) => (
+            <div key={file.url} className="relative min-w-0 flex-[0_0_100%]">
+              <SingleFileViewer file={file} />
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={() => onDelete(file.url, file.storagePath)}
+                  className="absolute right-2 top-2 z-10 rounded-lg bg-destructive/90 px-2 py-1 text-[11px] font-medium text-white hover:bg-destructive"
+                >
+                  &times;
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Navigation */}
+      <div className="mt-2 flex items-center justify-between">
+        <button
+          type="button"
+          onClick={() => emblaApi?.scrollPrev()}
+          disabled={selectedIndex === 0}
+          className="rounded-lg px-3 py-1 text-[13px] font-medium text-foreground hover:bg-secondary disabled:opacity-30"
+        >
+          &larr;
+        </button>
+        <div className="flex gap-1.5">
+          {scrollSnaps.map((_, i) => (
+            <button
+              type="button"
+              key={`dot-${files[i]?.name ?? i}`}
+              onClick={() => emblaApi?.scrollTo(i)}
+              className={`h-2 w-2 rounded-full transition-all ${i === selectedIndex ? "bg-accent w-4" : "bg-border"}`}
+            />
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => emblaApi?.scrollNext()}
+          disabled={selectedIndex === files.length - 1}
+          className="rounded-lg px-3 py-1 text-[13px] font-medium text-foreground hover:bg-secondary disabled:opacity-30"
+        >
+          &rarr;
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function SingleFileViewer({ file }: { file: PortfolioFile }) {
+  const isPdf = file.type === "application/pdf";
+  const isPptx =
+    file.type.includes("presentation") ||
+    file.type.includes("powerpoint") ||
+    file.name.endsWith(".pptx") ||
+    file.name.endsWith(".ppt");
+  const isImage = file.type.startsWith("image/");
+
+  if (isPdf) return <PdfViewer file={file} />;
+  if (isPptx) return <PptxViewer file={file} />;
+  if (isImage) return <ImageViewer file={file} />;
+
+  return (
+    <div className="flex items-center gap-3 rounded-xl border border-border/60 bg-secondary p-4">
+      <p className="text-[13px] text-muted-foreground">{file.name}</p>
+      <a
+        href={file.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[12px] font-medium text-accent hover:underline"
+      >
+        İndir
+      </a>
+    </div>
+  );
+}

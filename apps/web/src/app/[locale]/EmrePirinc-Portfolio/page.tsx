@@ -1,17 +1,14 @@
 "use client";
 
+import { FileCarousel } from "@/components/features/file-viewer";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Document, Page, pdfjs } from "react-pdf";
-import "react-pdf/dist/Page/AnnotationLayer.css";
-import "react-pdf/dist/Page/TextLayer.css";
-
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
 interface PortfolioFile {
   url: string;
   name: string;
   type: string;
+  storagePath?: string;
 }
 
 const skills = [
@@ -119,86 +116,6 @@ const esportsAchievements = [
   { key: "ininal", year: "2020" },
 ] as const;
 
-function FileViewer({ file }: { file: PortfolioFile }) {
-  const [numPages, setNumPages] = useState(0);
-  const [currentPage, setCurrentPage] = useState(1);
-
-  const isPdf = file.type === "application/pdf";
-  const isPptx =
-    file.type.includes("presentation") ||
-    file.type.includes("powerpoint") ||
-    file.name.endsWith(".pptx") ||
-    file.name.endsWith(".ppt");
-  const isImage = file.type.startsWith("image/");
-
-  if (isPdf) {
-    return (
-      <div className="rounded-xl border border-border/60 bg-secondary">
-        <Document
-          file={file.url}
-          onLoadSuccess={({ numPages: n }) => setNumPages(n)}
-          className="flex justify-center"
-          loading={
-            <div className="flex h-48 items-center justify-center text-[13px] text-muted-foreground">
-              Loading...
-            </div>
-          }
-        >
-          <Page pageNumber={currentPage} width={400} />
-        </Document>
-        {numPages > 1 && (
-          <div className="flex items-center justify-between border-t border-border/60 px-3 py-2">
-            <button
-              type="button"
-              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              disabled={currentPage <= 1}
-              className="rounded-lg px-3 py-1 text-[12px] font-medium text-foreground hover:bg-background disabled:opacity-40"
-            >
-              &larr;
-            </button>
-            <span className="text-[12px] text-muted-foreground">
-              {currentPage} / {numPages}
-            </span>
-            <button
-              type="button"
-              onClick={() => setCurrentPage((p) => Math.min(numPages, p + 1))}
-              disabled={currentPage >= numPages}
-              className="rounded-lg px-3 py-1 text-[12px] font-medium text-foreground hover:bg-background disabled:opacity-40"
-            >
-              &rarr;
-            </button>
-          </div>
-        )}
-      </div>
-    );
-  }
-
-  if (isPptx) {
-    return (
-      <div className="rounded-xl border border-border/60 bg-secondary">
-        <iframe
-          src={`https://docs.google.com/gview?url=${encodeURIComponent(file.url)}&embedded=true`}
-          title={file.name}
-          className="h-64 w-full rounded-t-xl"
-        />
-        <div className="border-t border-border/60 px-3 py-2 text-center">
-          <span className="text-[12px] text-muted-foreground">{file.name}</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (isImage) {
-    return (
-      <div className="rounded-xl border border-border/60 bg-secondary">
-        <img src={file.url} alt={file.name} className="w-full rounded-xl object-contain" />
-      </div>
-    );
-  }
-
-  return null;
-}
-
 export default function PortfolioPage() {
   const t = useTranslations("Portfolio");
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
@@ -274,12 +191,12 @@ export default function PortfolioPage() {
     e.target.value = "";
   }
 
-  async function handleDeleteFile(projectKey: string, fileUrl: string) {
+  async function handleDeleteFile(projectKey: string, fileUrl: string, storagePath?: string) {
     try {
       await fetch("/api/portfolio", {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ projectKey, fileUrl }),
+        body: JSON.stringify({ projectKey, fileUrl, storagePath }),
       });
       setProjectFiles((prev) => ({
         ...prev,
@@ -469,24 +386,11 @@ export default function PortfolioPage() {
                   </div>
 
                   {/* Uploaded files viewer */}
-                  {files.length > 0 && (
-                    <div className="mt-4 space-y-3">
-                      {files.map((file) => (
-                        <div key={file.url} className="relative">
-                          <FileViewer file={file} />
-                          {isAdmin && (
-                            <button
-                              type="button"
-                              onClick={() => handleDeleteFile(project.key, file.url)}
-                              className="absolute right-2 top-2 rounded-lg bg-destructive/90 px-2 py-1 text-[11px] font-medium text-white hover:bg-destructive"
-                            >
-                              &times;
-                            </button>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                  <FileCarousel
+                    files={files}
+                    isAdmin={isAdmin}
+                    onDelete={(url, path) => handleDeleteFile(project.key, url, path)}
+                  />
 
                   {isAdmin && (
                     <button
