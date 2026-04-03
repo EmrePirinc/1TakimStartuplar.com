@@ -15,6 +15,13 @@ interface PortfolioFile {
   storagePath?: string;
 }
 
+function proxyUrl(url: string): string {
+  if (url.includes("storage.googleapis.com") || url.includes("firebasestorage")) {
+    return `/api/portfolio/file?url=${encodeURIComponent(url)}`;
+  }
+  return url;
+}
+
 function PdfNavigation({
   currentPage,
   numPages,
@@ -99,7 +106,7 @@ function PdfViewer({ file }: { file: PortfolioFile }) {
           </div>
         )}
         <Document
-          file={file.url}
+          file={proxyUrl(file.url)}
           onLoadSuccess={({ numPages: n }) => {
             setNumPages(n);
             setLoading(false);
@@ -140,7 +147,7 @@ function PdfViewer({ file }: { file: PortfolioFile }) {
             &times;
           </button>
           <div className="max-h-[85vh] overflow-auto rounded-xl bg-white">
-            <Document file={file.url} className="flex justify-center" loading={null}>
+            <Document file={proxyUrl(file.url)} className="flex justify-center" loading={null}>
               <Page pageNumber={currentPage} width={Math.min(window.innerWidth * 0.85, 900)} />
             </Document>
           </div>
@@ -168,7 +175,7 @@ function ImageViewer({ file }: { file: PortfolioFile }) {
         onClick={() => setLightbox(true)}
         className="block w-full overflow-hidden rounded-xl border border-border/60 bg-secondary transition-all hover:shadow-md"
       >
-        <img src={file.url} alt={file.name} className="w-full object-contain" />
+        <img src={proxyUrl(file.url)} alt={file.name} className="w-full object-contain" />
       </button>
       {lightbox && (
         <div
@@ -177,7 +184,7 @@ function ImageViewer({ file }: { file: PortfolioFile }) {
           onKeyDown={(e) => e.key === "Escape" && setLightbox(false)}
         >
           <img
-            src={file.url}
+            src={proxyUrl(file.url)}
             alt={file.name}
             className="max-h-[90vh] max-w-[90vw] rounded-xl object-contain"
           />
@@ -220,7 +227,7 @@ function PptxViewer({ file }: { file: PortfolioFile }) {
         <p className="text-[11px] text-muted-foreground">PowerPoint</p>
       </div>
       <a
-        href={file.url}
+        href={proxyUrl(file.url)}
         target="_blank"
         rel="noopener noreferrer"
         className="shrink-0 rounded-lg bg-accent/10 px-3 py-1.5 text-[12px] font-medium text-accent hover:bg-accent/20"
@@ -348,7 +355,7 @@ function SingleFileViewer({ file }: { file: PortfolioFile }) {
     <div className="flex items-center gap-3 rounded-xl border border-border/60 bg-secondary p-4">
       <p className="text-[13px] text-muted-foreground">{file.name}</p>
       <a
-        href={file.url}
+        href={proxyUrl(file.url)}
         target="_blank"
         rel="noopener noreferrer"
         className="text-[12px] font-medium text-accent hover:underline"
