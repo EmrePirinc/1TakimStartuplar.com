@@ -172,19 +172,51 @@ export default function PortfolioPage() {
     setUploading((prev) => ({ ...prev, [projectKey]: true }));
 
     for (const file of Array.from(files)) {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("projectKey", projectKey);
-
       try {
-        const res = await fetch("/api/portfolio", { method: "POST", body: formData });
-        const data = await res.json();
-        if (data.url) {
+        // Step 1: Get presigned upload URL
+        const urlRes = await fetch("/api/portfolio/upload-url", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            projectKey,
+            fileName: file.name,
+            contentType: file.type,
+          }),
+        });
+        const urlData = await urlRes.json();
+        if (!urlRes.ok) continue;
+
+        // Step 2: Upload file directly to Firebase Storage
+        const formData = new FormData();
+        for (const [key, value] of Object.entries(urlData.uploadUrl.fields)) {
+          formData.append(key, value as string);
+        }
+        formData.append("file", file);
+        await fetch(urlData.uploadUrl.url, { method: "POST", body: formData });
+
+        // Step 3: Save metadata to Firestore
+        const metaRes = await fetch("/api/portfolio/save-meta", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            projectKey,
+            storagePath: urlData.storagePath,
+            fileName: file.name,
+            contentType: file.type,
+          }),
+        });
+        const metaData = await metaRes.json();
+        if (metaData.url) {
           setProjectFiles((prev) => ({
             ...prev,
             [projectKey]: [
               ...(prev[projectKey] ?? []),
-              { url: data.url, name: data.name, type: data.type },
+              {
+                url: metaData.url,
+                storagePath: metaData.storagePath,
+                name: metaData.name,
+                type: metaData.type,
+              },
             ],
           }));
         }
