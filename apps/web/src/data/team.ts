@@ -10,6 +10,7 @@ export interface TeamMemberData {
   linkedinUrl: string | null;
   githubUrl: string | null;
   websiteUrl: string | null;
+  cvUrl: string | null;
 }
 
 export const founders: TeamMemberData[] = [
@@ -25,6 +26,7 @@ export const founders: TeamMemberData[] = [
     linkedinUrl: "https://www.linkedin.com/in/emre-pirinc",
     githubUrl: "https://github.com/EmrePirinc",
     websiteUrl: "/EmrePirinc-Portfolio",
+    cvUrl: "/files/emre-pirinc-cv.pdf",
   },
   {
     id: "sema-saz",
@@ -38,6 +40,7 @@ export const founders: TeamMemberData[] = [
     linkedinUrl: "https://www.linkedin.com/in/sema-saz",
     githubUrl: "https://github.com/sema-saz",
     websiteUrl: "https://semasaz.vercel.app",
+    cvUrl: null,
   },
   {
     id: "mustafa-badem",
@@ -51,6 +54,7 @@ export const founders: TeamMemberData[] = [
     linkedinUrl: "https://www.linkedin.com/in/mustafa-badem-a21588227",
     githubUrl: null,
     websiteUrl: null,
+    cvUrl: null,
   },
   {
     id: "furkan-teke",
@@ -64,6 +68,7 @@ export const founders: TeamMemberData[] = [
     linkedinUrl: null,
     githubUrl: null,
     websiteUrl: null,
+    cvUrl: null,
   },
   {
     id: "ahmet-hamdi-ozkurt",
@@ -77,5 +82,6 @@ export const founders: TeamMemberData[] = [
     linkedinUrl: "https://www.linkedin.com/in/hamdiozkurt",
     githubUrl: "https://github.com/HamdiOzkurt",
     websiteUrl: null,
+    cvUrl: null,
   },
 ];
