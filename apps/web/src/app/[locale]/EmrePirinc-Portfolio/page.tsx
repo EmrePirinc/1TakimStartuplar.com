@@ -139,7 +139,8 @@ export default function PortfolioPage() {
     fetch("/api/admin/me")
       .then((res) => res.json())
       .then((data) => {
-        if (data.role === "ADMIN" || data.role === "SUPER_ADMIN") setIsAdmin(true);
+        const role = data.user?.role ?? data.role;
+        if (role === "ADMIN" || role === "SUPER_ADMIN") setIsAdmin(true);
       })
       .catch(() => {});
     // Load profile photo from team data
