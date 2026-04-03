@@ -1,22 +1,24 @@
-import { readFile, writeFile } from "node:fs/promises";
-import { join } from "node:path";
 import { checkAuth, unauthorizedResponse } from "@/lib/admin-api";
 import { NextResponse } from "next/server";
 
-const TEAM_FILE = join(process.cwd(), "src/data/team.json");
-
 async function readTeam() {
   try {
-    const data = await readFile(TEAM_FILE, "utf-8");
-    return JSON.parse(data);
+    const { firestore } = await import("@1takim/db/client");
+    const doc = await firestore.collection("site_data").doc("team").get();
+    if (doc.exists) return doc.data()?.members ?? [];
   } catch {
-    const { founders } = await import("@/data/team");
-    return founders;
+    // Firestore unavailable, fall back to static data
   }
+  const { founders } = await import("@/data/team");
+  return founders;
 }
 
 async function writeTeam(data: unknown) {
-  await writeFile(TEAM_FILE, JSON.stringify(data, null, 2), "utf-8");
+  const { firestore } = await import("@1takim/db/client");
+  await firestore
+    .collection("site_data")
+    .doc("team")
+    .set({ members: data, updatedAt: new Date() }, { merge: true });
 }
 
 export async function GET() {

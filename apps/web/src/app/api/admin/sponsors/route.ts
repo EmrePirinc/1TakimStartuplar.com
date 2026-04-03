@@ -1,14 +1,30 @@
-import type { SponsorData } from "@/data/sponsors-data";
-import { checkAuth, readJsonFile, unauthorizedResponse, writeJsonFile } from "@/lib/admin-api";
+import { checkAuth, unauthorizedResponse } from "@/lib/admin-api";
 import { NextResponse } from "next/server";
 
 export async function GET() {
   if (!(await checkAuth())) return unauthorizedResponse();
-  return NextResponse.json(await readJsonFile<SponsorData[]>("sponsors-data.json", []));
+  try {
+    const { firestore } = await import("@1takim/db/client");
+    if (firestore) {
+      const doc = await firestore.collection("site_data").doc("sponsors").get();
+      if (doc.exists) return NextResponse.json(doc.data()?.items ?? []);
+    }
+  } catch {
+    // fallback below
+  }
+  return NextResponse.json([]);
 }
 
 export async function PUT(request: Request) {
   if (!(await checkAuth())) return unauthorizedResponse();
-  await writeJsonFile("sponsors-data.json", await request.json());
+  const body = await request.json();
+  const { firestore } = await import("@1takim/db/client");
+  if (!firestore) {
+    return NextResponse.json({ error: "Firestore not available" }, { status: 500 });
+  }
+  await firestore
+    .collection("site_data")
+    .doc("sponsors")
+    .set({ items: body, updatedAt: new Date() }, { merge: true });
   return NextResponse.json({ success: true });
 }

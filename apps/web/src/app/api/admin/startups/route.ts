@@ -1,16 +1,30 @@
-import type { StartupData } from "@/data/startups";
-import { checkAuth, readJsonFile, unauthorizedResponse, writeJsonFile } from "@/lib/admin-api";
+import { checkAuth, unauthorizedResponse } from "@/lib/admin-api";
 import { NextResponse } from "next/server";
 
 export async function GET() {
   if (!(await checkAuth())) return unauthorizedResponse();
-  const data = await readJsonFile<StartupData[]>("startups.json", []);
-  return NextResponse.json(data);
+  try {
+    const { firestore } = await import("@1takim/db/client");
+    if (firestore) {
+      const doc = await firestore.collection("site_data").doc("startups").get();
+      if (doc.exists) return NextResponse.json(doc.data()?.items ?? []);
+    }
+  } catch {
+    // fallback below
+  }
+  return NextResponse.json([]);
 }
 
 export async function PUT(request: Request) {
   if (!(await checkAuth())) return unauthorizedResponse();
   const body = await request.json();
-  await writeJsonFile("startups.json", body);
+  const { firestore } = await import("@1takim/db/client");
+  if (!firestore) {
+    return NextResponse.json({ error: "Firestore not available" }, { status: 500 });
+  }
+  await firestore
+    .collection("site_data")
+    .doc("startups")
+    .set({ items: body, updatedAt: new Date() }, { merge: true });
   return NextResponse.json({ success: true });
 }
