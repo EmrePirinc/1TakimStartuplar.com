@@ -113,17 +113,29 @@ export function Footer() {
                 {
                   label: "LinkedIn",
                   href: "https://linkedin.com",
-                  path: "M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z M2 9h4v12H2z M4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z",
+                  paths: [
+                    "M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z",
+                    "M2 9h4v12H2z",
+                    "M4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z",
+                  ],
                 },
                 {
                   label: "Instagram",
                   href: "https://instagram.com",
-                  path: "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z M17.5 6.5h.01",
+                  paths: [
+                    "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z",
+                    "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z",
+                    "M17.5 6.5h.01",
+                  ],
                 },
                 {
                   label: "X (Twitter)",
                   href: "https://x.com",
-                  path: "M4 4l11.733 16h4.267l-11.733-16z M4 20l6.768-6.768 M13.232 10.768L20 4",
+                  paths: [
+                    "M4 4l11.733 16h4.267l-11.733-16z",
+                    "M4 20l6.768-6.768",
+                    "M13.232 10.768L20 4",
+                  ],
                 },
               ].map((social) => (
                 <a
@@ -147,8 +159,8 @@ export function Footer() {
                     strokeLinejoin="round"
                     aria-hidden="true"
                   >
-                    {social.path.split(" M").map((d, i) => (
-                      <path key={d.slice(0, 10)} d={i === 0 ? `M${d}` : `M${d}`} />
+                    {social.paths.map((d) => (
+                      <path key={d} d={d} />
                     ))}
                   </svg>
                 </a>
