@@ -39,12 +39,15 @@ export async function POST(request: Request) {
     const buffer = Buffer.from(await file.arrayBuffer());
 
     const blob = bucket.file(fileName);
-    await blob.save(buffer, { metadata: { contentType: file.type } });
-    await blob.makePublic();
+    await blob.save(buffer, {
+      metadata: { contentType: file.type },
+      public: true,
+    });
 
-    const imageUrl = `https://storage.googleapis.com/${bucket.name}/${fileName}`;
+    const imageUrl = `https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodeURIComponent(fileName)}?alt=media`;
     return NextResponse.json({ imageUrl });
-  } catch {
-    return NextResponse.json({ error: "Yükleme başarısız" }, { status: 500 });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Bilinmeyen hata";
+    return NextResponse.json({ error: `Yükleme başarısız: ${message}` }, { status: 500 });
   }
 }
