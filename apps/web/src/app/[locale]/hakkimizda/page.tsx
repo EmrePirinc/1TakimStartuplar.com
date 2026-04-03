@@ -1,6 +1,20 @@
 import { TeamCard } from "@/components/features/team-card";
-import { founders } from "@/data/team";
+import { type TeamMemberData, founders } from "@/data/team";
 import { useTranslations } from "next-intl";
+
+async function getTeamMembers(): Promise<TeamMemberData[]> {
+  try {
+    const { firestore } = await import("@1takim/db/client");
+    const doc = await firestore.collection("site_data").doc("team").get();
+    if (doc.exists) {
+      const members = doc.data()?.members;
+      if (Array.isArray(members) && members.length > 0) return members;
+    }
+  } catch {
+    // Firestore unavailable
+  }
+  return founders;
+}
 
 const values = [
   { key: "community", icon: "users" },
@@ -16,8 +30,9 @@ const timeline = [
   { date: "2026 Mayıs", text: "Demo Day ve resmi lansman" },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
   const t = useTranslations("About");
+  const team = await getTeamMembers();
 
   return (
     <main className="py-16 sm:py-24">
@@ -82,7 +97,7 @@ export default function AboutPage() {
           Kurucu Ekip
         </h2>
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-          {founders.map((member) => (
+          {team.map((member) => (
             <TeamCard key={member.id} member={member} />
           ))}
         </div>
