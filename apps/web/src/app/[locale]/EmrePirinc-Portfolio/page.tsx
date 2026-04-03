@@ -1,8 +1,13 @@
 "use client";
 
-import { FileCarousel } from "@/components/features/file-viewer";
 import { useTranslations } from "next-intl";
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
+
+const FileCarousel = dynamic(
+  () => import("@/components/features/file-viewer").then((m) => m.FileCarousel),
+  { ssr: false },
+);
 
 interface PortfolioFile {
   url: string;

@@ -6,7 +6,10 @@ import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 
-pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.mjs`;
+pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+  "pdfjs-dist/build/pdf.worker.min.mjs",
+  import.meta.url,
+).toString();
 
 interface PortfolioFile {
   url: string;
@@ -15,11 +18,48 @@ interface PortfolioFile {
   storagePath?: string;
 }
 
+function PdfNavigation({
+  currentPage,
+  numPages,
+  onPrev,
+  onNext,
+}: {
+  currentPage: number;
+  numPages: number;
+  onPrev: () => void;
+  onNext: () => void;
+}) {
+  return (
+    <div className="flex items-center justify-between border-t border-border/60 bg-background/80 px-3 py-2">
+      <button
+        type="button"
+        onClick={onPrev}
+        disabled={currentPage <= 1}
+        className="rounded-lg px-3 py-1 text-[13px] font-medium text-foreground hover:bg-secondary disabled:opacity-30"
+      >
+        &larr;
+      </button>
+      <span className="text-[12px] font-medium text-muted-foreground">
+        {currentPage} / {numPages}
+      </span>
+      <button
+        type="button"
+        onClick={onNext}
+        disabled={currentPage >= numPages}
+        className="rounded-lg px-3 py-1 text-[13px] font-medium text-foreground hover:bg-secondary disabled:opacity-30"
+      >
+        &rarr;
+      </button>
+    </div>
+  );
+}
+
 function PdfViewer({ file }: { file: PortfolioFile }) {
   const [numPages, setNumPages] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(350);
 
@@ -28,6 +68,17 @@ function PdfViewer({ file }: { file: PortfolioFile }) {
       setWidth(containerRef.current.offsetWidth - 2);
     }
   }, []);
+
+  useEffect(() => {
+    function handleKey(e: KeyboardEvent) {
+      if (!fullscreen) return;
+      if (e.key === "Escape") setFullscreen(false);
+      if (e.key === "ArrowLeft") setCurrentPage((p) => Math.max(1, p - 1));
+      if (e.key === "ArrowRight") setCurrentPage((p) => Math.min(numPages, p + 1));
+    }
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [fullscreen, numPages]);
 
   if (error) {
     return (
@@ -38,54 +89,76 @@ function PdfViewer({ file }: { file: PortfolioFile }) {
   }
 
   return (
-    <div
-      ref={containerRef}
-      className="overflow-hidden rounded-xl border border-border/60 bg-secondary"
-    >
-      {loading && (
-        <div className="flex h-48 items-center justify-center text-[13px] text-muted-foreground">
-          Yükleniyor...
-        </div>
-      )}
-      <Document
-        file={file.url}
-        onLoadSuccess={({ numPages: n }) => {
-          setNumPages(n);
-          setLoading(false);
-        }}
-        onLoadError={() => {
-          setError(true);
-          setLoading(false);
-        }}
-        className="flex justify-center"
-        loading={null}
+    <>
+      <div
+        ref={containerRef}
+        className="cursor-pointer overflow-hidden rounded-xl border border-border/60 bg-secondary"
+        onClick={() => numPages > 0 && setFullscreen(true)}
+        onKeyDown={(e) => e.key === "Enter" && numPages > 0 && setFullscreen(true)}
       >
-        <Page pageNumber={currentPage} width={width} />
-      </Document>
-      {numPages > 0 && (
-        <div className="flex items-center justify-between border-t border-border/60 bg-background/80 px-3 py-2">
+        {loading && (
+          <div className="flex h-48 items-center justify-center text-[13px] text-muted-foreground">
+            Yükleniyor...
+          </div>
+        )}
+        <Document
+          file={file.url}
+          onLoadSuccess={({ numPages: n }) => {
+            setNumPages(n);
+            setLoading(false);
+          }}
+          onLoadError={() => {
+            setError(true);
+            setLoading(false);
+          }}
+          className="flex justify-center"
+          loading={null}
+        >
+          <Page pageNumber={currentPage} width={width} />
+        </Document>
+        {numPages > 0 && (
+          <PdfNavigation
+            currentPage={currentPage}
+            numPages={numPages}
+            onPrev={() => setCurrentPage((p) => Math.max(1, p - 1))}
+            onNext={() => setCurrentPage((p) => Math.min(numPages, p + 1))}
+          />
+        )}
+      </div>
+
+      {/* Fullscreen PDF */}
+      {fullscreen && (
+        <dialog
+          open
+          className="fixed inset-0 z-50 flex h-full w-full flex-col items-center justify-center bg-black/90 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setFullscreen(false);
+          }}
+          onKeyDown={(e) => e.key === "Escape" && setFullscreen(false)}
+        >
           <button
             type="button"
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            disabled={currentPage <= 1}
-            className="rounded-lg px-3 py-1 text-[13px] font-medium text-foreground hover:bg-secondary disabled:opacity-30"
+            onClick={() => setFullscreen(false)}
+            className="absolute right-4 top-4 z-10 rounded-full bg-white/20 px-3 py-1 text-lg text-white hover:bg-white/30"
           >
-            &larr;
+            &times;
           </button>
-          <span className="text-[12px] font-medium text-muted-foreground">
-            {currentPage} / {numPages}
-          </span>
-          <button
-            type="button"
-            onClick={() => setCurrentPage((p) => Math.min(numPages, p + 1))}
-            disabled={currentPage >= numPages}
-            className="rounded-lg px-3 py-1 text-[13px] font-medium text-foreground hover:bg-secondary disabled:opacity-30"
-          >
-            &rarr;
-          </button>
-        </div>
+          <div className="max-h-[85vh] overflow-auto rounded-xl bg-white">
+            <Document file={file.url} className="flex justify-center" loading={null}>
+              <Page pageNumber={currentPage} width={Math.min(window.innerWidth * 0.85, 900)} />
+            </Document>
+          </div>
+          <div className="mt-3 rounded-xl bg-black/50 px-1">
+            <PdfNavigation
+              currentPage={currentPage}
+              numPages={numPages}
+              onPrev={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              onNext={() => setCurrentPage((p) => Math.min(numPages, p + 1))}
+            />
+          </div>
+        </dialog>
       )}
-    </div>
+    </>
   );
 }
 
