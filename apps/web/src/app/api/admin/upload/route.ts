@@ -41,10 +41,13 @@ export async function POST(request: Request) {
     const blob = bucket.file(fileName);
     await blob.save(buffer, {
       metadata: { contentType: file.type },
-      public: true,
     });
 
-    const imageUrl = `https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodeURIComponent(fileName)}?alt=media`;
+    const [imageUrl] = await blob.getSignedUrl({
+      action: "read" as const,
+      expires: Date.now() + 7 * 365 * 24 * 60 * 60 * 1000,
+    });
+
     return NextResponse.json({ imageUrl });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Bilinmeyen hata";

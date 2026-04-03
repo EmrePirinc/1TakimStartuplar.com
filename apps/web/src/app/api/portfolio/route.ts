@@ -43,9 +43,11 @@ export async function POST(request: Request) {
     await blob.save(buffer, {
       metadata: { contentType: file.type },
     });
-    await blob.makePublic();
 
-    const publicUrl = `https://storage.googleapis.com/${storage.name}/${fileName}`;
+    const [publicUrl] = await blob.getSignedUrl({
+      action: "read" as const,
+      expires: Date.now() + 7 * 365 * 24 * 60 * 60 * 1000,
+    });
 
     // Save to Firestore
     const docRef = firestore.collection("portfolio_files").doc(projectKey);
@@ -57,6 +59,7 @@ export async function POST(request: Request) {
           ...existing,
           {
             url: publicUrl,
+            storagePath: fileName,
             name: file.name,
             type: file.type,
             createdAt: new Date(),
@@ -103,7 +106,7 @@ export async function DELETE(request: Request) {
     if (!(await checkAdminOnly())) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
-    const { projectKey, fileUrl } = await request.json();
+    const { projectKey, fileUrl, storagePath } = await request.json();
     if (!projectKey || !fileUrl) {
       return NextResponse.json({ error: "projectKey and fileUrl required" }, { status: 400 });
     }
@@ -112,10 +115,9 @@ export async function DELETE(request: Request) {
     const storage = getStorageBucket();
 
     // Remove from Storage
-    const filePath = fileUrl.split(`${storage.name}/`)[1];
-    if (filePath) {
+    if (storagePath) {
       await storage
-        .file(filePath)
+        .file(storagePath)
         .delete()
         .catch(() => {});
     }
