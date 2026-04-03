@@ -64,8 +64,14 @@ function PdfViewer({ file }: { file: PortfolioFile }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
+  const [zoom, setZoom] = useState(1);
   const containerRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(350);
+
+  const baseFullscreenWidth = Math.min(
+    typeof window !== "undefined" ? window.innerWidth * 0.6 : 600,
+    700,
+  );
 
   useEffect(() => {
     if (containerRef.current) {
@@ -79,6 +85,8 @@ function PdfViewer({ file }: { file: PortfolioFile }) {
       if (e.key === "Escape") setFullscreen(false);
       if (e.key === "ArrowLeft") setCurrentPage((p) => Math.max(1, p - 1));
       if (e.key === "ArrowRight") setCurrentPage((p) => Math.min(numPages, p + 1));
+      if (e.key === "+" || e.key === "=") setZoom((z) => Math.min(2, z + 0.2));
+      if (e.key === "-") setZoom((z) => Math.max(0.4, z - 0.2));
     }
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
@@ -139,16 +147,49 @@ function PdfViewer({ file }: { file: PortfolioFile }) {
           }}
           onKeyDown={(e) => e.key === "Escape" && setFullscreen(false)}
         >
-          <button
-            type="button"
-            onClick={() => setFullscreen(false)}
-            className="absolute right-4 top-4 z-10 rounded-full bg-white/20 px-3 py-1 text-lg text-white hover:bg-white/30"
-          >
-            &times;
-          </button>
-          <div className="max-h-[85vh] overflow-auto rounded-xl bg-white">
+          {/* Top bar: close + zoom controls */}
+          <div className="absolute top-4 right-4 left-4 z-10 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setZoom((z) => Math.max(0.4, z - 0.2))}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-[16px] font-bold text-white hover:bg-white/30"
+                title="Uzaklaş"
+              >
+                −
+              </button>
+              <span className="min-w-[50px] text-center text-[13px] font-medium text-white">
+                {Math.round(zoom * 100)}%
+              </span>
+              <button
+                type="button"
+                onClick={() => setZoom((z) => Math.min(2, z + 0.2))}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-[16px] font-bold text-white hover:bg-white/30"
+                title="Yakınlaş"
+              >
+                +
+              </button>
+              <button
+                type="button"
+                onClick={() => setZoom(1)}
+                className="ml-1 rounded-full bg-white/20 px-3 py-1.5 text-[12px] font-medium text-white hover:bg-white/30"
+                title="Sığdır"
+              >
+                Sığdır
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={() => setFullscreen(false)}
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-lg text-white hover:bg-white/30"
+            >
+              &times;
+            </button>
+          </div>
+
+          <div className="max-h-[85vh] max-w-[95vw] overflow-auto rounded-xl bg-white">
             <Document file={proxyUrl(file.url)} className="flex justify-center" loading={null}>
-              <Page pageNumber={currentPage} width={Math.min(window.innerWidth * 0.85, 900)} />
+              <Page pageNumber={currentPage} width={baseFullscreenWidth * zoom} />
             </Document>
           </div>
           <div className="mt-3 rounded-xl bg-black/50 px-1">
