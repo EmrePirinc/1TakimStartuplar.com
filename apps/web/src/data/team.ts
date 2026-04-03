@@ -24,7 +24,7 @@ export const founders: TeamMemberData[] = [
     expertise: ["SAP B1", "Yapay Zekâ", "ERP", "İş Analistliği"],
     linkedinUrl: "https://www.linkedin.com/in/emre-pirinc",
     githubUrl: "https://github.com/EmrePirinc",
-    websiteUrl: null,
+    websiteUrl: "/EmrePirinc-Portfolio",
   },
   {
     id: "sema-saz",
