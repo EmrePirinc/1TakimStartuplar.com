@@ -52,7 +52,7 @@ export function Header() {
           <img
             src="/images/logo.jpg"
             alt="1TakimStartuplar"
-            className="h-9 w-9 rounded-xl object-contain shadow-md shadow-brand/20 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-brand/30 group-hover:scale-105"
+            className="h-9 w-9 rounded-xl object-contain shadow-md shadow-brand/20 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-brand/30 group-hover:scale-105 dark:invert dark:hue-rotate-180"
           />
           <span className="flex items-baseline text-lg font-extrabold tracking-tight">
             <span className="text-brand">1Takim</span>

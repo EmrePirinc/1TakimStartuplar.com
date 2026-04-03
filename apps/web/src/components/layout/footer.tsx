@@ -29,7 +29,7 @@ export function Footer() {
               <img
                 src="/images/logo.jpg"
                 alt="1TakimStartuplar"
-                className="h-8 w-8 rounded-lg object-contain"
+                className="h-8 w-8 rounded-lg object-contain dark:invert dark:hue-rotate-180"
               />
               <span className="text-lg font-extrabold tracking-tight">
                 <span className="text-brand">1Takim</span>

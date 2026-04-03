@@ -5,7 +5,7 @@ export default function VerifyRequestPage() {
         <img
           src="/images/logo.jpg"
           alt="1TakimStartuplar"
-          className="mx-auto h-14 w-14 rounded-2xl object-contain shadow-lg shadow-brand/20"
+          className="mx-auto h-14 w-14 rounded-2xl object-contain shadow-lg shadow-brand/20 dark:invert dark:hue-rotate-180"
         />
 
         <div className="mt-8 rounded-xl border border-green-500/30 bg-green-500/5 p-6">

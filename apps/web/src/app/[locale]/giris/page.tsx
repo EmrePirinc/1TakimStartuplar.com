@@ -51,7 +51,7 @@ export default function LoginPage() {
           <img
             src="/images/logo.jpg"
             alt="1TakimStartuplar"
-            className="mx-auto h-14 w-14 rounded-2xl object-contain shadow-lg shadow-brand/20"
+            className="mx-auto h-14 w-14 rounded-2xl object-contain shadow-lg shadow-brand/20 dark:invert dark:hue-rotate-180"
           />
           <h1 className="mt-6 text-2xl font-bold tracking-tight text-foreground">
             Giriş Yap / Kayıt Ol

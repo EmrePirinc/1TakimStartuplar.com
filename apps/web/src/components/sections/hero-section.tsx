@@ -64,7 +64,7 @@ export function HeroSection() {
           <img
             src="/images/logo.jpg"
             alt="1TakimStartuplar"
-            className="animate-[slideUp_0.7s_ease-out] mx-auto mb-6 h-20 w-20 rounded-2xl object-contain shadow-lg sm:h-24 sm:w-24"
+            className="animate-[slideUp_0.7s_ease-out] mx-auto mb-6 h-20 w-20 rounded-2xl object-contain shadow-lg sm:h-24 sm:w-24 dark:invert dark:hue-rotate-180"
           />
           <h1 className="animate-[slideUp_0.7s_ease-out] text-[2.75rem] font-extrabold leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl">
             <span className="text-gradient-brand">1Takim</span>
