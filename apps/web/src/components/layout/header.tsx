@@ -53,7 +53,7 @@ export function Header() {
             <img
               src="/images/logo.jpg"
               alt="1TakimStartuplar"
-              className="h-9 w-9 rounded-xl object-contain dark:[filter:invert(1)_hue-rotate(180deg)]"
+              className="logo-dark-mode h-9 w-9 rounded-xl object-contain"
             />
           </span>
           <span className="flex items-baseline text-lg font-extrabold tracking-tight">

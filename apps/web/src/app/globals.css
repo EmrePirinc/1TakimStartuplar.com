@@ -317,3 +317,8 @@
     opacity: 0.8;
   }
 }
+
+/* Dark mode logo filter */
+.dark .logo-dark-mode {
+  filter: invert(1) hue-rotate(180deg);
+}

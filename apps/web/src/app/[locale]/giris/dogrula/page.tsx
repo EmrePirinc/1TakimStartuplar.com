@@ -6,7 +6,7 @@ export default function VerifyRequestPage() {
           <img
             src="/images/logo.jpg"
             alt="1TakimStartuplar"
-            className="h-14 w-14 rounded-2xl object-contain dark:[filter:invert(1)_hue-rotate(180deg)]"
+            className="logo-dark-mode h-14 w-14 rounded-2xl object-contain"
           />
         </span>
 

@@ -65,7 +65,7 @@ export function HeroSection() {
             <img
               src="/images/logo.jpg"
               alt="1TakimStartuplar"
-              className="h-20 w-20 rounded-2xl object-contain sm:h-24 sm:w-24 dark:[filter:invert(1)_hue-rotate(180deg)]"
+              className="logo-dark-mode h-20 w-20 rounded-2xl object-contain sm:h-24 sm:w-24"
             />
           </span>
           <h1 className="animate-[slideUp_0.7s_ease-out] text-[2.75rem] font-extrabold leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl">

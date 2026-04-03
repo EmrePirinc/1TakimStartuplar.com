@@ -30,7 +30,7 @@ export function Footer() {
                 <img
                   src="/images/logo.jpg"
                   alt="1TakimStartuplar"
-                  className="h-8 w-8 rounded-lg object-contain dark:[filter:invert(1)_hue-rotate(180deg)]"
+                  className="logo-dark-mode h-8 w-8 rounded-lg object-contain"
                 />
               </span>
               <span className="text-lg font-extrabold tracking-tight">
