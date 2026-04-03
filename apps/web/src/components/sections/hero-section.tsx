@@ -61,11 +61,17 @@ export function HeroSection() {
           </div>
 
           {/* Logo + Main heading */}
-          <span className="animate-[slideUp_0.7s_ease-out] mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-white shadow-lg sm:h-24 sm:w-24 dark:bg-[#0A0F1C]">
+          <span className="animate-[slideUp_0.7s_ease-out] mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl shadow-lg sm:h-24 sm:w-24">
             <img
               src="/images/logo.jpg"
               alt="1TakimStartuplar"
-              className="logo-dark-mode h-20 w-20 rounded-2xl object-contain sm:h-24 sm:w-24"
+              className="hidden h-20 w-20 rounded-2xl object-contain sm:h-24 sm:w-24 dark:block"
+              style={{ filter: "invert(1) hue-rotate(180deg)" }}
+            />
+            <img
+              src="/images/logo.jpg"
+              alt="1TakimStartuplar"
+              className="block h-20 w-20 rounded-2xl object-contain sm:h-24 sm:w-24 dark:hidden"
             />
           </span>
           <h1 className="animate-[slideUp_0.7s_ease-out] text-[2.75rem] font-extrabold leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl">

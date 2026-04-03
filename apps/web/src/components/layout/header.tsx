@@ -49,11 +49,17 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <Link href="/" className="group flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-md shadow-brand/20 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-brand/30 group-hover:scale-105 dark:bg-[#0A0F1C]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl shadow-md shadow-brand/20 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-brand/30 group-hover:scale-105">
             <img
               src="/images/logo.jpg"
               alt="1TakimStartuplar"
-              className="logo-dark-mode h-9 w-9 rounded-xl object-contain"
+              className="hidden h-9 w-9 rounded-xl object-contain dark:block"
+              style={{ filter: "invert(1) hue-rotate(180deg)" }}
+            />
+            <img
+              src="/images/logo.jpg"
+              alt="1TakimStartuplar"
+              className="block h-9 w-9 rounded-xl object-contain dark:hidden"
             />
           </span>
           <span className="flex items-baseline text-lg font-extrabold tracking-tight">
