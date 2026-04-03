@@ -225,6 +225,16 @@ export default function PortfolioPage() {
         if (data.role === "ADMIN" || data.role === "SUPER_ADMIN") setIsAdmin(true);
       })
       .catch(() => {});
+    // Load profile photo from team data
+    fetch("/api/team")
+      .then((res) => res.json())
+      .then((members) => {
+        if (Array.isArray(members)) {
+          const emre = members.find((m: { id: string }) => m.id === "emre-pirinc");
+          if (emre?.image) setPhotoUrl(emre.image);
+        }
+      })
+      .catch(() => {});
   }, [loadFiles]);
 
   function handlePhotoUpload(e: React.ChangeEvent<HTMLInputElement>) {
