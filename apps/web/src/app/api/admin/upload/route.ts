@@ -1,5 +1,3 @@
-import { mkdir, writeFile } from "node:fs/promises";
-import { join } from "node:path";
 import { checkAuth, unauthorizedResponse } from "@/lib/admin-api";
 import { NextResponse } from "next/server";
 
@@ -32,15 +30,21 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Dosya 5MB'dan küçük olmalı" }, { status: 400 });
   }
 
-  const ext = file.name.split(".").pop() ?? "jpg";
-  const fileName = `${itemId}.${ext}`;
-  const uploadDir = join(process.cwd(), "public/uploads", type);
+  try {
+    const { getStorageBucket } = await import("@1takim/db/client");
+    const bucket = getStorageBucket();
 
-  await mkdir(uploadDir, { recursive: true });
+    const ext = file.name.split(".").pop() ?? "jpg";
+    const fileName = `uploads/${type}/${itemId}.${ext}`;
+    const buffer = Buffer.from(await file.arrayBuffer());
 
-  const buffer = Buffer.from(await file.arrayBuffer());
-  await writeFile(join(uploadDir, fileName), buffer);
+    const blob = bucket.file(fileName);
+    await blob.save(buffer, { metadata: { contentType: file.type } });
+    await blob.makePublic();
 
-  const imageUrl = `/uploads/${type}/${fileName}`;
-  return NextResponse.json({ imageUrl });
+    const imageUrl = `https://storage.googleapis.com/${bucket.name}/${fileName}`;
+    return NextResponse.json({ imageUrl });
+  } catch {
+    return NextResponse.json({ error: "Yükleme başarısız" }, { status: 500 });
+  }
 }
