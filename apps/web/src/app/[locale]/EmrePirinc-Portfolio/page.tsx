@@ -58,12 +58,7 @@ const experiences = [
 
 const projects = [
   { key: "tubitak", tags: ["AI", "Research", "TÜBİTAK"], slidesUrl: null },
-  {
-    key: "sap_anadolu",
-    tags: ["SAP B1", "ERP", "Go-Live"],
-    slidesUrl:
-      "https://docs.google.com/presentation/d/1ZjgAssC_3HUMZftrV6b6rthHIvt4n2RX/embed?start=false&loop=false&delayms=3000",
-  },
+  { key: "sap_anadolu", tags: ["SAP B1", "ERP", "Go-Live"], slidesUrl: null },
   { key: "qdms", tags: ["ISO 9001", "Scrum", "QMS"], slidesUrl: null },
   { key: "sma", tags: ["Mobile", "UI/UX", "Social Impact"], slidesUrl: null },
   { key: "uber", tags: ["Business Analysis", "UML", "Wireframe"], slidesUrl: null },
