@@ -27,12 +27,30 @@ function PdfNavigation({
   numPages,
   onPrev,
   onNext,
+  onGoTo,
 }: {
   currentPage: number;
   numPages: number;
   onPrev: () => void;
   onNext: () => void;
+  onGoTo: (page: number) => void;
 }) {
+  const [inputValue, setInputValue] = useState(String(currentPage));
+
+  useEffect(() => {
+    setInputValue(String(currentPage));
+  }, [currentPage]);
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const page = Number.parseInt(inputValue, 10);
+    if (page >= 1 && page <= numPages) {
+      onGoTo(page);
+    } else {
+      setInputValue(String(currentPage));
+    }
+  }
+
   return (
     <div className="flex items-center justify-between border-t border-border/60 bg-background/80 px-3 py-2">
       <button
@@ -43,9 +61,21 @@ function PdfNavigation({
       >
         &larr;
       </button>
-      <span className="text-[12px] font-medium text-muted-foreground">
-        {currentPage} / {numPages}
-      </span>
+      <form
+        onSubmit={handleSubmit}
+        className="flex items-center gap-1 text-[12px] font-medium text-muted-foreground"
+      >
+        <input
+          type="number"
+          min={1}
+          max={numPages}
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          onClick={(e) => e.stopPropagation()}
+          className="w-12 rounded-md border border-border bg-background px-1.5 py-0.5 text-center text-[12px] text-foreground focus:outline-none focus:ring-1 focus:ring-accent"
+        />
+        <span>/ {numPages}</span>
+      </form>
       <button
         type="button"
         onClick={onNext}
@@ -142,6 +172,7 @@ function PdfViewer({ file }: { file: PortfolioFile }) {
             numPages={numPages}
             onPrev={() => setCurrentPage((p) => Math.max(1, p - 1))}
             onNext={() => setCurrentPage((p) => Math.min(numPages, p + 1))}
+            onGoTo={(p) => setCurrentPage(p)}
           />
         )}
       </div>
@@ -212,6 +243,7 @@ function PdfViewer({ file }: { file: PortfolioFile }) {
               numPages={numPages}
               onPrev={() => setCurrentPage((p) => Math.max(1, p - 1))}
               onNext={() => setCurrentPage((p) => Math.min(numPages, p + 1))}
+              onGoTo={setCurrentPage}
             />
           </div>
         </div>
@@ -257,39 +289,57 @@ function ImageViewer({ file }: { file: PortfolioFile }) {
 }
 
 function PptxViewer({ file }: { file: PortfolioFile }) {
+  const [fullscreen, setFullscreen] = useState(false);
+  const viewerUrl = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(proxyUrl(file.url))}`;
+
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-border/60 bg-secondary p-4">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="text-accent"
-          aria-hidden="true"
+    <>
+      <div className="overflow-hidden rounded-xl border border-border/60 bg-secondary">
+        <iframe src={viewerUrl} title={file.name} className="h-64 w-full" allowFullScreen />
+        <div className="flex items-center justify-between border-t border-border/60 px-3 py-2">
+          <p className="truncate text-[12px] text-muted-foreground">{file.name}</p>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setFullscreen(true)}
+              className="rounded-lg bg-accent/10 px-3 py-1 text-[12px] font-medium text-accent hover:bg-accent/20"
+            >
+              Tam Ekran
+            </button>
+            <a
+              href={proxyUrl(file.url)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg bg-secondary px-3 py-1 text-[12px] font-medium text-muted-foreground hover:text-foreground"
+            >
+              İndir
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {fullscreen && (
+        <div
+          className="fixed inset-0 z-50 flex flex-col bg-black/90 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setFullscreen(false);
+          }}
+          onKeyDown={(e) => e.key === "Escape" && setFullscreen(false)}
         >
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-          <polyline points="14 2 14 8 20 8" />
-        </svg>
-      </div>
-      <div className="flex-1 min-w-0">
-        <p className="truncate text-[13px] font-medium text-foreground">{file.name}</p>
-        <p className="text-[11px] text-muted-foreground">PowerPoint</p>
-      </div>
-      <a
-        href={proxyUrl(file.url)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="shrink-0 rounded-lg bg-accent/10 px-3 py-1.5 text-[12px] font-medium text-accent hover:bg-accent/20"
-      >
-        Aç
-      </a>
-    </div>
+          <div className="flex items-center justify-between px-4 py-3">
+            <p className="text-[13px] font-medium text-white">{file.name}</p>
+            <button
+              type="button"
+              onClick={() => setFullscreen(false)}
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-lg text-white hover:bg-white/30"
+            >
+              &times;
+            </button>
+          </div>
+          <iframe src={viewerUrl} title={file.name} className="flex-1" allowFullScreen />
+        </div>
+      )}
+    </>
   );
 }
 
