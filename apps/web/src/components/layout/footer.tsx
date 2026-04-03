@@ -26,11 +26,13 @@ export function Footer() {
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
             <Link href="/" className="group inline-flex items-center gap-2">
-              <img
-                src="/images/logo.jpg"
-                alt="1TakimStartuplar"
-                className="h-8 w-8 rounded-lg object-contain dark:invert dark:hue-rotate-180"
-              />
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white dark:bg-[#0A0F1C]">
+                <img
+                  src="/images/logo.jpg"
+                  alt="1TakimStartuplar"
+                  className="h-8 w-8 rounded-lg object-contain dark:[filter:invert(1)_hue-rotate(180deg)]"
+                />
+              </span>
               <span className="text-lg font-extrabold tracking-tight">
                 <span className="text-brand">1Takim</span>
                 <span className="text-muted-foreground font-semibold">Startuplar</span>

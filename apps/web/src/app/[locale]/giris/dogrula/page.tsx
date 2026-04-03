@@ -2,11 +2,13 @@ export default function VerifyRequestPage() {
   return (
     <main className="flex min-h-[60vh] items-center justify-center py-16">
       <div className="w-full max-w-sm text-center">
-        <img
-          src="/images/logo.jpg"
-          alt="1TakimStartuplar"
-          className="mx-auto h-14 w-14 rounded-2xl object-contain shadow-lg shadow-brand/20 dark:invert dark:hue-rotate-180"
-        />
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-lg shadow-brand/20 dark:bg-[#0A0F1C]">
+          <img
+            src="/images/logo.jpg"
+            alt="1TakimStartuplar"
+            className="h-14 w-14 rounded-2xl object-contain dark:[filter:invert(1)_hue-rotate(180deg)]"
+          />
+        </span>
 
         <div className="mt-8 rounded-xl border border-green-500/30 bg-green-500/5 p-6">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-green-500/10">

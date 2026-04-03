@@ -61,11 +61,13 @@ export function HeroSection() {
           </div>
 
           {/* Logo + Main heading */}
-          <img
-            src="/images/logo.jpg"
-            alt="1TakimStartuplar"
-            className="animate-[slideUp_0.7s_ease-out] mx-auto mb-6 h-20 w-20 rounded-2xl object-contain shadow-lg sm:h-24 sm:w-24 dark:invert dark:hue-rotate-180"
-          />
+          <span className="animate-[slideUp_0.7s_ease-out] mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-white shadow-lg sm:h-24 sm:w-24 dark:bg-[#0A0F1C]">
+            <img
+              src="/images/logo.jpg"
+              alt="1TakimStartuplar"
+              className="h-20 w-20 rounded-2xl object-contain sm:h-24 sm:w-24 dark:[filter:invert(1)_hue-rotate(180deg)]"
+            />
+          </span>
           <h1 className="animate-[slideUp_0.7s_ease-out] text-[2.75rem] font-extrabold leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl">
             <span className="text-gradient-brand">1Takim</span>
             <br className="sm:hidden" /> <span className="text-foreground">Startuplar</span>

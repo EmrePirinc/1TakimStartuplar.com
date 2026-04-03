@@ -48,11 +48,13 @@ export default function LoginPage() {
       <div className="w-full max-w-sm">
         {/* Logo */}
         <div className="text-center">
-          <img
-            src="/images/logo.jpg"
-            alt="1TakimStartuplar"
-            className="mx-auto h-14 w-14 rounded-2xl object-contain shadow-lg shadow-brand/20 dark:invert dark:hue-rotate-180"
-          />
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-lg shadow-brand/20 dark:bg-[#0A0F1C]">
+            <img
+              src="/images/logo.jpg"
+              alt="1TakimStartuplar"
+              className="h-14 w-14 rounded-2xl object-contain dark:[filter:invert(1)_hue-rotate(180deg)]"
+            />
+          </span>
           <h1 className="mt-6 text-2xl font-bold tracking-tight text-foreground">
             Giriş Yap / Kayıt Ol
           </h1>
