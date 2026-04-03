@@ -1,5 +1,4 @@
-import { TeamCard } from "@/components/features/team-card";
-import { founders } from "@/data/team";
+import { TeamSection } from "@/components/features/team-section";
 import { useTranslations } from "next-intl";
 
 const values = [
@@ -81,11 +80,7 @@ export default function AboutPage() {
         <h2 className="text-center text-2xl font-bold tracking-tight text-foreground">
           Kurucu Ekip
         </h2>
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-          {founders.map((member) => (
-            <TeamCard key={member.id} member={member} />
-          ))}
-        </div>
+        <TeamSection />
       </div>
 
       {/* Re-open inner container for remaining sections */}

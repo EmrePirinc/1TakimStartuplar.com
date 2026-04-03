@@ -1,5 +1,4 @@
-import { TeamCard } from "@/components/features/team-card";
-import { founders } from "@/data/team";
+import { TeamSection } from "@/components/features/team-section";
 import { useTranslations } from "next-intl";
 
 export default function TeamPage() {
@@ -13,19 +12,15 @@ export default function TeamPage() {
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {t("title")}
           </h1>
-          <p className="mt-3 max-w-2xl mx-auto text-[15px] text-muted-foreground">
+          <p className="mx-auto mt-3 max-w-2xl text-[15px] text-muted-foreground">
             {t("subtitle")}
           </p>
         </div>
 
-        {/* Founders — 5 columns */}
+        {/* Founders */}
         <div className="mt-14">
           <h2 className="text-center text-xl font-semibold text-foreground">{t("founders")}</h2>
-          <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
-            {founders.map((member) => (
-              <TeamCard key={member.id} member={member} />
-            ))}
-          </div>
+          <TeamSection />
         </div>
       </div>
     </main>
