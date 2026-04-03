@@ -7,6 +7,11 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [magicLinkSent, setMagicLinkSent] = useState(false);
+  /* ===== TEMPORARY ADMIN LOGIN STATE - REMOVE WHEN GOOGLE AUTH IS FIXED ===== */
+  const [showAdminLogin, setShowAdminLogin] = useState(false);
+  const [adminEmail, setAdminEmail] = useState("");
+  const [adminPassword, setAdminPassword] = useState("");
+  /* ===== END TEMPORARY ===== */
 
   async function handleGoogleLogin() {
     setError("");
@@ -19,6 +24,31 @@ export default function LoginPage() {
       setLoading(false);
     }
   }
+
+  /* ===== TEMPORARY ADMIN LOGIN HANDLER - REMOVE WHEN GOOGLE AUTH IS FIXED ===== */
+  async function handleAdminLogin(e: FormEvent) {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: adminEmail, password: adminPassword }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        window.location.href = "/admin";
+      } else {
+        setError(data.error ?? "Giriş başarısız");
+      }
+    } catch {
+      setError("Bir hata oluştu");
+    } finally {
+      setLoading(false);
+    }
+  }
+  /* ===== END TEMPORARY ===== */
 
   async function handleEmailLogin(e: FormEvent) {
     e.preventDefault();
@@ -189,6 +219,67 @@ export default function LoginPage() {
                 </a>{" "}
                 kabul etmiş olursunuz.
               </p>
+
+              {/* ===== TEMPORARY ADMIN LOGIN - REMOVE WHEN GOOGLE AUTH IS FIXED ===== */}
+              <div className="flex items-center gap-3">
+                <div className="h-px flex-1 bg-border" />
+                <button
+                  type="button"
+                  onClick={() => setShowAdminLogin(!showAdminLogin)}
+                  className="text-[11px] text-muted-foreground hover:text-foreground"
+                >
+                  Admin Girişi
+                </button>
+                <div className="h-px flex-1 bg-border" />
+              </div>
+
+              {showAdminLogin && (
+                <form
+                  onSubmit={handleAdminLogin}
+                  className="space-y-3 rounded-xl border border-border/60 bg-secondary/50 p-4"
+                >
+                  <div>
+                    <label
+                      htmlFor="admin-email"
+                      className="block text-[13px] font-medium text-foreground"
+                    >
+                      Admin E-posta
+                    </label>
+                    <input
+                      id="admin-email"
+                      type="email"
+                      required
+                      value={adminEmail}
+                      onChange={(e) => setAdminEmail(e.target.value)}
+                      className="mt-1.5 h-11 w-full rounded-xl border border-input bg-background px-4 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="admin-password"
+                      className="block text-[13px] font-medium text-foreground"
+                    >
+                      Şifre
+                    </label>
+                    <input
+                      id="admin-password"
+                      type="password"
+                      required
+                      value={adminPassword}
+                      onChange={(e) => setAdminPassword(e.target.value)}
+                      className="mt-1.5 h-11 w-full rounded-xl border border-input bg-background px-4 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="h-11 w-full rounded-xl bg-destructive text-sm font-semibold text-white shadow-md transition-all hover:shadow-lg disabled:opacity-60"
+                  >
+                    {loading ? "Giriş yapılıyor..." : "Admin Girişi"}
+                  </button>
+                </form>
+              )}
+              {/* ===== END TEMPORARY ADMIN LOGIN ===== */}
             </>
           )}
         </div>
