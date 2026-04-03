@@ -49,10 +49,11 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <Link href="/" className="group flex items-center gap-2">
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-brand font-black text-[13px] tracking-tighter text-brand-foreground shadow-md shadow-brand/20 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-brand/30 group-hover:scale-105">
-            1T
-            <span className="absolute -bottom-px -right-px h-2.5 w-2.5 rounded-full border-2 border-background bg-accent" />
-          </span>
+          <img
+            src="/images/logo.jpg"
+            alt="1TakimStartuplar"
+            className="h-9 w-9 rounded-xl object-contain shadow-md shadow-brand/20 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-brand/30 group-hover:scale-105"
+          />
           <span className="flex items-baseline text-lg font-extrabold tracking-tight">
             <span className="text-brand">1Takim</span>
             <span className="text-muted-foreground font-semibold">Startuplar</span>

@@ -48,9 +48,11 @@ export default function LoginPage() {
       <div className="w-full max-w-sm">
         {/* Logo */}
         <div className="text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand text-base font-black text-brand-foreground shadow-lg shadow-brand/20">
-            1T
-          </div>
+          <img
+            src="/images/logo.jpg"
+            alt="1TakimStartuplar"
+            className="mx-auto h-14 w-14 rounded-2xl object-contain shadow-lg shadow-brand/20"
+          />
           <h1 className="mt-6 text-2xl font-bold tracking-tight text-foreground">
             Giriş Yap / Kayıt Ol
           </h1>
