@@ -1,6 +1,7 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { type FormEvent, useEffect, useState } from "react";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -12,6 +13,19 @@ export default function LoginPage() {
   const [adminEmail, setAdminEmail] = useState("");
   const [adminPassword, setAdminPassword] = useState("");
   /* ===== END TEMPORARY ===== */
+
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const urlError = searchParams.get("error");
+    if (urlError === "Configuration") {
+      setError("Sunucu yapılandırma hatası. Lütfen daha sonra tekrar deneyin.");
+    } else if (urlError === "OAuthCallback") {
+      setError("Google ile giriş sırasında bir hata oluştu. Tekrar deneyin.");
+    } else if (urlError) {
+      setError("Giriş sırasında bir hata oluştu.");
+    }
+  }, [searchParams]);
 
   async function handleGoogleLogin() {
     setError("");

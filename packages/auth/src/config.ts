@@ -1,20 +1,33 @@
-import { firestore } from "@1takim/db/client";
-import { FirestoreAdapter } from "@auth/firebase-adapter";
 import type { NextAuthConfig } from "next-auth";
 import Google from "next-auth/providers/google";
 import Resend from "next-auth/providers/resend";
 
+// Lazy adapter initialization - prevents crash if Firebase is unavailable
+// biome-ignore lint/suspicious/noExplicitAny: adapter type varies
+let resolvedAdapter: any = undefined;
+try {
+  const { firestore } = require("@1takim/db/client");
+  const { FirestoreAdapter } = require("@auth/firebase-adapter");
+  resolvedAdapter = FirestoreAdapter(firestore);
+} catch {
+  // Adapter unavailable — Google OAuth still works without adapter
+}
+
 export const authConfig: NextAuthConfig = {
-  adapter: FirestoreAdapter(firestore),
+  adapter: resolvedAdapter,
   providers: [
     Google({
       clientId: process.env.AUTH_GOOGLE_ID,
       clientSecret: process.env.AUTH_GOOGLE_SECRET,
     }),
-    Resend({
-      apiKey: process.env.AUTH_RESEND_KEY,
-      from: "1TakimStartuplar <noreply@1takimstartuplar.com>",
-    }),
+    ...(resolvedAdapter
+      ? [
+          Resend({
+            apiKey: process.env.AUTH_RESEND_KEY,
+            from: "1TakimStartuplar <noreply@1takimstartuplar.com>",
+          }),
+        ]
+      : []),
   ],
   pages: {
     signIn: "/giris",
@@ -28,6 +41,7 @@ export const authConfig: NextAuthConfig = {
     async signIn({ user }) {
       if (user.email) {
         try {
+          const { firestore } = require("@1takim/db/client");
           const usersRef = firestore.collection("users");
           const snap = await usersRef.where("email", "==", user.email).limit(1).get();
 
@@ -58,6 +72,7 @@ export const authConfig: NextAuthConfig = {
       if (account && user?.email) {
         token.role = "STUDENT";
         try {
+          const { firestore } = require("@1takim/db/client");
           const usersRef = firestore.collection("users");
           const snap = await usersRef.where("email", "==", user.email).limit(1).get();
           const doc = snap.docs[0];
