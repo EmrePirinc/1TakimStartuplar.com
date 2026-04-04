@@ -10,10 +10,7 @@ function hasAuthCookie(request: NextRequest): boolean {
     request.cookies.has("authjs.session-token") ||
     request.cookies.has("__Secure-authjs.session-token") ||
     request.cookies.has("next-auth.session-token") ||
-    request.cookies.has("__Secure-next-auth.session-token") ||
-    /* ===== TEMPORARY - REMOVE WHEN GOOGLE AUTH IS FIXED ===== */
-    request.cookies.get("temp-admin-token")?.value === "authenticated"
-    /* ===== END TEMPORARY ===== */
+    request.cookies.has("__Secure-next-auth.session-token")
   );
 }
 

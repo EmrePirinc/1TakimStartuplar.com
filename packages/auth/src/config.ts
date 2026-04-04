@@ -45,12 +45,14 @@ export const authConfig: NextAuthConfig = {
           const usersRef = firestore.collection("users");
           const snap = await usersRef.where("email", "==", user.email).limit(1).get();
 
+          const isAdminEmail = user.email === "info@1takimstartuplar.com";
+
           if (snap.empty) {
             await usersRef.doc(user.id ?? crypto.randomUUID()).set({
               email: user.email,
               name: user.name ?? null,
               image: user.image ?? null,
-              role: "STUDENT",
+              role: isAdminEmail ? "ADMIN" : "STUDENT",
               bio: null,
               department: null,
               linkedinUrl: null,
@@ -61,6 +63,11 @@ export const authConfig: NextAuthConfig = {
               createdAt: new Date(),
               updatedAt: new Date(),
             });
+          } else if (isAdminEmail) {
+            const existingDoc = snap.docs[0];
+            if (existingDoc && existingDoc.data().role !== "ADMIN") {
+              await usersRef.doc(existingDoc.id).update({ role: "ADMIN" });
+            }
           }
         } catch {
           // Firestore unavailable — allow sign-in anyway
@@ -70,7 +77,7 @@ export const authConfig: NextAuthConfig = {
     },
     async jwt({ token, user, account }) {
       if (account && user?.email) {
-        token.role = "STUDENT";
+        token.role = user.email === "info@1takimstartuplar.com" ? "ADMIN" : "STUDENT";
         try {
           const { firestore } = require("@1takim/db/client");
           const usersRef = firestore.collection("users");
