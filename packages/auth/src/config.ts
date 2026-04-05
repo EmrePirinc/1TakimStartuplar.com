@@ -20,11 +20,11 @@ export const authConfig: NextAuthConfig = {
       clientId: process.env.AUTH_GOOGLE_ID,
       clientSecret: process.env.AUTH_GOOGLE_SECRET,
     }),
-    ...(resolvedAdapter
+    ...(process.env.AUTH_RESEND_KEY
       ? [
           Resend({
             apiKey: process.env.AUTH_RESEND_KEY,
-            from: "1TakimStartuplar <noreply@1takimstartuplar.com>",
+            from: "1TakimStartuplar <onboarding@resend.dev>",
           }),
         ]
       : []),
