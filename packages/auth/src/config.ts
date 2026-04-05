@@ -78,20 +78,26 @@ export const authConfig: NextAuthConfig = {
     async jwt({ token, user, account }) {
       if (account && user?.email) {
         token.role = user.email === "info@1takimstartuplar.com" ? "ADMIN" : "STUDENT";
+      }
+
+      // Her token yenilemesinde Firestore'dan taze rol oku
+      const email = token.email ?? user?.email;
+      if (email) {
         try {
           const { firestore } = require("@1takim/db/client");
           const usersRef = firestore.collection("users");
-          const snap = await usersRef.where("email", "==", user.email).limit(1).get();
+          const snap = await usersRef.where("email", "==", email).limit(1).get();
           const doc = snap.docs[0];
           if (doc) {
             const userData = doc.data();
-            token.role = userData.role ?? "STUDENT";
+            token.role = userData.role ?? token.role ?? "STUDENT";
             token.firestoreId = doc.id;
           }
         } catch {
-          // Firestore unavailable — default to STUDENT
+          // Firestore unavailable — keep existing role
         }
       }
+
       return token;
     },
     session({ session, token }) {
