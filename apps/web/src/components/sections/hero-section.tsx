@@ -158,8 +158,6 @@ export function HeroSection() {
               />
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-[13px] text-muted-foreground">
-              <span className="font-medium">20+ aktif startup</span>
-              <span className="h-3.5 w-px bg-border" />
               <div className="flex items-center gap-1.5">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -171,12 +169,12 @@ export function HeroSection() {
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="text-success"
+                  className="text-accent"
                   aria-hidden="true"
                 >
-                  <path d="M20 6 9 17l-5-5" />
+                  <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
                 </svg>
-                <span>100% ücretsiz</span>
+                <span className="font-medium">SAU Startup Ekosistemi</span>
               </div>
             </div>
           </div>

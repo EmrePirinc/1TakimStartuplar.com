@@ -35,10 +35,10 @@ function useCountUp(end: number, duration = 2000) {
 }
 
 const stats = [
-  { key: "stats_startups", value: 20, suffix: "+", icon: "rocket" },
-  { key: "stats_members", value: 100, suffix: "+", icon: "users" },
-  { key: "stats_events", value: 15, suffix: "+", icon: "calendar" },
-  { key: "stats_mentors", value: 10, suffix: "+", icon: "star" },
+  { key: "stats_startups", value: 0, suffix: "", icon: "rocket" },
+  { key: "stats_members", value: 0, suffix: "", icon: "users" },
+  { key: "stats_events", value: 0, suffix: "", icon: "calendar" },
+  { key: "stats_mentors", value: 0, suffix: "", icon: "star" },
 ] as const;
 
 const iconPaths: Record<string, string> = {

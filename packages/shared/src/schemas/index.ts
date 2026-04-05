@@ -67,3 +67,20 @@ export type ContactFormInput = z.infer<typeof contactFormSchema>;
 export type NewsletterInput = z.infer<typeof newsletterSchema>;
 export type CreateEventInput = z.infer<typeof createEventSchema>;
 export type CreateBlogPostInput = z.infer<typeof createBlogPostSchema>;
+
+export const updateUserRoleSchema = z.object({
+  userId: z.string().min(1),
+  role: z.enum(["STUDENT", "MENTOR", "ADMIN", "SUPER_ADMIN", "JURY", "SPONSOR"]),
+});
+
+export const updateProfileSchema = z.object({
+  name: z.string().min(1).max(100).optional(),
+  bio: z.string().max(1000).optional().nullable(),
+  department: z.string().max(100).optional().nullable(),
+  linkedinUrl: z.string().url().optional().nullable().or(z.literal("")),
+  githubUrl: z.string().url().optional().nullable().or(z.literal("")),
+  image: z.string().url().optional().nullable(),
+});
+
+export type UpdateUserRoleInput = z.infer<typeof updateUserRoleSchema>;
+export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;

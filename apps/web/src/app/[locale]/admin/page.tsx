@@ -2,7 +2,7 @@ import { Link } from "@/i18n/navigation";
 
 const stats = [
   { label: "Startup", value: "0", change: "Henüz yok" },
-  { label: "Üye", value: "5", change: "Kurucu ekip" },
+  { label: "Üye", value: "0", change: "Henüz yok" },
   { label: "Etkinlik", value: "0", change: "Henüz yok" },
   { label: "Blog Yazısı", value: "0", change: "Henüz yok" },
 ];
@@ -41,7 +41,7 @@ const adminPages = [
     title: "Kullanıcı Yönetimi",
     description: "Rol atama, izinler, engelleme.",
     icon: "M18 21a8 8 0 0 0-16 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
-    active: false,
+    active: true,
   },
   {
     href: "/admin/mesajlar" as const,

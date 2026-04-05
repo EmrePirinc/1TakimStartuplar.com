@@ -45,6 +45,9 @@ importers:
       '@1takim/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@auth/firebase-adapter':
+        specifier: ^2.11.1
+        version: 2.11.1(firebase-admin@13.7.0)
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
