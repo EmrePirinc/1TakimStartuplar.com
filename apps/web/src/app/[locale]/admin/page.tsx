@@ -1,11 +1,15 @@
-import { Link } from "@/i18n/navigation";
+"use client";
 
-const stats = [
-  { label: "Startup", value: "0", change: "Henüz yok" },
-  { label: "Üye", value: "0", change: "Henüz yok" },
-  { label: "Etkinlik", value: "0", change: "Henüz yok" },
-  { label: "Blog Yazısı", value: "0", change: "Henüz yok" },
-];
+import { Link } from "@/i18n/navigation";
+import { useEffect, useState } from "react";
+
+interface Stats {
+  startups: number;
+  members: number;
+  events: number;
+  blogPosts: number;
+  mentors: number;
+}
 
 const adminPages = [
   {
@@ -20,21 +24,21 @@ const adminPages = [
     title: "Startup Yönetimi",
     description: "Startupları onayla, düzenle, kategorize et.",
     icon: "m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z",
-    active: false,
+    active: true,
   },
   {
     href: "/admin/blog" as const,
     title: "Blog Yönetimi",
     description: "Blog yazıları oluştur, düzenle, yayınla.",
     icon: "M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2M18 14h-8M15 18h-5",
-    active: false,
+    active: true,
   },
   {
     href: "/admin/etkinlikler" as const,
     title: "Etkinlik Yönetimi",
     description: "Etkinlik oluştur, RSVP listesi, geri bildirim.",
     icon: "M8 2v4M16 2v4M3 10h18M21 8v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z",
-    active: false,
+    active: true,
   },
   {
     href: "/admin/kullanicilar" as const,
@@ -60,6 +64,21 @@ const adminPages = [
 ];
 
 export default function AdminDashboard() {
+  const [stats, setStats] = useState<Stats | null>(null);
+
+  useEffect(() => {
+    fetch("/api/admin/stats")
+      .then((r) => r.json())
+      .then((data) => setStats(data));
+  }, []);
+
+  const statCards = [
+    { label: "Startup", value: stats?.startups ?? 0 },
+    { label: "Üye", value: stats?.members ?? 0 },
+    { label: "Etkinlik", value: stats?.events ?? 0 },
+    { label: "Blog Yazısı", value: stats?.blogPosts ?? 0 },
+  ];
+
   return (
     <main className="py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -70,11 +89,12 @@ export default function AdminDashboard() {
 
         {/* Stats */}
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map((stat) => (
+          {statCards.map((stat) => (
             <div key={stat.label} className="rounded-2xl border border-border/60 bg-card p-5">
               <p className="text-[12px] font-medium text-muted-foreground">{stat.label}</p>
-              <p className="mt-1 text-3xl font-bold text-foreground">{stat.value}</p>
-              <p className="mt-1 text-[11px] text-muted-foreground">{stat.change}</p>
+              <p className="mt-1 text-3xl font-bold text-foreground">
+                {stats === null ? "..." : stat.value}
+              </p>
             </div>
           ))}
         </div>

@@ -9,6 +9,9 @@ function useCountUp(end: number, duration = 2000) {
   const started = useRef(false);
 
   useEffect(() => {
+    started.current = false;
+    setCount(0);
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting && !started.current) {
@@ -34,12 +37,8 @@ function useCountUp(end: number, duration = 2000) {
   return { count, ref };
 }
 
-const stats = [
-  { key: "stats_startups", value: 0, suffix: "", icon: "rocket" },
-  { key: "stats_members", value: 0, suffix: "", icon: "users" },
-  { key: "stats_events", value: 0, suffix: "", icon: "calendar" },
-  { key: "stats_mentors", value: 0, suffix: "", icon: "star" },
-] as const;
+const STAT_KEYS = ["stats_startups", "stats_members", "stats_events", "stats_mentors"] as const;
+const STAT_ICONS = ["rocket", "users", "calendar", "star"] as const;
 
 const iconPaths: Record<string, string> = {
   rocket:
@@ -53,17 +52,25 @@ const iconPaths: Record<string, string> = {
 
 export function StatsSection() {
   const t = useTranslations("Home");
+  const [values, setValues] = useState([0, 0, 0, 0]);
+
+  useEffect(() => {
+    fetch("/api/stats")
+      .then((r) => r.json())
+      .then((data) => {
+        setValues([data.startups ?? 0, data.members ?? 0, data.events ?? 0, data.mentors ?? 0]);
+      });
+  }, []);
 
   return (
     <section className="relative py-16 sm:py-20">
       <div className="mx-auto grid max-w-5xl grid-cols-2 gap-6 px-4 sm:px-6 lg:grid-cols-4 lg:gap-8 lg:px-8">
-        {stats.map((stat, i) => (
+        {STAT_KEYS.map((key, i) => (
           <StatCard
-            key={stat.key}
-            label={t(stat.key)}
-            value={stat.value}
-            suffix={stat.suffix}
-            icon={stat.icon}
+            key={key}
+            label={t(key)}
+            value={values[i] ?? 0}
+            icon={STAT_ICONS[i] ?? "rocket"}
             delay={i * 100}
           />
         ))}
@@ -75,13 +82,11 @@ export function StatsSection() {
 function StatCard({
   label,
   value,
-  suffix,
   icon,
   delay,
 }: {
   label: string;
   value: number;
-  suffix: string;
   icon: string;
   delay: number;
 }) {
@@ -119,7 +124,6 @@ function StatCard({
       {/* Number */}
       <span className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
         {count}
-        <span className="text-accent">{suffix}</span>
       </span>
 
       {/* Label */}
