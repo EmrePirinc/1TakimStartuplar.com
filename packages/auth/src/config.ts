@@ -1,16 +1,15 @@
+import { FirestoreAdapter } from "@auth/firebase-adapter";
 import type { NextAuthConfig } from "next-auth";
 import Google from "next-auth/providers/google";
 import Resend from "next-auth/providers/resend";
 
-// Lazy adapter initialization - prevents crash if Firebase is unavailable
 // biome-ignore lint/suspicious/noExplicitAny: adapter type varies
 let resolvedAdapter: any = undefined;
 try {
   const { firestore } = require("@1takim/db/client");
-  const { FirestoreAdapter } = require("@auth/firebase-adapter");
   resolvedAdapter = FirestoreAdapter(firestore);
 } catch {
-  // Adapter unavailable — Google OAuth still works without adapter
+  // Firestore unavailable — Google OAuth still works without adapter
 }
 
 export const authConfig: NextAuthConfig = {
@@ -20,7 +19,7 @@ export const authConfig: NextAuthConfig = {
       clientId: process.env.AUTH_GOOGLE_ID,
       clientSecret: process.env.AUTH_GOOGLE_SECRET,
     }),
-    ...(process.env.AUTH_RESEND_KEY
+    ...(process.env.AUTH_RESEND_KEY && resolvedAdapter
       ? [
           Resend({
             apiKey: process.env.AUTH_RESEND_KEY,
