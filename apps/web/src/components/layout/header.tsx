@@ -104,13 +104,27 @@ export function Header() {
                 </Link>
               )}
               <div className="hidden items-center gap-2 sm:flex">
-                {userInfo.user?.image && (
-                  <img
-                    src={userInfo.user.image}
-                    alt=""
-                    className="h-8 w-8 rounded-full border border-border"
-                  />
-                )}
+                <Link
+                  href="/profil"
+                  className="flex items-center gap-2 rounded-xl px-2 py-1.5 transition-colors hover:bg-secondary"
+                >
+                  {userInfo.user?.image ? (
+                    <img
+                      src={userInfo.user.image}
+                      alt=""
+                      className="h-8 w-8 rounded-full border border-border"
+                    />
+                  ) : (
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand/10 text-[12px] font-bold text-brand">
+                      {(userInfo.user?.name ?? "?").charAt(0).toUpperCase()}
+                    </span>
+                  )}
+                  {userInfo.user?.name && (
+                    <span className="text-[12px] font-medium text-foreground">
+                      {userInfo.user.name}
+                    </span>
+                  )}
+                </Link>
                 <button
                   type="button"
                   onClick={async () => {
@@ -206,16 +220,25 @@ export function Header() {
               </Link>
             )}
             {userInfo.authenticated ? (
-              <button
-                type="button"
-                onClick={async () => {
-                  const { signOut } = await import("next-auth/react");
-                  await signOut({ callbackUrl: "/" });
-                }}
-                className="rounded-xl px-4 py-3 text-left text-sm font-medium text-muted-foreground"
-              >
-                Çıkış Yap
-              </button>
+              <>
+                <Link
+                  href="/profil"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-xl px-4 py-3 text-sm font-medium text-foreground active:bg-secondary"
+                >
+                  Profilim
+                </Link>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const { signOut } = await import("next-auth/react");
+                    await signOut({ callbackUrl: "/" });
+                  }}
+                  className="rounded-xl px-4 py-3 text-left text-sm font-medium text-muted-foreground"
+                >
+                  Çıkış Yap
+                </button>
+              </>
             ) : (
               <Link
                 href="/giris"
