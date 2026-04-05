@@ -52,7 +52,7 @@ const adminPages = [
     title: "Mesaj Yönetimi",
     description: "İletişim mesajları: okundu/yanıtla.",
     icon: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z",
-    active: false,
+    active: true,
   },
   {
     href: "/admin/sosyal-medya" as const,
