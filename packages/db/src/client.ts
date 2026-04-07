@@ -9,13 +9,26 @@ function getFirebaseApp(): App | null {
     return getApps()[0] as App;
   }
 
+  // Option 1: Full service account JSON (base64 encoded) - most reliable for Vercel
+  const serviceAccountBase64 = process.env.FIREBASE_SERVICE_ACCOUNT_BASE64;
+  if (serviceAccountBase64) {
+    try {
+      const json = JSON.parse(Buffer.from(serviceAccountBase64, "base64").toString("utf-8"));
+      return initializeApp({
+        credential: cert(json),
+        storageBucket:
+          process.env.FIREBASE_STORAGE_BUCKET ?? `${json.project_id}.firebasestorage.app`,
+      });
+    } catch {
+      // Fall through to individual env vars
+    }
+  }
+
+  // Option 2: Individual env vars
   const projectId = process.env.FIREBASE_PROJECT_ID;
   const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
   const rawKey = process.env.FIREBASE_PRIVATE_KEY;
-  // Vercel may store the key with literal \n or with actual newlines, or wrapped in quotes
-  const privateKey = rawKey
-    ?.replace(/^["']|["']$/g, "") // strip surrounding quotes
-    .replace(/\\n/g, "\n"); // convert literal \n to real newlines
+  const privateKey = rawKey?.replace(/^["']|["']$/g, "").replace(/\\n/g, "\n");
 
   if (!projectId || !clientEmail || !privateKey) {
     return null;
