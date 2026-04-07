@@ -11,7 +11,11 @@ function getFirebaseApp(): App | null {
 
   const projectId = process.env.FIREBASE_PROJECT_ID;
   const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
-  const privateKey = process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n");
+  const rawKey = process.env.FIREBASE_PRIVATE_KEY;
+  // Vercel may store the key with literal \n or with actual newlines, or wrapped in quotes
+  const privateKey = rawKey
+    ?.replace(/^["']|["']$/g, "") // strip surrounding quotes
+    .replace(/\\n/g, "\n"); // convert literal \n to real newlines
 
   if (!projectId || !clientEmail || !privateKey) {
     return null;
