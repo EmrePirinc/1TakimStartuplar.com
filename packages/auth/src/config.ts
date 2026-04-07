@@ -1,77 +1,59 @@
-import { FirestoreAdapter } from "@auth/firebase-adapter";
 import type { NextAuthConfig } from "next-auth";
 import Google from "next-auth/providers/google";
-import Resend from "next-auth/providers/resend";
-
-// biome-ignore lint/suspicious/noExplicitAny: adapter type varies
-let resolvedAdapter: any = undefined;
-try {
-  const { firestore } = require("@1takim/db/client");
-  resolvedAdapter = FirestoreAdapter(firestore);
-} catch {
-  // Firestore unavailable — Google OAuth still works without adapter
-}
 
 export const authConfig: NextAuthConfig = {
-  adapter: resolvedAdapter,
+  // Adapter yok — JWT strategy ile adapter gereksiz
   providers: [
     Google({
       clientId: process.env.AUTH_GOOGLE_ID,
       clientSecret: process.env.AUTH_GOOGLE_SECRET,
+      allowDangerousEmailAccountLinking: true,
     }),
-    ...(process.env.AUTH_RESEND_KEY && resolvedAdapter
-      ? [
-          Resend({
-            apiKey: process.env.AUTH_RESEND_KEY,
-            from: "1TakimStartuplar <onboarding@resend.dev>",
-          }),
-        ]
-      : []),
   ],
   pages: {
     signIn: "/giris",
     error: "/giris",
-    verifyRequest: "/giris/dogrula",
   },
   session: {
     strategy: "jwt",
   },
   callbacks: {
     async signIn({ user }) {
-      if (user.email) {
-        try {
-          const { firestore } = require("@1takim/db/client");
-          const usersRef = firestore.collection("users");
-          const snap = await usersRef.where("email", "==", user.email).limit(1).get();
+      if (!user.email) return true;
 
-          const isAdminEmail = user.email === "info@1takimstartuplar.com";
+      try {
+        const { firestore } = await import("@1takim/db/client");
+        const usersRef = firestore.collection("users");
+        const snap = await usersRef.where("email", "==", user.email).limit(1).get();
 
-          if (snap.empty) {
-            await usersRef.doc(user.id ?? crypto.randomUUID()).set({
-              email: user.email,
-              name: user.name ?? null,
-              image: user.image ?? null,
-              role: isAdminEmail ? "ADMIN" : "STUDENT",
-              bio: null,
-              department: null,
-              linkedinUrl: null,
-              githubUrl: null,
-              xp: 0,
-              level: 1,
-              emailVerified: new Date(),
-              createdAt: new Date(),
-              updatedAt: new Date(),
-            });
-          } else if (isAdminEmail) {
-            const existingDoc = snap.docs[0];
-            if (existingDoc && existingDoc.data().role !== "ADMIN") {
-              await usersRef.doc(existingDoc.id).update({ role: "ADMIN" });
-            }
+        const isAdminEmail = user.email === "info@1takimstartuplar.com";
+
+        if (snap.empty) {
+          await usersRef.doc(user.id ?? crypto.randomUUID()).set({
+            email: user.email,
+            name: user.name ?? null,
+            image: user.image ?? null,
+            role: isAdminEmail ? "ADMIN" : "STUDENT",
+            bio: null,
+            department: null,
+            linkedinUrl: null,
+            githubUrl: null,
+            xp: 0,
+            level: 1,
+            emailVerified: new Date(),
+            createdAt: new Date(),
+            updatedAt: new Date(),
+          });
+        } else if (isAdminEmail) {
+          const existingDoc = snap.docs[0];
+          if (existingDoc && existingDoc.data().role !== "ADMIN") {
+            await usersRef.doc(existingDoc.id).update({ role: "ADMIN" });
           }
-        } catch {
-          // Firestore unavailable — allow sign-in anyway
         }
+      } catch {
+        // Firestore unavailable — allow sign-in anyway
       }
+
       return true;
     },
     async jwt({ token, user, account }) {
@@ -83,7 +65,7 @@ export const authConfig: NextAuthConfig = {
       const email = token.email ?? user?.email;
       if (email) {
         try {
-          const { firestore } = require("@1takim/db/client");
+          const { firestore } = await import("@1takim/db/client");
           const usersRef = firestore.collection("users");
           const snap = await usersRef.where("email", "==", email).limit(1).get();
           const doc = snap.docs[0];
