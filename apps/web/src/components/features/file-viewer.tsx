@@ -15,11 +15,17 @@ interface PortfolioFile {
   storagePath?: string;
 }
 
-function proxyUrl(url: string): string {
+function proxyUrl(url: string, name?: string): string {
   if (url.includes("storage.googleapis.com") || url.includes("firebasestorage")) {
-    return `/api/portfolio/file?url=${encodeURIComponent(url)}`;
+    const base = `/api/portfolio/file?url=${encodeURIComponent(url)}`;
+    return name ? `${base}&name=${encodeURIComponent(name)}` : base;
   }
   return url;
+}
+
+function downloadName(projectKey: string, fileName: string): string {
+  const ext = fileName.includes(".") ? fileName.slice(fileName.lastIndexOf(".")) : "";
+  return `${projectKey}${ext}`;
 }
 
 function PdfNavigation({
@@ -288,7 +294,7 @@ function ImageViewer({ file }: { file: PortfolioFile }) {
   );
 }
 
-function PptxViewer({ file }: { file: PortfolioFile }) {
+function PptxViewer({ file, projectKey }: { file: PortfolioFile; projectKey: string }) {
   return (
     <div className="overflow-hidden rounded-xl border border-border/60 bg-secondary">
       <div className="flex items-center gap-3 p-4">
@@ -319,9 +325,8 @@ function PptxViewer({ file }: { file: PortfolioFile }) {
       </div>
       <div className="flex gap-2 border-t border-border/60 px-4 py-3">
         <a
-          href={proxyUrl(file.url)}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={proxyUrl(file.url, downloadName(projectKey, file.name))}
+          download={downloadName(projectKey, file.name)}
           className="flex-1 rounded-lg bg-accent px-4 py-2 text-center text-[13px] font-medium text-white transition-all hover:bg-accent/90"
         >
           İndir / Aç
@@ -335,10 +340,12 @@ export function FileCarousel({
   files,
   isAdmin,
   onDelete,
+  projectKey,
 }: {
   files: PortfolioFile[];
   isAdmin: boolean;
   onDelete: (fileUrl: string, storagePath?: string) => void;
+  projectKey: string;
 }) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false });
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -363,7 +370,7 @@ export function FileCarousel({
     if (!file) return null;
     return (
       <div className="relative mt-4">
-        <SingleFileViewer file={file} />
+        <SingleFileViewer file={file} projectKey={projectKey} />
         {isAdmin && (
           <button
             type="button"
@@ -383,7 +390,7 @@ export function FileCarousel({
         <div className="flex">
           {files.map((file) => (
             <div key={file.url} className="relative min-w-0 flex-[0_0_100%]">
-              <SingleFileViewer file={file} />
+              <SingleFileViewer file={file} projectKey={projectKey} />
               {isAdmin && (
                 <button
                   type="button"
@@ -431,7 +438,7 @@ export function FileCarousel({
   );
 }
 
-function SingleFileViewer({ file }: { file: PortfolioFile }) {
+function SingleFileViewer({ file, projectKey }: { file: PortfolioFile; projectKey: string }) {
   const isPdf = file.type === "application/pdf";
   const isPptx =
     file.type.includes("presentation") ||
@@ -441,16 +448,16 @@ function SingleFileViewer({ file }: { file: PortfolioFile }) {
   const isImage = file.type.startsWith("image/");
 
   if (isPdf) return <PdfViewer file={file} />;
-  if (isPptx) return <PptxViewer file={file} />;
+  if (isPptx) return <PptxViewer file={file} projectKey={projectKey} />;
   if (isImage) return <ImageViewer file={file} />;
 
+  const dlName = downloadName(projectKey, file.name);
   return (
     <div className="flex items-center gap-3 rounded-xl border border-border/60 bg-secondary p-4">
       <p className="text-[13px] text-muted-foreground">{file.name}</p>
       <a
-        href={proxyUrl(file.url)}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={proxyUrl(file.url, dlName)}
+        download={dlName}
         className="text-[12px] font-medium text-accent hover:underline"
       >
         İndir

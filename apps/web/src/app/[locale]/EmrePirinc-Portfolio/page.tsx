@@ -392,30 +392,6 @@ export default function PortfolioPage() {
           </div>
         </div>
 
-        {/* Skills */}
-        <div className="mt-16">
-          <h2 className="text-2xl font-bold tracking-tight text-foreground">{t("skills_title")}</h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
-            {skills.map((group) => (
-              <div key={group.category} className="rounded-2xl border border-border/60 bg-card p-6">
-                <h3 className="text-[13px] font-semibold uppercase tracking-wider text-accent">
-                  {t(`skill_${group.category}`)}
-                </h3>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {group.items.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-lg bg-secondary px-3 py-1.5 text-[13px] font-medium text-foreground"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* Experience */}
         <div className="mt-16">
           <h2 className="text-2xl font-bold tracking-tight text-foreground">
@@ -497,6 +473,7 @@ export default function PortfolioPage() {
                   <FileCarousel
                     files={files}
                     isAdmin={isAdmin}
+                    projectKey={project.key}
                     onDelete={(url, path) => handleDeleteFile(project.key, url, path)}
                   />
 
@@ -658,6 +635,30 @@ export default function PortfolioPage() {
               <h3 className="text-[15px] font-semibold text-foreground">{t("lang_en")}</h3>
               <p className="mt-1 text-[13px] text-muted-foreground">{t("lang_en_level")}</p>
             </div>
+          </div>
+        </div>
+
+        {/* Skills */}
+        <div className="mt-16">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground">{t("skills_title")}</h2>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {skills.map((group) => (
+              <div key={group.category} className="rounded-2xl border border-border/60 bg-card p-6">
+                <h3 className="text-[13px] font-semibold uppercase tracking-wider text-accent">
+                  {t(`skill_${group.category}`)}
+                </h3>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-lg bg-secondary px-3 py-1.5 text-[13px] font-medium text-foreground"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 

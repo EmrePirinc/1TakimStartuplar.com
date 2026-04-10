@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const url = searchParams.get("url");
+  const name = searchParams.get("name");
 
   if (!url) {
     return NextResponse.json({ error: "URL required" }, { status: 400 });
@@ -17,12 +18,16 @@ export async function GET(request: Request) {
     const buffer = await res.arrayBuffer();
     const contentType = res.headers.get("content-type") ?? "application/octet-stream";
 
-    return new NextResponse(buffer, {
-      headers: {
-        "Content-Type": contentType,
-        "Cache-Control": "public, max-age=31536000, immutable",
-      },
-    });
+    const headers: Record<string, string> = {
+      "Content-Type": contentType,
+      "Cache-Control": "public, max-age=31536000, immutable",
+    };
+
+    if (name) {
+      headers["Content-Disposition"] = `attachment; filename="${name}"`;
+    }
+
+    return new NextResponse(buffer, { headers });
   } catch {
     return NextResponse.json({ error: "Failed to fetch file" }, { status: 500 });
   }
