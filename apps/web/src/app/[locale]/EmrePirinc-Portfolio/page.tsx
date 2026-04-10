@@ -67,49 +67,89 @@ const projects = [
 ] as const;
 
 const certifications = [
-  { name: "SAP Certified – SAP Business One", org: "SAP", year: "2026" },
-  { name: "Artificial Intelligence – 2602 Early Release Series", org: "SAP", year: "2026" },
-  { name: "Introduction to Large Language Models", org: "Google Cloud", year: "2026" },
-  { name: "Insider One AI Weekend Certification", org: "Insider One", year: "2026" },
-  { name: "Google Cloud Introduction to Data Engineering", org: "IDSA", year: "2026" },
+  { name: "SAP Certified – SAP Business One", org: "SAP", year: "2026", featured: true },
+  {
+    name: "Artificial Intelligence – 2602 Early Release Series",
+    org: "SAP",
+    year: "2026",
+    featured: true,
+  },
+  {
+    name: "Introduction to Large Language Models",
+    org: "Google Cloud",
+    year: "2026",
+    featured: false,
+  },
+  {
+    name: "Insider One AI Weekend Certification",
+    org: "Insider One",
+    year: "2026",
+    featured: false,
+  },
+  {
+    name: "Google Cloud Introduction to Data Engineering",
+    org: "IDSA",
+    year: "2026",
+    featured: false,
+  },
+  {
+    name: "Python ile Programlamaya Giriş DATACAMP'25",
+    org: "Boğaziçi Üniversitesi",
+    year: "2025",
+    featured: false,
+  },
+  { name: "Querying MS SQL", org: "Miuul", year: "2025", featured: false },
+  { name: "Uygulamalarla SQL Öğreniyorum", org: "BTK Akademi", year: "2025", featured: false },
+  { name: "SAP Business One Katılım Sertifikası", org: "UpexTech", year: "2025", featured: false },
+  { name: "Data Analysis in Excel", org: "DataCamp", year: "2024", featured: false },
+  { name: "Time Series Analysis in Python", org: "DataCamp", year: "2024", featured: false },
+  {
+    name: "Business Analysis and PO with AI Assistance",
+    org: "BA-WORKS",
+    year: "2024",
+    featured: false,
+  },
+  {
+    name: "Veri Ön İşleme",
+    org: "T.C. Cumhurbaşkanlığı Dijital Dönüşüm Ofisi",
+    year: "2024",
+    featured: false,
+  },
+  {
+    name: "Yeni Başlayanlar için BlockChain",
+    org: "SAÜ Blockchain Topluluğu",
+    year: "2022",
+    featured: false,
+  },
+  {
+    name: "Blockchain Okuryazarlığı Farkındalık Eğitimi",
+    org: "Habitat Derneği",
+    year: "2022",
+    featured: false,
+  },
+];
+
+const events = [
   { name: "CSCON'26 (IEEE Computer Society Congress)", org: "IEEE", year: "2026" },
   {
     name: "Veri Bilimi ve Yapay Zeka Zirvesi Datacamp'2025",
     org: "Boğaziçi Üniversitesi",
     year: "2025",
   },
-  {
-    name: "Python ile Programlamaya Giriş DATACAMP'25",
-    org: "Boğaziçi Üniversitesi",
-    year: "2025",
-  },
-  { name: "Querying MS SQL", org: "Miuul", year: "2025" },
-  { name: "Uygulamalarla SQL Öğreniyorum", org: "BTK Akademi", year: "2025" },
-  { name: "SAP Business One Katılım Sertifikası", org: "UpexTech", year: "2025" },
-  { name: "Data Analysis in Excel", org: "DataCamp", year: "2024" },
-  { name: "Time Series Analysis in Python", org: "DataCamp", year: "2024" },
   { name: "Veri Bilimi Zirvesi Datacamp24", org: "Boğaziçi Üniversitesi", year: "2024" },
-  { name: "Business Analysis and PO with AI Assistance", org: "BA-WORKS", year: "2024" },
-  {
-    name: "Veri Ön İşleme",
-    org: "T.C. Cumhurbaşkanlığı Dijital Dönüşüm Ofisi",
-    year: "2024",
-  },
   {
     name: "Haliç Üniversitesi Bilişim ve İnovasyon Zirvesi",
     org: "Haliç Üniversitesi",
     year: "2023",
   },
-  { name: "Yeni Başlayanlar için BlockChain", org: "SAÜ Blockchain Topluluğu", year: "2022" },
   { name: "Boğaziçi DataCamp'22 Veri Bilimi Zirvesi", org: "Boğaziçi Üniversitesi", year: "2022" },
-  { name: "Blockchain Okuryazarlığı Farkındalık Eğitimi", org: "Habitat Derneği", year: "2022" },
   {
     name: "How to Start Girişimcilik Zirvesi",
     org: "Boğaziçi Üniversitesi İşletme Kulübü",
     year: "2022",
   },
   { name: "Boğaziçi DataCamp'21 Veri Bilimi Zirvesi", org: "Boğaziçi Üniversitesi", year: "2021" },
-] as const;
+];
 
 const esportsAchievements = [
   { key: "turkey_2nd", year: "2021" },
@@ -127,6 +167,8 @@ export default function PortfolioPage() {
   const [projectFiles, setProjectFiles] = useState<Record<string, PortfolioFile[]>>({});
   const [uploading, setUploading] = useState<Record<string, boolean>>({});
   const [isAdmin, setIsAdmin] = useState(false);
+  const [showAllCerts, setShowAllCerts] = useState(false);
+  const [showEvents, setShowEvents] = useState(false);
   const fileInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
 
   const loadFiles = useCallback(async () => {
@@ -605,21 +647,128 @@ export default function PortfolioPage() {
         {/* Certifications */}
         <div className="mt-16">
           <h2 className="text-2xl font-bold tracking-tight text-foreground">{t("certs_title")}</h2>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            {certifications.map((cert) => (
-              <div
-                key={cert.name}
-                className="flex items-start gap-3 rounded-xl border border-border/60 bg-card p-4"
-              >
-                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-[12px] font-bold text-accent">
-                  {cert.year.slice(2)}
+
+          {/* Featured — SAP official certs */}
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {certifications
+              .filter((c) => c.featured)
+              .map((cert) => (
+                <div
+                  key={cert.name}
+                  className="flex items-start gap-4 rounded-2xl border border-accent/40 bg-accent/5 p-5 shadow-sm"
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-[12px] font-bold text-accent">
+                    {cert.year.slice(2)}
+                  </div>
+                  <div>
+                    <span className="mb-1 inline-block rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent">
+                      {t("certs_official")}
+                    </span>
+                    <p className="text-[14px] font-semibold text-foreground">{cert.name}</p>
+                    <p className="text-[12px] text-muted-foreground">{cert.org}</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-[13px] font-semibold text-foreground">{cert.name}</p>
-                  <p className="text-[12px] text-muted-foreground">{cert.org}</p>
+              ))}
+          </div>
+
+          {/* Regular certs — show 5 initially */}
+          {(() => {
+            const regular = certifications.filter((c) => !c.featured);
+            const visible = showAllCerts ? regular : regular.slice(0, 5);
+            const hidden = regular.length - 5;
+            return (
+              <div className="mt-4">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {visible.map((cert) => (
+                    <div
+                      key={cert.name}
+                      className="flex items-start gap-3 rounded-xl border border-border/60 bg-card p-4"
+                    >
+                      <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-secondary text-[11px] font-bold text-muted-foreground">
+                        {cert.year.slice(2)}
+                      </div>
+                      <div>
+                        <p className="text-[13px] font-semibold text-foreground">{cert.name}</p>
+                        <p className="text-[12px] text-muted-foreground">{cert.org}</p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
+                {hidden > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllCerts((v) => !v)}
+                    className="mt-4 flex items-center gap-1.5 text-[13px] font-medium text-accent hover:underline"
+                  >
+                    {showAllCerts ? t("certs_show_less") : `${hidden} ${t("certs_show_more")}`}
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className={`transition-transform ${showAllCerts ? "rotate-180" : ""}`}
+                      aria-hidden="true"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+                )}
               </div>
-            ))}
+            );
+          })()}
+
+          {/* Seminars & Events */}
+          <div className="mt-8 rounded-2xl border border-border/60 bg-card p-5">
+            <button
+              type="button"
+              onClick={() => setShowEvents((v) => !v)}
+              className="flex w-full items-center justify-between gap-2"
+            >
+              <div className="flex items-center gap-2">
+                <span className="text-[15px] font-semibold text-foreground">
+                  {t("events_title")}
+                </span>
+                <span className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                  {events.length}
+                </span>
+              </div>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={`shrink-0 text-muted-foreground transition-transform ${showEvents ? "rotate-180" : ""}`}
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+
+            {showEvents && (
+              <div className="mt-4 space-y-2.5 border-t border-border/60 pt-4">
+                {events.map((ev) => (
+                  <div key={ev.name} className="flex items-start gap-3">
+                    <span className="mt-0.5 shrink-0 text-[11px] font-bold text-muted-foreground/60">
+                      {ev.year}
+                    </span>
+                    <div>
+                      <p className="text-[13px] font-medium text-foreground">{ev.name}</p>
+                      <p className="text-[11px] text-muted-foreground">{ev.org}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
