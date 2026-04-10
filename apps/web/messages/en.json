@@ -272,7 +272,7 @@
     "skill_business": "Business & Project Management",
     "experience_title": "Experience",
     "exp_founder": "Founder",
-    "exp_founder_desc": "Working on ~50 project ideas and 3 active projects with my team. Participating in startup competitions, organizing weekly and monthly meetings.",
+    "exp_founder_desc": "Building 3 active projects with a 5-person team: DeepNote (AI-powered note app – voice recording, transcript, summary, flow diagram), DeepLive (Chrome extension that translates foreign-language web content in real time – Gemini Live API), DeepSlide (presentation app that auto-advances slides based on keywords via AI voice analysis).",
     "exp_hero_consultant": "HERO Product Consultant",
     "exp_hero_consultant_desc": "End-to-end process management and operational efficiency for an integrated portal with HMR, PM modules and mobile applications.",
     "exp_sap_consultant": "SAP B1 Consultant",
