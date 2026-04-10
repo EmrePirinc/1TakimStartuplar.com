@@ -397,16 +397,23 @@ export default function PortfolioPage() {
           <h2 className="text-2xl font-bold tracking-tight text-foreground">
             {t("experience_title")}
           </h2>
-          <div className="mt-8 space-y-0">
-            {experiences.map((exp, i) => (
-              <div key={exp.role} className="relative flex gap-4 pb-8 last:pb-0">
-                {i < experiences.length - 1 && (
-                  <div className="absolute left-[11px] top-6 h-full w-px bg-border" />
-                )}
-                <div
-                  className={`relative z-10 mt-1.5 h-[22px] w-[22px] shrink-0 rounded-full border-2 ${exp.type === "startup" ? "border-cta bg-cta/10" : exp.type === "volunteer" ? "border-green-500 bg-green-500/10" : "border-accent bg-background"}`}
-                />
-                <div className="flex-1">
+          <div className="relative mt-8 flex flex-col gap-6">
+            {/* Center line — desktop only */}
+            <div className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-px -translate-x-1/2 bg-border sm:block" />
+            {/* Left line — mobile only */}
+            <div className="pointer-events-none absolute inset-y-0 left-3 w-px bg-border sm:hidden" />
+
+            {experiences.map((exp, i) => {
+              const isEven = i % 2 === 0;
+              const dotClass =
+                exp.type === "startup"
+                  ? "border-cta bg-cta/10"
+                  : exp.type === "volunteer"
+                    ? "border-green-500 bg-green-500/10"
+                    : "border-accent bg-background";
+
+              const card = (
+                <div className="rounded-2xl border border-border/60 bg-card p-5 transition-all hover:border-accent/30 hover:shadow-md">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="text-[15px] font-semibold text-foreground">
                       {t(`exp_${exp.role}`)}
@@ -420,8 +427,31 @@ export default function PortfolioPage() {
                     {t(`exp_${exp.role}_desc`)}
                   </p>
                 </div>
-              </div>
-            ))}
+              );
+
+              const dot = (
+                <div
+                  className={`relative z-10 h-6 w-6 shrink-0 rounded-full border-2 ${dotClass}`}
+                />
+              );
+
+              return (
+                <div key={exp.role}>
+                  {/* Mobile: dot left, card right */}
+                  <div className="flex items-start gap-4 sm:hidden">
+                    <div className="mt-3.5 shrink-0">{dot}</div>
+                    <div className="flex-1">{card}</div>
+                  </div>
+
+                  {/* Desktop: alternating grid */}
+                  <div className="hidden sm:grid sm:grid-cols-[1fr_2.5rem_1fr] sm:items-start sm:gap-6">
+                    <div>{isEven && card}</div>
+                    <div className="flex justify-center pt-3.5">{dot}</div>
+                    <div>{!isEven && card}</div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
@@ -595,29 +625,51 @@ export default function PortfolioPage() {
           <h2 className="text-2xl font-bold tracking-tight text-foreground">
             {t("education_title")}
           </h2>
-          <div className="mt-8 space-y-4">
-            <div className="rounded-2xl border border-border/60 bg-card p-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-[15px] font-semibold text-foreground">{t("edu_sau")}</h3>
-                <span className="text-[12px] font-medium text-muted-foreground">2021 – 2025</span>
-              </div>
-              <p className="mt-1 text-[13px] text-accent">{t("edu_sau_dept")}</p>
-              <p className="mt-1 text-[13px] text-muted-foreground">GPA: 3.27</p>
-            </div>
-            <div className="rounded-2xl border border-border/60 bg-card p-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-[15px] font-semibold text-foreground">{t("edu_istanbul")}</h3>
-                <span className="text-[12px] font-medium text-muted-foreground">2025 – 2027</span>
-              </div>
-              <p className="mt-1 text-[13px] text-accent">{t("edu_istanbul_dept")}</p>
-            </div>
-            <div className="rounded-2xl border border-border/60 bg-card p-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-[15px] font-semibold text-foreground">{t("edu_bakircay")}</h3>
-                <span className="text-[12px] font-medium text-muted-foreground">2019 – 2021</span>
-              </div>
-              <p className="mt-1 text-[13px] text-accent">{t("edu_bakircay_dept")}</p>
-            </div>
+          <div className="relative mt-8 flex flex-col gap-6">
+            {/* Center line — desktop only */}
+            <div className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-px -translate-x-1/2 bg-border sm:block" />
+            {/* Left line — mobile only */}
+            <div className="pointer-events-none absolute inset-y-0 left-3 w-px bg-border sm:hidden" />
+
+            {[
+              { key: "sau", period: "2021 – 2025", extra: "GPA: 3.27" },
+              { key: "istanbul", period: "2025 – 2027", extra: null },
+              { key: "bakircay", period: "2019 – 2021", extra: null },
+            ].map(({ key, period, extra }, i) => {
+              const isEven = i % 2 === 0;
+
+              const card = (
+                <div className="rounded-2xl border border-border/60 bg-card p-5 transition-all hover:border-accent/30 hover:shadow-md">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="text-[15px] font-semibold text-foreground">{t(`edu_${key}`)}</h3>
+                    <span className="text-[12px] font-medium text-muted-foreground">{period}</span>
+                  </div>
+                  <p className="mt-1 text-[13px] text-accent">{t(`edu_${key}_dept`)}</p>
+                  {extra && <p className="mt-1 text-[13px] text-muted-foreground">{extra}</p>}
+                </div>
+              );
+
+              const dot = (
+                <div className="relative z-10 h-6 w-6 shrink-0 rounded-full border-2 border-accent bg-background" />
+              );
+
+              return (
+                <div key={key}>
+                  {/* Mobile */}
+                  <div className="flex items-start gap-4 sm:hidden">
+                    <div className="mt-3.5 shrink-0">{dot}</div>
+                    <div className="flex-1">{card}</div>
+                  </div>
+
+                  {/* Desktop alternating */}
+                  <div className="hidden sm:grid sm:grid-cols-[1fr_2.5rem_1fr] sm:items-start sm:gap-6">
+                    <div>{isEven && card}</div>
+                    <div className="flex justify-center pt-3.5">{dot}</div>
+                    <div>{!isEven && card}</div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
