@@ -392,14 +392,6 @@ export default function PortfolioPage() {
           </div>
         </div>
 
-        {/* AI Vision */}
-        <div className="mt-16 rounded-2xl border border-accent/20 bg-accent/5 p-6 sm:p-8">
-          <h2 className="text-xl font-bold text-foreground">{t("vision_title")}</h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-            {t("vision_text")}
-          </p>
-        </div>
-
         {/* Skills */}
         <div className="mt-16">
           <h2 className="text-2xl font-bold tracking-tight text-foreground">{t("skills_title")}</h2>
