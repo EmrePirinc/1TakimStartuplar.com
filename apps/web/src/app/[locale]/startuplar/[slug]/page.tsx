@@ -52,6 +52,17 @@ export default function StartupDetailPage() {
   const [startup, setStartup] = useState<StartupDetail | null>(null);
   const [loading, setLoading] = useState(true);
 
+  // DeepSlide: detay sayfasına direkt URL ile gelen ziyaretçileri subdomain'e yönlendir
+  useEffect(() => {
+    const externalRedirects: Record<string, string> = {
+      deepslide: "https://deepslide.1takimstartuplar.com",
+    };
+    const target = externalRedirects[slug];
+    if (target) {
+      window.location.replace(target);
+    }
+  }, [slug]);
+
   useEffect(() => {
     fetch("/api/startups")
       .then((r) => r.json())

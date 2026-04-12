@@ -121,63 +121,93 @@ export default function StartupsPage() {
           <p className="mt-16 text-center text-muted-foreground">{t("no_startups")}</p>
         ) : (
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((startup) => (
-              <Link
-                key={startup.id}
-                href={`/startuplar/${startup.slug}` as "/startuplar"}
-                className="group rounded-2xl border border-border/60 bg-card p-6 transition-all duration-300 hover:border-accent/30 hover:shadow-lg hover:-translate-y-1"
-              >
-                {/* Logo + Name */}
-                <div className="flex items-center gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand/20 to-accent/20 text-xl font-bold text-brand overflow-hidden">
-                    {startup.logoUrl ? (
-                      <img src={startup.logoUrl} alt="" className="h-full w-full object-cover" />
-                    ) : (
-                      startup.name.charAt(0)
-                    )}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-[16px] font-bold text-foreground group-hover:text-accent transition-colors truncate">
-                      {startup.name}
-                    </h3>
-                    {startup.tagline && (
-                      <p className="mt-0.5 text-[13px] text-muted-foreground line-clamp-1">
-                        {startup.tagline}
-                      </p>
-                    )}
-                  </div>
-                </div>
+            {filtered.map((startup) => {
+              // DeepSlide: iç detay sayfası yerine direkt subdomain'e aç
+              const externalRedirects: Record<string, string> = {
+                deepslide: "https://deepslide.1takimstartuplar.com",
+              };
+              const externalHref = externalRedirects[startup.slug];
+              const cardClassName =
+                "group rounded-2xl border border-border/60 bg-card p-6 transition-all duration-300 hover:border-accent/30 hover:shadow-lg hover:-translate-y-1";
 
-                {/* Description */}
-                {(locale === "tr" ? startup.descriptionTr : startup.descriptionEn) && (
-                  <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground line-clamp-3">
-                    {locale === "tr" ? startup.descriptionTr : startup.descriptionEn}
-                  </p>
-                )}
+              const CardInner = (
+                <>
+                  {/* Logo + Name */}
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand/20 to-accent/20 text-xl font-bold text-brand overflow-hidden">
+                      {startup.logoUrl ? (
+                        <img src={startup.logoUrl} alt="" className="h-full w-full object-cover" />
+                      ) : (
+                        startup.name.charAt(0)
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-[16px] font-bold text-foreground group-hover:text-accent transition-colors truncate">
+                        {startup.name}
+                      </h3>
+                      {startup.tagline && (
+                        <p className="mt-0.5 text-[13px] text-muted-foreground line-clamp-1">
+                          {startup.tagline}
+                        </p>
+                      )}
+                    </div>
+                  </div>
 
-                {/* Badges */}
-                <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${STAGE_COLORS[startup.stage] ?? "bg-secondary text-foreground"}`}
-                  >
-                    {STAGE_LABELS[locale]?.[startup.stage] ?? startup.stage}
-                  </span>
-                  {startup.isHiring && (
-                    <span className="rounded-full bg-success/10 px-2.5 py-0.5 text-[11px] font-semibold text-success">
-                      {t("hiring_badge")}
-                    </span>
+                  {/* Description */}
+                  {(locale === "tr" ? startup.descriptionTr : startup.descriptionEn) && (
+                    <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground line-clamp-3">
+                      {locale === "tr" ? startup.descriptionTr : startup.descriptionEn}
+                    </p>
                   )}
-                  {(startup.categories ?? []).slice(0, 2).map((cat) => (
+
+                  {/* Badges */}
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
                     <span
-                      key={cat}
-                      className="rounded-full bg-brand/5 px-2.5 py-0.5 text-[10px] font-semibold text-brand dark:bg-brand/10"
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${STAGE_COLORS[startup.stage] ?? "bg-secondary text-foreground"}`}
                     >
-                      {cat}
+                      {STAGE_LABELS[locale]?.[startup.stage] ?? startup.stage}
                     </span>
-                  ))}
-                </div>
-              </Link>
-            ))}
+                    {startup.isHiring && (
+                      <span className="rounded-full bg-success/10 px-2.5 py-0.5 text-[11px] font-semibold text-success">
+                        {t("hiring_badge")}
+                      </span>
+                    )}
+                    {(startup.categories ?? []).slice(0, 2).map((cat) => (
+                      <span
+                        key={cat}
+                        className="rounded-full bg-brand/5 px-2.5 py-0.5 text-[10px] font-semibold text-brand dark:bg-brand/10"
+                      >
+                        {cat}
+                      </span>
+                    ))}
+                  </div>
+                </>
+              );
+
+              if (externalHref) {
+                return (
+                  <a
+                    key={startup.id}
+                    href={externalHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cardClassName}
+                  >
+                    {CardInner}
+                  </a>
+                );
+              }
+
+              return (
+                <Link
+                  key={startup.id}
+                  href={`/startuplar/${startup.slug}` as "/startuplar"}
+                  className={cardClassName}
+                >
+                  {CardInner}
+                </Link>
+              );
+            })}
           </div>
         )}
       </div>
