@@ -146,7 +146,7 @@ export default function StartupsPage() {
                         {startup.name}
                       </h3>
                       {startup.tagline && (
-                        <p className="mt-0.5 text-[13px] text-muted-foreground line-clamp-1">
+                        <p className="mt-0.5 text-[13px] text-muted-foreground">
                           {startup.tagline}
                         </p>
                       )}
@@ -155,7 +155,7 @@ export default function StartupsPage() {
 
                   {/* Description */}
                   {(locale === "tr" ? startup.descriptionTr : startup.descriptionEn) && (
-                    <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground line-clamp-3">
+                    <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
                       {locale === "tr" ? startup.descriptionTr : startup.descriptionEn}
                     </p>
                   )}
