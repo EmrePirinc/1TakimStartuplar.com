@@ -1,144 +1,97 @@
-# 1TakimStartuplar.com
+# 🚀 1TakımStartuplar.com
 
-Sakarya Universitesi ogrenci startup vitrin platformu. Ogrenci takim ve startuplarin kesfedildigi, basvurularin yapildigi, etkinlik ve firsatlarin duyuruldugu topluluk platformudur.
+**1TakımStartuplar.com**, Sakarya Üniversitesi ekosistemindeki öğrenci startup'larını, projelerini ve takımlarını bir araya getiren kapsamlı bir vitrin ve topluluk platformudur. 
 
-## Teknoloji Yigini
+Bu platform, öğrencilerin girişimlerini sergilemelerine, yeni ekip üyeleri bulmalarına, mentorluk desteği almalarına ve ekosistemdeki fırsatlardan haberdar olmalarına olanak tanır.
+
+---
+
+## ✨ Temel Özellikler
+
+*   **🔍 Startup Vitrini:** SAÜ ekosistemindeki tüm aktif startup'ların detaylı profilleri ve başarı hikayeleri.
+*   **🤝 Takım Eşleşme (Co-founder Finder):** Projesine ortak arayanlar veya bir ekibe dahil olmak isteyenler için ilan sistemi.
+*   **🎓 Mentor Ağı:** Alanında uzman isimlerle öğrencileri buluşturan randevu ve danışmanlık sistemi.
+*   **📅 Etkinlik Takvimi:** Ekosistemdeki workshop, ideathon ve networking etkinliklerinin merkezi takibi.
+*   **💼 Fırsat Merkezi:** Yarışmalar, hibe programları ve staj imkanlarının duyurulduğu dinamik bölümler.
+*   **🌍 Çok Dilli Destek:** Tam kapsamlı Türkçe ve İngilizce dil desteği (next-intl).
+*   **🛡️ Gelişmiş Admin Paneli:** İçerik yönetimi, onay süreçleri ve platform istatistiklerinin takibi.
+
+---
+
+## 🛠️ Teknoloji Yığını
+
+Platform, en modern ve performanslı teknolojiler üzerine **Monorepo** mimarisiyle inşa edilmiştir.
 
 | Katman | Teknoloji |
 |---|---|
-| Framework | Next.js 15 (App Router, Turbopack) |
-| Dil | TypeScript 5.8 |
-| Stil | Tailwind CSS v4 + shadcn/ui |
-| Veritabani | Neon Postgres + Prisma ORM |
-| Kimlik Dogrulama | Auth.js (Google OAuth + Magic Link) |
-| Uluslararasilastirma | next-intl v4 (TR / EN) |
-| Monorepo | Turborepo + pnpm workspaces |
-| Linting / Format | Biome |
-| Commit | Husky + commitlint (Conventional Commits) |
-| Hata Takibi | Sentry |
-| Loglama | Axiom |
+| **Framework** | [Next.js 15](https://nextjs.org/) (App Router, Turbopack) |
+| **Dil** | [TypeScript 5.8](https://www.typescriptlang.org/) |
+| **Stil / UI** | [Tailwind CSS v4](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/) |
+| **Veritabanı** | [Firebase Firestore](https://firebase.google.com/docs/firestore) & [Prisma](https://www.prisma.io/) (Opsiyonel) |
+| **Kimlik Doğrulama** | [Auth.js](https://authjs.dev/) (Google OAuth) |
+| **i18n** | [next-intl](https://next-intl-docs.vercel.app/) |
+| **Monorepo** | [Turborepo](https://turbo.build/) + pnpm workspaces |
+| **Kalite Araçları** | [Biome](https://biomejs.dev/) (Lint & Format), [Husky](https://typicode.github.io/husky/) |
+| **İzleme / Log** | [Sentry](https://sentry.io/) & [Axiom](https://axiom.co/) |
 
-## Proje Yapisi
+---
 
-```
+## 📂 Proje Yapısı
+
+```bash
 1TakimStartuplar.com/
 ├── apps/
-│   └── web/                  # Next.js web uygulamasi
-│       ├── src/
-│       │   ├── app/[locale]/  # i18n route'lar (TR varsayilan, EN /en/ prefix)
-│       │   ├── components/    # UI bilesenleri
-│       │   ├── lib/           # Yardimci fonksiyonlar (cn, auth)
-│       │   └── i18n/          # next-intl yapilandirmasi
-│       ├── messages/          # tr.json + en.json ceviri dosyalari
-│       └── public/            # Statik dosyalar
+│   └── web/                  # Next.js Frontend Uygulaması
+│       ├── src/app/[locale]/ # i18n tabanlı App Router yapısı
+│       ├── components/       # Modüler UI bileşenleri
+│       └── messages/         # TR/EN Çeviri dosyaları
 ├── packages/
-│   ├── auth/                  # Auth.js yapilandirmasi, RBAC
-│   ├── db/                    # Prisma schema, repository pattern
-│   ├── shared/                # Zod semalari, tipler, sabitler
-│   └── ui/                    # Paylasimli UI bilesenleri
-├── turbo.json
-├── biome.json
-└── pnpm-workspace.yaml
+│   ├── auth/                 # Kimlik doğrulama mantığı ve RBAC (Rol Tabanlı Erişim)
+│   ├── db/                   # Firebase Admin SDK & Prisma modelleri
+│   ├── shared/               # Ortak tipler, Zod şemaları ve yardımcılar
+│   └── ui/                   # Paylaşımlı tasarım sistemi bileşenleri
+├── turbo.json                # Turborepo konfigürasyonu
+└── pnpm-workspace.yaml       # Monorepo çalışma alanı tanımı
 ```
 
-### Sayfalar
+---
 
-| Route | Aciklama |
-|---|---|
-| `/` | Ana sayfa |
-| `/startuplar` | Startup vitrin listesi |
-| `/basvuru` | Startup basvuru formu |
-| `/etkinlikler` | Etkinlik takvimi |
-| `/blog` | Blog yazilari |
-| `/duyurular` | Duyurular |
-| `/mentorler` | Mentor listesi |
-| `/firsatlar` | Firsatlar ve destek programlari |
-| `/takim-bul` | Takim eslesme |
-| `/kaynaklar` | Kaynak arsivi |
-| `/basari-hikayeleri` | Basari hikayeleri |
-| `/hakkimizda` | Hakkimizda |
-| `/iletisim` | Iletisim |
-| `/admin` | Yonetim paneli |
+## 🚀 Hızlı Başlangıç
 
-## Gereksinimler
-
+### Gereksinimler
 - **Node.js** >= 22
 - **pnpm** >= 10
 
-## Kurulum
+### Kurulum Adımları
 
-```bash
-# 1. Repoyu klonla
-git clone https://github.com/<kullanici>/1TakimStartuplar.com.git
-cd 1TakimStartuplar.com
+1.  **Projeyi Klonlayın:**
+    ```bash
+    git clone https://github.com/EmrePirinc/1TakimStartuplar.com.git
+    cd 1TakimStartuplar.com
+    ```
 
-# 2. Bagimlimliklari yukle
-pnpm install
+2.  **Bağımlılıkları Yükleyin:**
+    ```bash
+    pnpm install
+    ```
 
-# 3. Ortam degiskenlerini ayarla
-cp apps/web/.env.example apps/web/.env
-cp packages/db/.env.example packages/db/.env
-# .env dosyalarini kendi degerlerinle doldur
+3.  **Ortam Değişkenlerini Ayarlayın:**
+    `apps/web/.env.example` dosyasını `.env` olarak kopyalayın ve gerekli anahtarları (Firebase, Google Auth vb.) doldurun.
 
-# 4. Prisma client olustur
-cd packages/db && npx prisma generate && cd ../..
+4.  **Geliştirme Sunucusunu Başlatın:**
+    ```bash
+    pnpm dev
+    ```
+    Uygulama `http://localhost:3000` adresinde çalışmaya başlayacaktır.
 
-# 5. Veritabani migration'larini calistir
-cd packages/db && npx prisma migrate dev && cd ../..
+---
 
-# 6. Gelistirme sunucusunu baslat
-pnpm dev
-```
+## 📜 Lisans
 
-Uygulama varsayilan olarak `http://localhost:3000` adresinde calisir.
+Bu proje Sakarya Üniversitesi öğrenci ekosistemi için özel olarak geliştirilmiştir. Tüm hakları saklıdır.
 
-## Ortam Degiskenleri
+---
 
-### apps/web/.env
+## 👨‍💻 Geliştirici
 
-| Degisken | Aciklama |
-|---|---|
-| `DATABASE_URL` | Neon Postgres baglanti URL'i |
-| `AUTH_SECRET` | Auth.js secret key |
-| `AUTH_GOOGLE_ID` | Google OAuth client ID |
-| `AUTH_GOOGLE_SECRET` | Google OAuth client secret |
-| `AUTH_RESEND_KEY` | Resend API key (Magic Link e-posta) |
-| `NEXT_PUBLIC_SENTRY_DSN` | Sentry DSN |
-| `SENTRY_ORG` | Sentry organizasyon slug'i |
-| `SENTRY_PROJECT` | Sentry proje adi |
-| `SENTRY_AUTH_TOKEN` | Sentry auth token |
-| `NEXT_PUBLIC_AXIOM_DATASET` | Axiom dataset adi |
-| `NEXT_PUBLIC_AXIOM_TOKEN` | Axiom ingest token |
-| `NEXT_PUBLIC_SITE_URL` | Site URL'i (varsayilan: `http://localhost:3000`) |
-
-### packages/db/.env
-
-| Degisken | Aciklama |
-|---|---|
-| `DATABASE_URL` | Neon Postgres baglanti URL'i |
-
-## Komutlar
-
-```bash
-pnpm dev          # Gelistirme sunucusu (Turbopack)
-pnpm build        # Production build
-pnpm lint         # Biome lint kontrolu
-pnpm typecheck    # TypeScript tip kontrolu
-pnpm format       # Biome ile kod formatlama
-pnpm test         # Testleri calistir
-pnpm clean        # Build ciktilerini temizle
-```
-
-### Veritabani
-
-```bash
-cd packages/db
-npx prisma generate     # Prisma client olustur
-npx prisma migrate dev  # Migration olustur ve calistir
-npx prisma db push      # Schema'yi dogrudan uygula
-npx prisma studio       # Gorsel veritabani yoneticisi
-```
-
-## Lisans
-
-Bu proje ozel bir projedir. Tum haklari saklidir.
+**Emre Pirinç** - [@EmrePirinc](https://github.com/EmrePirinc) tarafından geliştirilmektedir.
